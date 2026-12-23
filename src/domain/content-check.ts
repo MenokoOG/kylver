@@ -4,6 +4,7 @@ import {
   bindruneSchema,
   inscriptionSchema,
   legendSchema,
+  poemSchema,
   RUNE_IDS,
   runeSchema,
   sourceSchema,
@@ -18,6 +19,7 @@ export function checkContent(content: Content): string[] {
   const shape = [
     ...checkShape("sources", sourceSchema, content.sources),
     ...checkShape("runes", runeSchema, content.runes),
+    ...checkShape("poems", poemSchema, content.poems),
     ...checkShape("stanzas", stanzaSchema, content.stanzas),
     ...checkShape("legends", legendSchema, content.legends),
     ...checkShape("inscriptions", inscriptionSchema, content.inscriptions),
@@ -30,6 +32,7 @@ export function checkContent(content: Content): string[] {
     ...checkDuplicateIds(content),
     ...checkSources(content),
     ...checkRunes(content),
+    ...checkStanzas(content),
     ...checkRuneReferences(content),
     ...checkInscriptions(content),
   ];
@@ -54,8 +57,8 @@ function nameOf(entry: unknown, index: number): string {
 }
 
 function checkDuplicateIds(content: Content): string[] {
-  const { sources, runes, legends, inscriptions, bindrunes } = content;
-  return Object.entries({ sources, runes, legends, inscriptions, bindrunes }).flatMap(([kind, entries]) => {
+  const { sources, runes, poems, legends, inscriptions, bindrunes } = content;
+  return Object.entries({ sources, runes, poems, legends, inscriptions, bindrunes }).flatMap(([kind, entries]) => {
     const seen = new Set<string>();
     return entries.flatMap(({ id }) => {
       if (seen.has(id)) return [`${kind}[${id}] id is used more than once`];
@@ -67,8 +70,8 @@ function checkDuplicateIds(content: Content): string[] {
 
 function checkSources(content: Content): string[] {
   const known = new Set(content.sources.map((source) => source.id));
-  const { runes, stanzas, legends, inscriptions, bindrunes } = content;
-  const missing = Object.entries({ runes, stanzas, legends, inscriptions, bindrunes }).flatMap(([kind, entries]) =>
+  const { runes, poems, stanzas, legends, inscriptions, bindrunes } = content;
+  const missing = Object.entries({ runes, poems, stanzas, legends, inscriptions, bindrunes }).flatMap(([kind, entries]) =>
     entries.flatMap((entry, index) =>
       citedSourceIds(entry)
         .filter((sourceId) => !known.has(sourceId))
@@ -101,6 +104,13 @@ function checkRunes(content: Content): string[] {
     if (!withStanza.has(rune.id)) problems.push(`runes[${rune.id}] has no poem stanza`);
     return problems;
   });
+}
+
+function checkStanzas(content: Content): string[] {
+  const dated = new Set(content.poems.map((poem) => poem.id));
+  return content.stanzas
+    .filter((stanza) => !dated.has(stanza.poem))
+    .map((stanza) => `stanzas[${stanza.runeId}] is from the ${stanza.poem} poem, which has no file in content/poems`);
 }
 
 function checkRuneReferences(content: Content): string[] {

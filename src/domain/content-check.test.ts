@@ -72,6 +72,11 @@ describe("runes", () => {
       .toEqual(["runes[uruz] order should be 2", "runes[uruz] group should be 1"]);
   });
 
+  test("every stanza's poem needs a dated entry", () => {
+    expect(broken((c) => { c.poems = []; }))
+      .toContain("stanzas[uruz] is from the old-english poem, which has no file in content/poems");
+  });
+
   test("every rune needs a stanza", () => {
     expect(broken((c) => { c.stanzas.shift(); })).toEqual(["runes[uruz] has no poem stanza"]);
   });

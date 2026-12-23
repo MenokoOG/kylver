@@ -1,0 +1,52 @@
+.count {
+  color: var(--faded);
+}
+
+.stone {
+  display: grid;
+  gap: 1rem;
+  width: min(100%, 44rem);
+  padding: 1.25rem 0.75rem;
+  border: 1px solid var(--edge);
+  border-radius: 2.5rem 2.5rem 0.75rem 0.75rem;
+  background: radial-gradient(circle at 30% 10%, #4a4c4e, var(--slab) 70%);
+  box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 0.5);
+}
+
+.group {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.group li {
+  aspect-ratio: 3 / 4;
+}
+
+.blank,
+.open,
+.carved {
+  border-radius: 0.4rem;
+  background: rgb(0 0 0 / 0.14);
+}
+
+.open,
+.carved {
+  display: grid;
+  place-items: center;
+  height: 100%;
+}
+
+.open {
+  border: 1px dashed var(--faded);
+}
+
+.open svg {
+  opacity: 0.4;
+}
+
+.carved {
+  border: 1px solid var(--chalk);
+}

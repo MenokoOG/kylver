@@ -1,0 +1,104 @@
+.scene {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  width: min(100%, 36rem);
+  margin: 0 auto;
+  padding: 1rem 1rem 3rem;
+  text-align: center;
+}
+
+.scene section {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.beats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+  color: var(--faded);
+}
+
+.beats [aria-current] {
+  color: var(--chalk);
+  border-bottom: 2px solid var(--ember);
+}
+
+.big {
+  width: 10rem;
+  height: 10rem;
+}
+
+.sound {
+  font-size: 1.25rem;
+}
+
+.claim {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.meta {
+  font-size: 0.875rem;
+  color: var(--faded);
+}
+
+.label {
+  display: inline-block;
+  margin-right: 0.5rem;
+  padding: 0 0.4rem;
+  border: 1px solid var(--edge);
+  border-radius: 0.25rem;
+}
+
+.cite {
+  font-style: normal;
+}
+
+.verse {
+  white-space: pre-line;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.125rem;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.options button {
+  min-width: 3.5rem;
+}
+
+.option {
+  display: block;
+  width: 3rem;
+  height: 3rem;
+}
+
+.word {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  border: 1px solid var(--edge);
+  border-radius: 0.75rem;
+  background: var(--slab);
+  list-style: none;
+}
+
+.word li {
+  width: 5rem;
+  height: 5rem;
+  border-bottom: 3px solid transparent;
+}
+
+.word [aria-current] {
+  border-bottom-color: var(--ember);
+}
