@@ -1,7 +1,9 @@
 .main {
   display: grid;
-  place-content: center;
+  justify-items: center;
+  align-content: center;
+  gap: 1rem;
   min-height: 100dvh;
-  padding: 1.5rem;
+  padding: 1.5rem 1rem;
   text-align: center;
 }

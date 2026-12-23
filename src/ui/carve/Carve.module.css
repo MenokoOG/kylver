@@ -1,0 +1,91 @@
+.carve {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.surface {
+  width: min(100%, 22rem, 60dvh);
+  aspect-ratio: 1;
+  border: 1px solid var(--edge);
+  border-radius: 1rem;
+  background: radial-gradient(circle at 35% 25%, #55585b, var(--slab) 75%);
+  cursor: crosshair;
+  /* Only here does a finger draw instead of scroll. */
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.surface polyline {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.guide {
+  stroke: rgb(236 231 221 / 0.18);
+  stroke-width: 9;
+}
+
+.cut {
+  stroke: var(--groove);
+  stroke-width: 5;
+  filter: drop-shadow(0.6px 0.8px 0 rgb(236 231 221 / 0.65));
+}
+
+.missing {
+  stroke: var(--ember);
+  stroke-width: 3;
+  stroke-dasharray: 4 4;
+}
+
+.done .cut {
+  stroke: var(--chalk);
+  filter: drop-shadow(0 0 2px var(--ember));
+  animation: settle 700ms ease-out;
+}
+
+@keyframes settle {
+  from {
+    stroke-width: 9;
+    stroke: var(--ember);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .done .cut {
+    animation: fade 400ms linear;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0.3;
+  }
+}
+
+.preview {
+  width: 9rem;
+  height: 9rem;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.pieces {
+  display: grid;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0;
+  list-style: none;
+}
+
+.pieces button {
+  width: 100%;
+}

@@ -46,9 +46,14 @@ export const runeSchema = z.strictObject({
   variants: z.array(strokes),
 });
 
+const poemId = z.enum(["old-english", "norwegian", "icelandic"]);
+
+/** The poems come long after the Elder Futhark, so each one carries a claim that says when. */
+export const poemSchema = z.strictObject({ id: poemId, title: text, dating: claimSchema });
+
 export const stanzaSchema = z.strictObject({
   runeId: runeIdSchema,
-  poem: z.enum(["old-english", "norwegian", "icelandic"]),
+  poem: poemId,
   originalText: text,
   translation: text,
   translator: text,
@@ -87,6 +92,7 @@ export type RuneId = z.infer<typeof runeIdSchema>;
 export type Claim = z.infer<typeof claimSchema>;
 export type Source = z.infer<typeof sourceSchema>;
 export type Rune = z.infer<typeof runeSchema>;
+export type Poem = z.infer<typeof poemSchema>;
 export type Stanza = z.infer<typeof stanzaSchema>;
 export type Legend = z.infer<typeof legendSchema>;
 export type Inscription = z.infer<typeof inscriptionSchema>;
@@ -95,6 +101,7 @@ export type Bindrune = z.infer<typeof bindruneSchema>;
 export interface Content {
   sources: Source[];
   runes: Rune[];
+  poems: Poem[];
   stanzas: Stanza[];
   legends: Legend[];
   inscriptions: Inscription[];

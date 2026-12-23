@@ -2,7 +2,7 @@
 
 Learn to read the Elder Futhark.
 
-Pre-MVP, bootstrapped 2026-12-23. The app is still a placeholder page. 3 of the 24 runes are written.
+Pre-MVP, bootstrapped 2026-12-23. 3 of the 24 runes are written: uruz, ansuz and laguz. You can learn them, carve them by drawing or with stroke buttons, and read "alu". Progress stays in your browser. There is no tutor yet, and nothing is deployed.
 
 Kylver is a personal hobby project. It's named after the Kylver Stone, a rune stone from Gotland, Sweden.
 
@@ -13,6 +13,12 @@ Needs Node 24.
 ```bash
 npm ci
 npm run dev
+```
+
+To try it on a phone on the same network, build first, serve on all interfaces, and open `http://<this computer's address>:3000`. A firewall may need to allow the port.
+
+```bash
+npm run build && npx next start --hostname 0.0.0.0
 ```
 
 ## Checks
@@ -30,13 +36,14 @@ npm run test:browser              # needs a build first
 ## Layout
 
 - `content/`: runes, poems, legends and inscriptions
-- `src/domain/`: carving score, review schedule, reading score, progress and the content check. Plain TypeScript with no React and no network
+- `src/ui/`: the stone, the rune scene, carving and saved progress
+- `src/domain/`: carving score, stroke buttons, recall questions, review schedule, reading score, progress and the content check. Plain TypeScript with no React and no network
 - `src/app/`: pages
 - `docs/adr/`: why things are the way they are
 
 ## Content
 
-Runes, poems, legends and inscriptions are typed files in `content/`. The build stops if a claim has no citation or no label (`historical`, `disputed` or `modern`), if a rune has no poem stanza, or if a test inscription repeats a word from the lessons. Scholarly sources only: Wikipedia is refused.
+Runes, poems, legends and inscriptions are typed files in `content/`. The build stops if a claim has no citation or no label (`historical`, `disputed` or `modern`), if a rune has no poem stanza or a poem has no dating claim, or if a test inscription repeats a word from the lessons. Scholarly sources only: Wikipedia is refused.
 
 To add a rune, copy a file in `content/runes/`, list it in `content/index.ts`, and run `npm run check:content`.
 

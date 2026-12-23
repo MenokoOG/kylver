@@ -15,3 +15,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - ADR 0003: strokes are the single source for glyphs.
 - Carving score that ignores size, position and stroke order, and names the missing piece.
 - Review schedule, reading score with an 80% pass mark, and versioned progress that can be saved, exported and imported.
+- The stone as the home screen: the 24-rune row, carved as you learn.
+- A scene for each written rune with five beats: meet, carve, story, recall and read. It ends with reading "alu".
+- Carving by finger or mouse, with missing pieces highlighted, and stroke buttons for keyboard and screen reader use.
+- A dating claim for the Old English rune poem, shown with its stanza.
+- Warnings when progress can't be saved, and a download of damaged progress before starting fresh.
+
+### Changed
+- The placeholder home page is replaced by the stone.

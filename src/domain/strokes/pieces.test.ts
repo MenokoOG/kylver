@@ -1,0 +1,35 @@
+import { expect, test } from "vitest";
+
+import { content } from "../../../content/index.ts";
+import { assembles, describeShape, nameOfSegment, pieceChoices, piecesOf } from "./pieces.ts";
+
+const shapes = content.runes.map(({ strokes }) => strokes);
+const names = content.runes.map(({ strokes }) => piecesOf(strokes).map(({ name }) => name));
+
+test("a piece is named the same whichever end it starts from", () => {
+  expect(nameOfSegment([[35, 95], [35, 5]])).toBe("Upright on the left, top to bottom");
+  expect(nameOfSegment([[75, 30], [35, 5]])).toBe("Slant from top left to upper right");
+});
+
+test("no rune has two pieces with one name, and no two runes share a name set", () => {
+  for (const rune of names) expect(new Set(rune).size).toBe(rune.length);
+  expect(new Set(names.map((rune) => rune.toSorted().join("|"))).size).toBe(names.length);
+});
+
+test("every written rune can be assembled from the choices, and only from its own pieces", () => {
+  const offered = pieceChoices(shapes).map(({ name }) => name);
+
+  names.forEach((rune, index) => {
+    const shape = shapes[index];
+    if (shape === undefined) throw new Error("no shape");
+    expect(offered).toEqual(expect.arrayContaining(rune));
+    expect(offered.length).toBeGreaterThan(rune.length);
+    expect(assembles(rune, [shape])).toBe(true);
+    expect(assembles(rune.slice(1), [shape])).toBe(false);
+    expect(assembles([...rune, "Upright on the right, top to bottom"], [shape])).toBe(false);
+  });
+});
+
+test("a shape can be read out", () => {
+  expect(describeShape([[[35, 95], [35, 5]]])).toBe("upright on the left, top to bottom");
+});
