@@ -23,7 +23,7 @@ function feedback(score: CarvingScore): string {
   if (score.accepted) return "Carved.";
   const missing = score.missing.length;
   const parts = [
-    missing > 0 ? `${missing} ${missing === 1 ? "piece is" : "pieces are"} missing, shown in orange.` : "",
+    missing > 0 ? `${missing} ${missing === 1 ? "piece is" : "pieces are"} missing, shown as dashed lines.` : "",
     score.hasExtra ? "There's a line this rune doesn't have." : "",
   ];
   return parts.filter(Boolean).join(" ");

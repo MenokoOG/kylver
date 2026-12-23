@@ -6,6 +6,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Kylver",
   description: "Learn to read the Elder Futhark.",
+  openGraph: { title: "Kylver", description: "Learn to read the Elder Futhark.", type: "website" },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

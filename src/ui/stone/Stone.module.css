@@ -7,10 +7,11 @@
   gap: 1rem;
   width: min(100%, 44rem);
   padding: 1.25rem 0.75rem;
-  border: 1px solid var(--edge);
-  border-radius: 2.5rem 2.5rem 0.75rem 0.75rem;
-  background: radial-gradient(circle at 30% 10%, #4a4c4e, var(--slab) 70%);
-  box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 0.5);
+  border: 1px solid var(--rim);
+  border-radius: 1rem;
+  background: var(--glass);
+  box-shadow: var(--lift);
+  backdrop-filter: blur(16px);
 }
 
 .group {
@@ -29,7 +30,8 @@
 .open,
 .carved {
   border-radius: 0.4rem;
-  background: rgb(0 0 0 / 0.14);
+  background: var(--glass);
+  transition: transform 150ms;
 }
 
 .open,
@@ -37,6 +39,12 @@
   display: grid;
   place-items: center;
   height: 100%;
+  box-shadow: var(--raised);
+}
+
+.open:hover,
+.carved:hover {
+  transform: translateY(-2px);
 }
 
 .open {
@@ -48,5 +56,6 @@
 }
 
 .carved {
-  border: 1px solid var(--chalk);
+  border: 2px solid var(--gold);
+  background: rgb(201 168 74 / 0.3);
 }

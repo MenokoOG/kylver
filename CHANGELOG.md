@@ -29,6 +29,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - The third group: tiwaz, berkano, ehwaz, mannaz, ingwaz, dagaz and othala, with Old English stanzas. All 24 runes are written.
 
 ### Changed
+- New look: CENTO light glass tiles with a gold accent, replacing the dark stone theme.
 - Every rune's name and meaning now comes from the Elder Futhark Academy data and is labeled modern. Citations without page numbers are allowed for it.
 - Removed the later-names line from each rune.
 - Rune ids berkanan and othalan are now berkano and othala.
