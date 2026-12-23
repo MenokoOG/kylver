@@ -17,7 +17,7 @@ interface Props {
 
 export function StrokeButtons({ shapes, allRunes, onCarved }: Props) {
   const [picked, setPicked] = useState<string[]>([]);
-  const choices = pieceChoices(allRunes);
+  const choices = pieceChoices(shapes, allRunes);
   const done = assembles(picked, shapes);
 
   function toggle(name: string) {

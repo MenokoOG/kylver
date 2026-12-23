@@ -14,11 +14,21 @@ function rune(id: RuneId): Rune {
 const elgesem = content.inscriptions[0] as Inscription;
 
 describe("recall", () => {
-  test("the first rune gets two questions, each with choices in row order", () => {
-    expect(recallQuestions(rune("uruz"), content.runes, [])).toEqual([
-      { ask: "sound", runeId: "uruz", options: ["uruz", "ansuz", "laguz"] },
-      { ask: "shape", runeId: "uruz", options: ["uruz", "ansuz", "laguz"] },
-    ]);
+  test("the first rune gets two questions, each with three choices in row order", () => {
+    const questions = recallQuestions(rune("uruz"), content.runes, []);
+
+    expect(questions.map(({ ask, runeId }) => [ask, runeId])).toEqual([["sound", "uruz"], ["shape", "uruz"]]);
+    for (const { options } of questions) {
+      expect(options).toContain("uruz");
+      expect(new Set(options).size).toBe(3);
+      expect(options).toEqual(content.runes.map(({ id }) => id).filter((id) => options.includes(id)));
+    }
+  });
+
+  test("the wrong answers differ from rune to rune", () => {
+    const sets = content.runes.map((entry) => recallQuestions(entry, content.runes, [])[0]?.options.join());
+
+    expect(new Set(sets).size).toBeGreaterThan(content.runes.length / 2);
   });
 
   test("an earlier rune is mixed in once one is carved", () => {

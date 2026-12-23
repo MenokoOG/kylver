@@ -40,7 +40,8 @@ async function draw(page: Page, surface: Locator, strokes: readonly (readonly (r
   }
 }
 
-test("a new learner carves 3 runes and reads alu", async ({ page, isMobile }, testInfo) => {
+test("a new learner carves every written rune and reads alu", async ({ page, isMobile }, testInfo) => {
+  test.setTimeout(180_000);
   const touch = isMobile ? await page.context().newCDPSession(page) : null;
   const next = page.getByRole("button", { name: "Next" });
   const shot = (name: string) => page.screenshot({ path: testInfo.outputPath(`${name}.png`), fullPage: true });
@@ -79,10 +80,10 @@ test("a new learner carves 3 runes and reads alu", async ({ page, isMobile }, te
   await shot("alu");
 
   await page.getByRole("link", { name: "Return to the stone" }).click();
-  await expect(page.getByText("3 of 24 carved.")).toBeVisible();
+  await expect(page.getByText(`${content.runes.length} of 24 carved.`)).toBeVisible();
   await shot("stone-carved");
   await page.reload();
-  await expect(page.getByText("3 of 24 carved.")).toBeVisible();
+  await expect(page.getByText(`${content.runes.length} of 24 carved.`)).toBeVisible();
 });
 
 test("a rune can be carved by keyboard alone", async ({ page }) => {

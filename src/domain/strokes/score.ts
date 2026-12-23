@@ -15,6 +15,20 @@ const MAX_EXTRA_LENGTH = 20;
 const MAX_STRETCH = 1.6;
 /** Narrower than this, a drawing has no useful width to stretch. */
 const MIN_WIDTH = 15;
+/** Every rune is compared at this size, so a small one isn't forgiven more than a tall one. */
+const COMPARE_SIZE = 90;
+/** How far a line can lean from the piece it stands for, in radians (40 degrees). */
+const MAX_LEAN = (40 * Math.PI) / 180;
+/** The same, for deciding that a line belongs to the rune at all. */
+const STRAY_LEAN = (58 * Math.PI) / 180;
+/** Points to each side used to find which way a drawn line runs. It smooths out a shaky finger. */
+const HEADING_SPAN = 3;
+
+/** A point on a line, and the ways the line runs there. A corner has more than one. */
+interface Mark {
+  at: Point;
+  headings: number[];
+}
 
 export interface CarvingScore {
   accepted: boolean;
@@ -31,9 +45,17 @@ export interface CarvingScore {
  * Size, position, stroke order, stroke direction and the number of strokes don't matter.
  */
 export function scoreCarving(drawing: readonly Stroke[], shapes: readonly (readonly Stroke[])[]): CarvingScore {
-  const scores = shapes.flatMap((shape) =>
-    placements(drawing, shape).map((placed) => scorePlaced(placed, shape)),
-  );
+  const scores = shapes.flatMap((shape) => {
+    const box = boxOf(shape);
+    const zoom = COMPARE_SIZE / Math.max(box.width, box.height);
+    const enlarged = shape.map((stroke) => stroke.map(([x, y]): Point => [x * zoom, y * zoom]));
+    return placements(drawing, enlarged).map((placed) => {
+      const score = scorePlaced(placed, enlarged);
+      // Missing pieces go back to the rune's own grid.
+      const shrink = ([x, y]: Point): Point => [Math.round(x / zoom), Math.round(y / zoom)];
+      return { ...score, missing: score.missing.map(([a, b]): Segment => [shrink(a), shrink(b)]) };
+    });
+  });
   return scores.reduce(better, nothingDrawn(shapes[0] ?? []));
 }
 
@@ -78,16 +100,17 @@ function placements(drawing: readonly Stroke[], shape: readonly Stroke[]): Strok
 }
 
 function scorePlaced(drawing: readonly Stroke[], shape: readonly Stroke[]): CarvingScore {
-  const drawn = drawing.flatMap((stroke) => resample(stroke, SPACING));
-  const pieces = shape.flatMap(segmentsOf).map((segment) => ({ segment, points: resample(segment, SPACING) }));
-  const wanted = pieces.flatMap(({ points }) => points);
+  const drawn = drawing.flatMap(marksOf);
+  const pieces = shape.flatMap(segmentsOf).map((segment) => ({ segment, marks: marksOf(segment) }));
+  const wanted = pieces.flatMap(({ marks }) => marks);
 
   const missing = pieces
-    .filter(({ points }) => shareNear(points, drawn) < PIECE_COVERAGE)
+    .filter(({ marks }) => shareMatched(marks, drawn) < PIECE_COVERAGE)
     .map(({ segment }) => segment);
-  const covered = shareNear(wanted, drawn);
-  const onTarget = shareNear(drawn, wanted);
-  const hasExtra = (1 - onTarget) * drawn.length * SPACING > MAX_EXTRA_LENGTH;
+  const covered = shareMatched(wanted, drawn);
+  const onTarget = shareMatched(drawn, wanted);
+  // Stray line gets more leeway on direction, so a shaky finger on the right line doesn't count.
+  const hasExtra = (1 - shareMatched(drawn, wanted, STRAY_LEAN)) * drawn.length * SPACING > MAX_EXTRA_LENGTH;
 
   return {
     accepted: missing.length === 0 && !hasExtra,
@@ -97,8 +120,32 @@ function scorePlaced(drawing: readonly Stroke[], shape: readonly Stroke[]): Carv
   };
 }
 
-/** The share of `points` that lie within tolerance of any of `others`. */
-function shareNear(points: readonly Point[], others: readonly Point[]): number {
-  const near = points.filter((point) => others.some((other) => distance(point, other) <= TOLERANCE));
-  return near.length / points.length;
+function marksOf(stroke: Stroke): Mark[] {
+  const points = resample(stroke, SPACING);
+  return points.map((at, index) => {
+    const back = points[Math.max(0, index - HEADING_SPAN)] ?? at;
+    const ahead = points[Math.min(points.length - 1, index + HEADING_SPAN)] ?? at;
+    const heading = ([ax, ay]: Point, [bx, by]: Point) => Math.atan2(by - ay, bx - ax);
+    // Behind, ahead and across, so the point on a corner counts for both of its lines.
+    const spans: [Point, Point][] = [[back, at], [at, ahead], [back, ahead]];
+    return { at, headings: spans.filter(([a, b]) => distance(a, b) > 0).map(([a, b]) => heading(a, b)) };
+  });
+}
+
+/** The angle between two lines, whichever end each was drawn from. */
+function lean(a: number, b: number): number {
+  const turn = Math.abs(a - b) % Math.PI;
+  return Math.min(turn, Math.PI - turn);
+}
+
+/** The share of `marks` that have one of `others` close by and running the same way. */
+function shareMatched(marks: readonly Mark[], others: readonly Mark[], maxLean = MAX_LEAN): number {
+  const matched = marks.filter(({ at, headings }) =>
+    others.some(
+      (other) =>
+        distance(at, other.at) <= TOLERANCE &&
+        headings.some((mine) => other.headings.some((theirs) => lean(mine, theirs) <= maxLean)),
+    ),
+  );
+  return matched.length / marks.length;
 }

@@ -3,6 +3,8 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 import { emptyProgress, recordCarved, serializeProgress } from "@/domain/progress/progress";
+import type { Rune } from "@/domain/content-schema";
+import { recallQuestions } from "@/domain/scene/recall";
 import { piecesOf } from "@/domain/strokes/pieces";
 
 import { content } from "../../../content";
@@ -11,8 +13,13 @@ import { progressStore } from "../progress/useProgress";
 import { Stone } from "../stone/Stone";
 import { Scene } from "./Scene";
 
-const [uruz, ansuz, laguz] = content.runes;
-if (!uruz || !ansuz || !laguz) throw new Error("expected 3 runes");
+function rune(id: string): Rune {
+  const found = content.runes.find((entry) => entry.id === id);
+  if (!found) throw new Error(`${id} isn't written`);
+  return found;
+}
+
+const [uruz, ansuz, laguz] = [rune("uruz"), rune("ansuz"), rune("laguz")];
 
 beforeEach(() => {
   window.localStorage.clear();
@@ -102,12 +109,15 @@ test("recall marks answers and records them", () => {
   click("Next");
   click("Next");
 
-  click("a");
+  const [sound, mixed, shape] = recallQuestions(laguz, content.runes, ["uruz", "ansuz", "laguz"]);
+  if (!sound || !mixed || !shape) throw new Error("expected 3 questions");
+  const wrong = sound.options.find((id) => id !== "laguz") ?? "";
+  click(rune(wrong).transliteration);
   says(/Not that one/);
   click("Continue");
   click(/Rune choice 1/);
   click("Continue");
-  click(/Rune choice 3/);
+  click(new RegExp(`Rune choice ${shape.options.indexOf("laguz") + 1}:`));
   says(/^Right\./);
   click("Continue");
 

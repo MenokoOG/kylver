@@ -71,7 +71,7 @@ function Reading({ inscription, content }: { inscription: Inscription; content: 
 export function ReadWord({ rune, content }: { rune: Rune; content: Content }) {
   const progress = progressOf(useProgress());
   const inscription = lessonInscription(content.inscriptions, rune.id);
-  if (inscription === undefined) return <p>There&apos;s no word for this rune yet.</p>;
+  if (inscription === undefined) return <p>We don&apos;t have a sourced word for this rune yet.</p>;
 
   const missing = missingRunes(inscription, progress.carved);
   if (missing.length === 0) return <Reading inscription={inscription} content={content} />;

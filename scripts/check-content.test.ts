@@ -9,13 +9,13 @@ function run(checked: typeof content) {
 }
 
 test("good content exits 0 and says how many runes are written", () => {
-  expect(run(content)).toEqual({ code: 0, output: "Content check passed: 3 of 24 runes written." });
+  expect(run(content)).toEqual({ code: 0, output: "Content check passed: 9 of 24 runes written." });
 });
 
 test("bad content exits 1 and lists each problem", () => {
   const { code, output } = run({ ...content, stanzas: [] });
 
   expect(code).toBe(1);
-  expect(output).toContain("failed with 3 problem(s)");
+  expect(output).toContain("failed with 9 problem(s)");
   expect(output).toContain("runes[laguz] has no poem stanza");
 });

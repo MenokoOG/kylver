@@ -21,6 +21,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - A dating claim for the Old English rune poem, shown with its stanza.
 - Warnings when progress can't be saved, and a download of damaged progress before starting fresh.
 
+- The rest of the first group: fehu, thurisaz, raido, kaunan, gebo and wunjo, with stanzas and a short piece on Reginn.
+
 ### Changed
+- Carving now checks which way each line runs and compares every rune at one size. Before this, ansuz drawn for fehu was accepted.
+- Stroke buttons offer at most 8 choices, and recall questions vary their wrong answers.
 - Each rune's first beat also gives its names in later sources, with citations.
 - The placeholder home page is replaced by the stone.

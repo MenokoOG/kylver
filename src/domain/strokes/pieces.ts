@@ -43,12 +43,25 @@ export function describeShape(strokes: readonly Stroke[]): string {
 
 const mirrored = (stroke: Stroke): Stroke => stroke.map(([x, y]): Point => [100 - x, y]);
 
-/** Every piece of every written rune, plus mirror images as wrong answers, sorted by name. */
-export function pieceChoices(runes: readonly (readonly Stroke[])[]): Piece[] {
+/** How many buttons a learner picks from, unless the rune itself needs more. */
+const CHOICES = 8;
+
+/**
+ * The rune's own pieces, plus wrong answers from other runes and mirror images, sorted by name. The
+ * number stays small however many runes are written, and the same rune always gets the same set.
+ */
+export function pieceChoices(shapes: readonly (readonly Stroke[])[], runes: readonly (readonly Stroke[])[]): Piece[] {
+  const own = shapes.flatMap(piecesOf);
   const all = runes.flatMap((strokes) => [...piecesOf(strokes), ...piecesOf(strokes.map(mirrored))]);
   // Reversed first, so a real piece wins over a mirrored one with the same name.
-  const byName = new Map(all.toReversed().map((piece) => [piece.name, piece]));
-  return [...byName.values()].toSorted((a, b) => a.name.localeCompare(b.name));
+  const byName = new Map([...all, ...own].toReversed().map((piece) => [piece.name, piece]));
+  const wanted = new Set(own.map(({ name }) => name));
+  const wrong = [...byName.values()].filter(({ name }) => !wanted.has(name)).toSorted((a, b) => a.name.localeCompare(b.name));
+  const count = Math.min(wrong.length, Math.max(CHOICES - wanted.size, 4));
+  // Spread across the list, so the wrong answers aren't all uprights or all slants.
+  const picked = Array.from({ length: count }, (_, index) => wrong[Math.floor((index * wrong.length) / count)]);
+  const real = [...byName.values()].filter(({ name }) => wanted.has(name));
+  return [...real, ...picked.filter((piece) => piece !== undefined)].toSorted((a, b) => a.name.localeCompare(b.name));
 }
 
 /** True when the picked names are exactly the pieces of one of the shapes. */
