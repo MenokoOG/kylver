@@ -88,6 +88,13 @@ test("the story shows the stanza, its date and any legend, and says when there i
   says(/no sourced link/);
 });
 
+test("the first beat gives the later names with their label and source", () => {
+  render(<Scene rune={laguz} content={content} />);
+
+  says(/lögr in Old Norse/);
+  says(/Dickins/);
+});
+
 test("recall marks answers and records them", () => {
   save("uruz", "ansuz", "laguz");
   render(<Scene rune={laguz} content={content} />);
