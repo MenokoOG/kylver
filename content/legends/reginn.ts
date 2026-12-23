@@ -2,7 +2,7 @@ import type { Legend } from "../../src/domain/content-schema.ts";
 
 export const reginn: Legend = {
   id: "reginn",
-  runeIds: ["raido"],
+  runeIds: ["raidho"],
   figure: "Reginn the smith",
   retelling: [
     {

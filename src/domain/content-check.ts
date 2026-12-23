@@ -102,6 +102,9 @@ function checkRunes(content: Content): string[] {
     if (rune.order !== order) problems.push(`runes[${rune.id}] order should be ${order}`);
     if (rune.group !== group) problems.push(`runes[${rune.id}] group should be ${group}`);
     if (!withStanza.has(rune.id)) problems.push(`runes[${rune.id}] has no poem stanza`);
+    if (rune.variants.length > 0 && rune.variantNote === undefined) {
+      problems.push(`runes[${rune.id}] has a variant shape with no variantNote to cite it`);
+    }
     return problems;
   });
 }

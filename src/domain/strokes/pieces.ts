@@ -57,7 +57,7 @@ export function pieceChoices(shapes: readonly (readonly Stroke[])[], runes: read
   const byName = new Map([...all, ...own].toReversed().map((piece) => [piece.name, piece]));
   const wanted = new Set(own.map(({ name }) => name));
   const wrong = [...byName.values()].filter(({ name }) => !wanted.has(name)).toSorted((a, b) => a.name.localeCompare(b.name));
-  const count = Math.min(wrong.length, Math.max(CHOICES - wanted.size, 4));
+  const count = Math.min(wrong.length, Math.max(CHOICES - wanted.size, 3));
   // Spread across the list, so the wrong answers aren't all uprights or all slants.
   const picked = Array.from({ length: count }, (_, index) => wrong[Math.floor((index * wrong.length) / count)]);
   const real = [...byName.values()].filter(({ name }) => wanted.has(name));
