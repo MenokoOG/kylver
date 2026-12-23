@@ -58,7 +58,7 @@ describe("sources", () => {
 
   test("Wikipedia can't be a source", () => {
     expect(broken((c) => { first(c.sources).url = "https://en.wikipedia.org/wiki/Alu_(runic)"; }))
-      .toEqual(["sources[looijenga-2003] Wikipedia is a lead, never the citation"]);
+      .toEqual(["sources[academy] Wikipedia is a lead, never the citation"]);
   });
 });
 
@@ -88,6 +88,8 @@ describe("runes", () => {
 
   test("a bindrune can't use a rune that isn't written yet", () => {
     const problems = broken((c) => {
+      c.runes = c.runes.filter(({ id }) => id !== "tiwaz");
+      c.stanzas = c.stanzas.filter(({ runeId }) => runeId !== "tiwaz");
       c.bindrunes.push({
         id: "sample",
         runeIds: ["tiwaz", "tiwaz"],

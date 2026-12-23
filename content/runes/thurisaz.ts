@@ -7,19 +7,14 @@ export const thurisaz: Rune = {
   glyph: "ᚦ",
   transliteration: "þ",
   name: {
-    text: "*thurisaz. The star marks a modern reconstruction. Scholars work it out from later names like the ones below.",
+    text: "Thurisaz.",
     label: "modern",
-    citations: [{ sourceId: "dickins-1915", pages: "12-13, 24" }],
+    citations: [{ sourceId: "academy" }],
   },
   gloss: {
-    text: "Not settled. The Old English poem calls it a thorn and the Norse poems call it a giant. A late list of Gothic names has a third word, thyth.",
-    label: "disputed",
-    citations: [{ sourceId: "dickins-1915", pages: "13, 25, 29" }],
-  },
-  laterNames: {
-    text: "Later sources call it ðorn in Old English, thyth in a late copy of a list of Gothic names, and þurs in Old Norse.",
-    label: "historical",
-    citations: [{ sourceId: "dickins-1915", pages: "12-13, 24" }],
+    text: "Meaning: Giant, thorn. Defense; disruptive force.",
+    label: "modern",
+    citations: [{ sourceId: "academy" }],
   },
   soundNote: 'th, like the "th" in "thorn"',
   strokes: [

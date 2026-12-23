@@ -7,22 +7,14 @@ export const laguz: Rune = {
   glyph: "ᛚ",
   transliteration: "l",
   name: {
-    text: "*laguz. The star means the name is a reconstruction. Rune names were first written down centuries later.",
-    label: "historical",
-    citations: [{ sourceId: "looijenga-2003", pages: "6-7" }],
+    text: "Laguz.",
+    label: "modern",
+    citations: [{ sourceId: "academy" }],
   },
   gloss: {
-    text: "Water: a lake or the sea.",
-    label: "historical",
-    citations: [
-      { sourceId: "looijenga-2003", pages: "7, 154" },
-      { sourceId: "dickins-1915", pages: "18-19" },
-    ],
-  },
-  laterNames: {
-    text: "Later sources call it lagu in Old English, laaz in a late copy of a list of Gothic names, and lögr in Old Norse.",
-    label: "historical",
-    citations: [{ sourceId: "dickins-1915", pages: "18-19, 32" }],
+    text: "Meaning: Water, flow. Intuition; currents.",
+    label: "modern",
+    citations: [{ sourceId: "academy" }],
   },
   soundNote: 'l, like the "l" in "leaf"',
   strokes: [

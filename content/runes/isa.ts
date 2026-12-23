@@ -7,19 +7,14 @@ export const isa: Rune = {
   glyph: "ᛁ",
   transliteration: "i",
   name: {
-    text: "*isa. The star marks a modern reconstruction. Scholars work it out from later names like the ones below.",
+    text: "Isa.",
     label: "modern",
-    citations: [{ sourceId: "dickins-1915", pages: "14, 26" }],
+    citations: [{ sourceId: "academy" }],
   },
   gloss: {
-    text: "Ice. All three rune poems take it that way.",
-    label: "historical",
-    citations: [{ sourceId: "dickins-1915", pages: "15, 27, 31" }],
-  },
-  laterNames: {
-    text: "Later sources call it is in Old English and ís in Old Norse.",
-    label: "historical",
-    citations: [{ sourceId: "dickins-1915", pages: "14, 26" }],
+    text: "Meaning: Ice. Stillness; focus.",
+    label: "modern",
+    citations: [{ sourceId: "academy" }],
   },
   soundNote: "i, like the \"i\" in \"machine\"",
   strokes: [

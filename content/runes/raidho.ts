@@ -7,19 +7,14 @@ export const raidho: Rune = {
   glyph: "ᚱ",
   transliteration: "r",
   name: {
-    text: "*raidho. The star marks a modern reconstruction. Scholars work it out from later names like the ones below.",
+    text: "Raidho.",
     label: "modern",
-    citations: [{ sourceId: "dickins-1915", pages: "14, 24" }],
+    citations: [{ sourceId: "academy" }],
   },
   gloss: {
-    text: "Usually read as riding, which is what both Norse poems mean. Dickins also reports another scholar's suggestion, a ship's tackle or harness.",
-    label: "disputed",
-    citations: [{ sourceId: "dickins-1915", pages: "14, 25, 29" }],
-  },
-  laterNames: {
-    text: "Later sources call it rad in Old English, reda in a late copy of a list of Gothic names, and reið in Old Norse.",
-    label: "historical",
-    citations: [{ sourceId: "dickins-1915", pages: "14, 24, 28" }],
+    text: "Meaning: Ride, journey. Travel; right order.",
+    label: "modern",
+    citations: [{ sourceId: "academy" }],
   },
   soundNote: 'r, like the "r" in "road"',
   strokes: [
@@ -44,9 +39,4 @@ export const raidhoStanza: Stanza = {
   ].join("\n"),
   translator: "Kylver",
   citations: [{ sourceId: "dickins-1915", pages: "14-15" }],
-  note: {
-    text: "These lines are hard to translate. Dickins doubts the usual reading, in which riding only seems easy from indoors.",
-    label: "disputed",
-    citations: [{ sourceId: "dickins-1915", pages: "14" }],
-  },
 };

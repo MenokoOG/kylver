@@ -11,7 +11,7 @@ export const MAX_PROGRESS_LENGTH = 100_000;
 const count = z.int().min(0);
 
 /** Rune ids that have changed. Progress saved under the old id moves to the new one. */
-const RENAMED: Record<string, RuneId> = { kaunan: "kenaz", raido: "raidho" };
+const RENAMED: Record<string, RuneId> = { kaunan: "kenaz", raido: "raidho", berkanan: "berkano", othalan: "othala" };
 const currentId = (id: unknown) => (typeof id === "string" && Object.hasOwn(RENAMED, id) ? RENAMED[id] : id);
 const renameCarved = (ids: unknown) => (Array.isArray(ids) ? ids.map(currentId) : ids);
 const renameReviews = (reviews: unknown) =>

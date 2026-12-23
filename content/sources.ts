@@ -2,6 +2,14 @@ import type { Source } from "../src/domain/content-schema.ts";
 
 export const sources: Source[] = [
   {
+    id: "academy",
+    author: "Lawrence Jefferson II",
+    title: "Elder Futhark Academy rune data",
+    publisher: "Elder Futhark Academy, elderFuthark.js",
+    year: 2026,
+    rightsNote: "The owner's own data. Its names, meanings and notes are used as written.",
+  },
+  {
     id: "looijenga-2003",
     author: "Tineke Looijenga",
     title: "Texts and Contexts of the Oldest Runic Inscriptions",

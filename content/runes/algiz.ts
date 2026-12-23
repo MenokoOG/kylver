@@ -7,21 +7,16 @@ export const algiz: Rune = {
   glyph: "ᛉ",
   transliteration: "z",
   name: {
-    text: "*algiz. The star marks a modern reconstruction. The reconstruction is very uncertain.",
+    text: "Algiz.",
     label: "modern",
-    citations: [{ sourceId: "dickins-1915", pages: "16-17" }],
+    citations: [{ sourceId: "academy" }],
   },
   gloss: {
-    text: "Unknown. The Old English stanza is about a kind of sedge or rush. Some have read an elk into the name, but Dickins says an earlier form of it can't be linked to the word for elk.",
-    label: "disputed",
-    citations: [{ sourceId: "dickins-1915", pages: "16-17" }],
+    text: "Meaning: Elk, protection. Shielding; help.",
+    label: "modern",
+    citations: [{ sourceId: "academy" }],
   },
-  laterNames: {
-    text: "The Old English manuscript tradition writes it eolhx. A manuscript at Salzburg has ilcs.",
-    label: "historical",
-    citations: [{ sourceId: "dickins-1915", pages: "16-17" }],
-  },
-  soundNote: "z, like the \"z\" in \"buzz\". No word began with this sound.",
+  soundNote: "z or r, like the \"z\" in \"buzz\". No word began with this sound.",
   strokes: [
     [[50, 95], [50, 5]],
     [[22, 15], [50, 45], [78, 15]],

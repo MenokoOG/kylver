@@ -7,19 +7,14 @@ export const hagalaz: Rune = {
   glyph: "ᚺ",
   transliteration: "h",
   name: {
-    text: "*hagalaz. The star marks a modern reconstruction. Scholars work it out from later names like the ones below.",
+    text: "Hagalaz.",
     label: "modern",
-    citations: [{ sourceId: "dickins-1915", pages: "14-15, 25" }],
+    citations: [{ sourceId: "academy" }],
   },
   gloss: {
-    text: "Hail. All three rune poems take it that way.",
-    label: "historical",
-    citations: [{ sourceId: "dickins-1915", pages: "15, 25, 31" }],
-  },
-  laterNames: {
-    text: "Later sources call it hægl in Old English, haal in a late copy of a list of Gothic names, and hagall in Old Norse.",
-    label: "historical",
-    citations: [{ sourceId: "dickins-1915", pages: "14-15, 25" }],
+    text: "Meaning: Hail. Disruption; reset.",
+    label: "modern",
+    citations: [{ sourceId: "academy" }],
   },
   soundNote: "h, like the \"h\" in \"hall\"",
   strokes: [
