@@ -7,19 +7,14 @@ export const nauthiz: Rune = {
   glyph: "ᚾ",
   transliteration: "n",
   name: {
-    text: "*nauthiz. The star marks a modern reconstruction. Scholars work it out from later names like the ones below.",
+    text: "Nauthiz.",
     label: "modern",
-    citations: [{ sourceId: "dickins-1915", pages: "15, 26" }],
+    citations: [{ sourceId: "academy" }],
   },
   gloss: {
-    text: "Need or hardship. The poems speak of trouble and of being left with little choice.",
-    label: "historical",
-    citations: [{ sourceId: "dickins-1915", pages: "15, 27, 31" }],
-  },
-  laterNames: {
-    text: "Later sources call it nyd in Old English and nauðr in Old Norse. A late list of Gothic names may call it noicz, though Dickins marks that with a question.",
-    label: "historical",
-    citations: [{ sourceId: "dickins-1915", pages: "15, 26" }],
+    text: "Meaning: Need. Constraint; endurance.",
+    label: "modern",
+    citations: [{ sourceId: "academy" }],
   },
   soundNote: "n, like the \"n\" in \"need\"",
   strokes: [

@@ -7,19 +7,14 @@ export const wunjo: Rune = {
   glyph: "ᚹ",
   transliteration: "w",
   name: {
-    text: "*wunjo. The star marks a modern reconstruction. Scholars work it out from later names like the ones below.",
+    text: "Wunjo.",
     label: "modern",
-    citations: [{ sourceId: "dickins-1915", pages: "14-15" }],
+    citations: [{ sourceId: "academy" }],
   },
   gloss: {
-    text: "Joy or bliss, as Dickins reads the Old English stanza. The Norse poems have no stanza for this rune.",
-    label: "historical",
-    citations: [{ sourceId: "dickins-1915", pages: "7, 15" }],
-  },
-  laterNames: {
-    text: "The Old English tradition calls it wyn. The stanza itself opens with the form wenne.",
-    label: "historical",
-    citations: [{ sourceId: "dickins-1915", pages: "14-15" }],
+    text: "Meaning: Joy. Harmony; delight.",
+    label: "modern",
+    citations: [{ sourceId: "academy" }],
   },
   soundNote: 'w, like the "w" in "wind"',
   strokes: [

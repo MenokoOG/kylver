@@ -7,19 +7,14 @@ export const eihwaz: Rune = {
   glyph: "ᛇ",
   transliteration: "ï",
   name: {
-    text: "*eihwaz. The star marks a modern reconstruction. Dickins suggests the name may have been *īhwiz.",
+    text: "Eihwaz.",
     label: "modern",
-    citations: [{ sourceId: "dickins-1915", pages: "16" }],
+    citations: [{ sourceId: "academy" }],
   },
   gloss: {
-    text: "Usually read as the yew tree, as in the Old English poem. Dickins says the sound it stood for in the oldest row is quite unknown.",
-    label: "disputed",
-    citations: [{ sourceId: "dickins-1915", pages: "16-17" }],
-  },
-  laterNames: {
-    text: "The Old English poem calls it eoh, a yew. A manuscript at Salzburg has ih.",
-    label: "historical",
-    citations: [{ sourceId: "dickins-1915", pages: "16" }],
+    text: "Meaning: Yew. Resilience; axis.",
+    label: "modern",
+    citations: [{ sourceId: "academy" }],
   },
   soundNote: "ï, a vowel made at the front of the mouth. Its exact sound is unsettled, and it is often written \"ei\".",
   strokes: [

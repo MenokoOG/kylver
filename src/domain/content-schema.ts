@@ -11,7 +11,8 @@ const text = z.string().trim().min(1);
 const id = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "use lowercase words joined by hyphens");
 export const runeIdSchema = z.enum(RUNE_IDS);
 
-const citation = z.strictObject({ sourceId: id, pages: text });
+/** Pages are left out only for sources without them, such as a data file. */
+const citation = z.strictObject({ sourceId: id, pages: text.optional() });
 const citations = z.array(citation).min(1, "needs at least one citation");
 
 export const claimSchema = z.strictObject({
@@ -41,8 +42,6 @@ export const runeSchema = z.strictObject({
   transliteration: text,
   name: claimSchema,
   gloss: claimSchema,
-  /** What later sources call the rune. None of them is an Elder Futhark source. */
-  laterNames: claimSchema,
   soundNote: text,
   strokes,
   variants: z.array(strokes),

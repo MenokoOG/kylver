@@ -7,19 +7,14 @@ export const kenaz: Rune = {
   glyph: "ᚲ",
   transliteration: "k",
   name: {
-    text: "*kenaz. The star marks a modern reconstruction from the Old English name, cen. Some books give *kaunan instead, after the Norse kaun.",
+    text: "Kenaz.",
     label: "modern",
-    citations: [{ sourceId: "dickins-1915", pages: "14, 24" }],
+    citations: [{ sourceId: "academy" }],
   },
   gloss: {
-    text: "Not settled. The Norse poems call it an ulcer, a kind of sore. The Old English poem calls it a torch.",
-    label: "disputed",
-    citations: [{ sourceId: "dickins-1915", pages: "14, 25, 29" }],
-  },
-  laterNames: {
-    text: "Later sources call it cen in Old English and kaun in Old Norse. A late list of Gothic names may call it chozma, though Dickins marks that with a question.",
-    label: "historical",
-    citations: [{ sourceId: "dickins-1915", pages: "14, 24" }],
+    text: "Meaning: Torch, knowledge. Revelation; learning.",
+    label: "modern",
+    citations: [{ sourceId: "academy" }],
   },
   soundNote: 'k, like the "k" in "keep"',
   strokes: [

@@ -7,19 +7,14 @@ export const sowilo: Rune = {
   glyph: "ᛋ",
   transliteration: "s",
   name: {
-    text: "*sowilo. The star marks a modern reconstruction. Scholars work it out from later names like the ones below.",
+    text: "Sowilo.",
     label: "modern",
-    citations: [{ sourceId: "dickins-1915", pages: "17, 26" }],
+    citations: [{ sourceId: "academy" }],
   },
   gloss: {
-    text: "The sun. All three rune poems take it that way.",
-    label: "historical",
-    citations: [{ sourceId: "dickins-1915", pages: "17, 27, 31" }],
-  },
-  laterNames: {
-    text: "Later sources call it sigel in Old English, sugil in a late copy of a list of Gothic names, and sól in Old Norse.",
-    label: "historical",
-    citations: [{ sourceId: "dickins-1915", pages: "17, 26" }],
+    text: "Meaning: Sun. Success; clarity.",
+    label: "modern",
+    citations: [{ sourceId: "academy" }],
   },
   soundNote: "s, like the \"s\" in \"sun\"",
   strokes: [

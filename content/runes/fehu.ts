@@ -7,19 +7,14 @@ export const fehu: Rune = {
   glyph: "ᚠ",
   transliteration: "f",
   name: {
-    text: "*fehu. The star marks a modern reconstruction. Scholars work it out from later names like the ones below.",
+    text: "Fehu.",
     label: "modern",
-    citations: [{ sourceId: "dickins-1915", pages: "12, 24" }],
+    citations: [{ sourceId: "academy" }],
   },
   gloss: {
-    text: "Wealth. All three rune poems take it that way.",
-    label: "historical",
-    citations: [{ sourceId: "dickins-1915", pages: "13, 25, 29" }],
-  },
-  laterNames: {
-    text: "Later sources call it feoh in Old English, fe in a late copy of a list of Gothic names, and fé in Old Norse.",
-    label: "historical",
-    citations: [{ sourceId: "dickins-1915", pages: "12, 24" }],
+    text: "Meaning: Cattle, wealth. Mobile wealth; prosperity.",
+    label: "modern",
+    citations: [{ sourceId: "academy" }],
   },
   soundNote: 'f, like the "f" in "fire"',
   strokes: [

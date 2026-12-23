@@ -7,19 +7,14 @@ export const perthro: Rune = {
   glyph: "ᛈ",
   transliteration: "p",
   name: {
-    text: "*perthro. The star marks a modern reconstruction. The reconstruction is very uncertain.",
+    text: "Perthro.",
     label: "modern",
-    citations: [{ sourceId: "dickins-1915", pages: "16" }],
+    citations: [{ sourceId: "academy" }],
   },
   gloss: {
-    text: "Unknown. Dickins says none of the suggested meanings can be relied on, and translates it as a chessman with a question mark.",
-    label: "disputed",
-    citations: [{ sourceId: "dickins-1915", pages: "16-17" }],
-  },
-  laterNames: {
-    text: "The Old English poem calls it peorð, and a late copy of a list of Gothic names has pertra. The Norse poems have no stanza for this rune.",
-    label: "historical",
-    citations: [{ sourceId: "dickins-1915", pages: "16, 24-27" }],
+    text: "Meaning: Lot cup, chance. Mystery; probability.",
+    label: "modern",
+    citations: [{ sourceId: "academy" }],
   },
   soundNote: "p, like the \"p\" in \"pin\"",
   strokes: [

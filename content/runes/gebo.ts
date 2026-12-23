@@ -7,19 +7,14 @@ export const gebo: Rune = {
   glyph: "ᚷ",
   transliteration: "g",
   name: {
-    text: "*gebo. The star marks a modern reconstruction. Scholars work it out from later names like the ones below.",
+    text: "Gebo.",
     label: "modern",
-    citations: [{ sourceId: "dickins-1915", pages: "15" }],
+    citations: [{ sourceId: "academy" }],
   },
   gloss: {
-    text: "Generosity, the giving of gifts. The Norse poems have no stanza for this rune.",
-    label: "historical",
-    citations: [{ sourceId: "dickins-1915", pages: "7, 15" }],
-  },
-  laterNames: {
-    text: "Later sources call it gyfu in Old English, and a late list of Gothic names calls it geuua.",
-    label: "historical",
-    citations: [{ sourceId: "dickins-1915", pages: "15" }],
+    text: "Meaning: Gift, exchange. Reciprocity; partnership.",
+    label: "modern",
+    citations: [{ sourceId: "academy" }],
   },
   soundNote: 'g, like the "g" in "give"',
   strokes: [

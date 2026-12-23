@@ -5,7 +5,7 @@ import styles from "./Scene.module.css";
 export function Citations({ citations, sources }: { citations: Claim["citations"]; sources: readonly Source[] }) {
   const text = citations.map(({ sourceId, pages }) => {
     const source = sources.find(({ id }) => id === sourceId);
-    return `${source?.author ?? sourceId}, ${source?.title ?? ""} (${source?.year ?? "?"}), p. ${pages}`;
+    return `${source?.author ?? sourceId}, ${source?.title ?? ""} (${source?.year ?? "?"})${pages === undefined ? "" : `, p. ${pages}`}`;
   });
   return <cite className={styles.cite}>{text.join("; ")}</cite>;
 }

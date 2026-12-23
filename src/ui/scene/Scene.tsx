@@ -30,7 +30,6 @@ function Meet({ rune, content }: { rune: Rune; content: Content }) {
       <p className={styles.sound}>Sound: {rune.soundNote}</p>
       <ClaimText claim={rune.name} sources={content.sources} />
       <ClaimText claim={rune.gloss} sources={content.sources} />
-      <ClaimText claim={rune.laterNames} sources={content.sources} />
       {rune.variantNote !== undefined && (
         <>
           {rune.variants.map((shape) => (

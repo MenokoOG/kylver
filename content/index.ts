@@ -21,13 +21,20 @@ import { raidho, raidhoStanza } from "./runes/raidho.ts";
 import { thurisaz, thurisazStanza } from "./runes/thurisaz.ts";
 import { uruz, uruzStanza } from "./runes/uruz.ts";
 import { wunjo, wunjoStanza } from "./runes/wunjo.ts";
+import { tiwaz, tiwazStanza } from "./runes/tiwaz.ts";
+import { berkano, berkanoStanza } from "./runes/berkano.ts";
+import { ehwaz, ehwazStanza } from "./runes/ehwaz.ts";
+import { mannaz, mannazStanza } from "./runes/mannaz.ts";
+import { ingwaz, ingwazStanza } from "./runes/ingwaz.ts";
+import { dagaz, dagazStanza } from "./runes/dagaz.ts";
+import { othala, othalaStanza } from "./runes/othala.ts";
 import { sources } from "./sources.ts";
 
 export const content: Content = {
   sources,
-  runes: [fehu, uruz, thurisaz, ansuz, raidho, kenaz, gebo, wunjo, hagalaz, nauthiz, isa, jera, eihwaz, perthro, algiz, sowilo, laguz],
+  runes: [fehu, uruz, thurisaz, ansuz, raidho, kenaz, gebo, wunjo, hagalaz, nauthiz, isa, jera, eihwaz, perthro, algiz, sowilo, tiwaz, berkano, ehwaz, mannaz, laguz, ingwaz, dagaz, othala],
   poems: [oldEnglishPoem],
-  stanzas: [fehuStanza, uruzStanza, thurisazStanza, ansuzStanza, raidhoStanza, kenazStanza, geboStanza, wunjoStanza, hagalazStanza, nauthizStanza, isaStanza, jeraStanza, eihwazStanza, perthroStanza, algizStanza, sowiloStanza, laguzStanza],
+  stanzas: [fehuStanza, uruzStanza, thurisazStanza, ansuzStanza, raidhoStanza, kenazStanza, geboStanza, wunjoStanza, hagalazStanza, nauthizStanza, isaStanza, jeraStanza, eihwazStanza, perthroStanza, algizStanza, sowiloStanza, tiwazStanza, berkanoStanza, ehwazStanza, mannazStanza, laguzStanza, ingwazStanza, dagazStanza, othalaStanza],
   legends: [odin, reginn, frodi],
   inscriptions: [elgesem],
   bindrunes: [],

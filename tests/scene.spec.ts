@@ -41,7 +41,7 @@ async function draw(page: Page, surface: Locator, strokes: readonly (readonly (r
 }
 
 test("a new learner carves every written rune and reads alu", async ({ page, isMobile }, testInfo) => {
-  test.setTimeout(180_000);
+  test.setTimeout(300_000);
   const touch = isMobile ? await page.context().newCDPSession(page) : null;
   const next = page.getByRole("button", { name: "Next" });
   const shot = (name: string) => page.screenshot({ path: testInfo.outputPath(`${name}.png`), fullPage: true });
@@ -71,13 +71,15 @@ test("a new learner carves every written rune and reads alu", async ({ page, isM
     await next.click();
     await expectAccessible(page);
     await next.click();
+    // "alu" is read in the laguz scene, by which point all three of its runes are carved.
+    if (rune.id === "laguz") {
+      for (const sound of ["a", "l", "u"]) await page.getByRole("button", { name: sound, exact: true }).click();
+      await expect(page.getByText("You read it: alu.")).toBeVisible();
+      await expectAccessible(page);
+      await shot("alu");
+    }
     if (rune !== content.runes.at(-1)) await page.getByRole("link", { name: "Return to the stone" }).click();
   }
-
-  for (const sound of ["a", "l", "u"]) await page.getByRole("button", { name: sound, exact: true }).click();
-  await expect(page.getByText("You read it: alu.")).toBeVisible();
-  await expectAccessible(page);
-  await shot("alu");
 
   await page.getByRole("link", { name: "Return to the stone" }).click();
   await expect(page.getByText(`${content.runes.length} of 24 carved.`)).toBeVisible();

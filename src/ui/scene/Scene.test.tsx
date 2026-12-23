@@ -95,11 +95,11 @@ test("the story shows the stanza, its date and any legend, and says when there i
   says(/no sourced link/);
 });
 
-test("the first beat gives the later names with their label and source", () => {
+test("the first beat gives the meaning with its label and a source that has no pages", () => {
   render(<Scene rune={laguz} content={content} />);
 
-  says(/lögr in Old Norse/);
-  says(/Dickins/);
+  says(/Meaning: Water, flow/);
+  says(/Elder Futhark Academy rune data \(2026\)$/);
 });
 
 test("recall marks answers and records them", () => {

@@ -7,22 +7,14 @@ export const uruz: Rune = {
   glyph: "ᚢ",
   transliteration: "u",
   name: {
-    text: "*uruz. The star means the name is a reconstruction. Rune names were first written down centuries later.",
-    label: "historical",
-    citations: [{ sourceId: "looijenga-2003", pages: "6-7" }],
+    text: "Uruz.",
+    label: "modern",
+    citations: [{ sourceId: "academy" }],
   },
   gloss: {
-    text: "Usually read as the aurochs, a large wild ox, as in the Old English poem. The later Icelandic poem gives the name another meaning: a rain shower.",
-    label: "disputed",
-    citations: [
-      { sourceId: "looijenga-2003", pages: "7" },
-      { sourceId: "dickins-1915", pages: "12-13, 28-29" },
-    ],
-  },
-  laterNames: {
-    text: "Later sources call it ur in Old English, uraz in a late copy of a list of Gothic names, and úr in Old Norse.",
-    label: "historical",
-    citations: [{ sourceId: "dickins-1915", pages: "12-13, 28" }],
+    text: "Meaning: Aurochs, strength. Raw power; vitality.",
+    label: "modern",
+    citations: [{ sourceId: "academy" }],
   },
   soundNote: 'u, like the "oo" in "boot"',
   strokes: [
