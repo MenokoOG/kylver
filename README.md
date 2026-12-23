@@ -27,6 +27,13 @@ npx playwright install chromium   # first time only
 npm run test:browser              # needs a build first
 ```
 
+## Layout
+
+- `content/`: runes, poems, legends and inscriptions
+- `src/domain/`: carving score, review schedule, reading score, progress and the content check. Plain TypeScript with no React and no network
+- `src/app/`: pages
+- `docs/adr/`: why things are the way they are
+
 ## Content
 
 Runes, poems, legends and inscriptions are typed files in `content/`. The build stops if a claim has no citation or no label (`historical`, `disputed` or `modern`), if a rune has no poem stanza, or if a test inscription repeats a word from the lessons. Scholarly sources only: Wikipedia is refused.

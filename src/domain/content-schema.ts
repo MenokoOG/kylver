@@ -9,7 +9,7 @@ export const RUNE_IDS = [
 
 const text = z.string().trim().min(1);
 const id = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "use lowercase words joined by hyphens");
-const runeId = z.enum(RUNE_IDS);
+export const runeIdSchema = z.enum(RUNE_IDS);
 
 const citation = z.strictObject({ sourceId: id, pages: text });
 const citations = z.array(citation).min(1, "needs at least one citation");
@@ -34,7 +34,7 @@ const coordinate = z.int().min(0).max(100);
 const strokes = z.array(z.array(z.tuple([coordinate, coordinate])).min(2)).min(1);
 
 export const runeSchema = z.strictObject({
-  id: runeId,
+  id: runeIdSchema,
   order: z.int().min(1).max(24),
   group: z.int().min(1).max(3),
   glyph: z.string().regex(/^[\u16A0-\u16EA]$/, "must be one runic character"),
@@ -47,7 +47,7 @@ export const runeSchema = z.strictObject({
 });
 
 export const stanzaSchema = z.strictObject({
-  runeId,
+  runeId: runeIdSchema,
   poem: z.enum(["old-english", "norwegian", "icelandic"]),
   originalText: text,
   translation: text,
@@ -58,7 +58,7 @@ export const stanzaSchema = z.strictObject({
 
 export const legendSchema = z.strictObject({
   id,
-  runeIds: z.array(runeId).min(1),
+  runeIds: z.array(runeIdSchema).min(1),
   figure: text,
   retelling: z.array(claimSchema).min(1),
 });
@@ -69,7 +69,7 @@ export const inscriptionSchema = z.strictObject({
   findPlace: text,
   dating: claimSchema,
   direction: z.enum(["left-to-right", "right-to-left"]),
-  runeIds: z.array(runeId).min(1),
+  runeIds: z.array(runeIdSchema).min(1),
   transliteration: text,
   reading: claimSchema,
   meaning: claimSchema,
@@ -78,11 +78,12 @@ export const inscriptionSchema = z.strictObject({
 
 export const bindruneSchema = z.strictObject({
   id,
-  runeIds: z.array(runeId).min(2),
+  runeIds: z.array(runeIdSchema).min(2),
   mode: z.enum(["ligature", "stacked"]),
   origin: claimSchema,
 });
 
+export type RuneId = z.infer<typeof runeIdSchema>;
 export type Claim = z.infer<typeof claimSchema>;
 export type Source = z.infer<typeof sourceSchema>;
 export type Rune = z.infer<typeof runeSchema>;
