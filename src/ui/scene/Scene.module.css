@@ -24,8 +24,8 @@
 }
 
 .beats [aria-current] {
-  color: var(--chalk);
-  border-bottom: 2px solid var(--ember);
+  color: var(--ink);
+  border-bottom: 2px solid var(--gold);
 }
 
 .big {
@@ -40,6 +40,13 @@
 .claim {
   display: grid;
   gap: 0.25rem;
+  width: 100%;
+  padding: 1rem;
+  border: 1px solid var(--rim);
+  border-radius: 1rem;
+  background: var(--glass);
+  box-shadow: var(--lift);
+  backdrop-filter: blur(16px);
 }
 
 .meta {
@@ -61,7 +68,6 @@
 
 .verse {
   white-space: pre-line;
-  font-family: Georgia, "Times New Roman", serif;
   font-size: 1.125rem;
 }
 
@@ -89,7 +95,8 @@
   padding: 1rem;
   border: 1px solid var(--edge);
   border-radius: 0.75rem;
-  background: var(--slab);
+  background: var(--glass);
+  box-shadow: var(--lift);
   list-style: none;
 }
 
@@ -100,5 +107,5 @@
 }
 
 .word [aria-current] {
-  border-bottom-color: var(--ember);
+  border-bottom-color: var(--gold);
 }
