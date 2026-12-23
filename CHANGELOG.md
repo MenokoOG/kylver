@@ -6,3 +6,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 
 ### Added
 - Repo bootstrap: README, license, changelog, first ADR.
+- Next.js app with a placeholder home page, strict TypeScript, and lint rules that keep `src/domain` free of framework code.
+- Unit tests with an 80% coverage floor, and browser tests with an accessibility scan.
+- CI, Dependabot and a security policy.
+- ADR 0002: one stone, one loop.

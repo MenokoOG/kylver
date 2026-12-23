@@ -12,3 +12,5 @@ next-env.d.ts
 Thumbs.db
 desktop.ini
 *:Zone.Identifier
+playwright-report/
+test-results/
