@@ -17,11 +17,12 @@ test("no rune has two pieces with one name, and no two runes share a name set", 
 });
 
 test("every written rune can be assembled from the choices, and only from its own pieces", () => {
-  const offered = pieceChoices(shapes).map(({ name }) => name);
-
   names.forEach((rune, index) => {
     const shape = shapes[index];
     if (shape === undefined) throw new Error("no shape");
+    const offered = pieceChoices([shape], shapes).map(({ name }) => name);
+    expect(new Set(offered).size).toBe(offered.length);
+    expect(offered.length).toBeLessThanOrEqual(8);
     expect(offered).toEqual(expect.arrayContaining(rune));
     expect(offered.length).toBeGreaterThan(rune.length);
     expect(assembles(rune, [shape])).toBe(true);

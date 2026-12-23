@@ -20,7 +20,9 @@ export function recallQuestions(current: Rune, written: readonly Rune[], known: 
   const mixed = earlier.length > 0 ? earlier[current.order % earlier.length] : undefined;
 
   const question = (ask: RecallQuestion["ask"], rune: Rune): RecallQuestion => {
-    const others = row.filter(({ id }) => id !== rune.id).slice(0, OPTIONS - 1);
+    const rest = row.filter(({ id }) => id !== rune.id);
+    // Start at a different place for each rune, so the wrong answers aren't always the first two.
+    const others = [...rest, ...rest].slice(rune.order % rest.length).slice(0, Math.min(OPTIONS - 1, rest.length));
     const chosen = new Set([rune.id, ...others.map(({ id }) => id)]);
     return { ask, runeId: rune.id, options: row.filter(({ id }) => chosen.has(id)).map(({ id }) => id) };
   };

@@ -24,7 +24,7 @@ test("the published content has no problems", () => {
 describe("shape", () => {
   test("a claim with no citation is refused", () => {
     expect(broken((c) => { first(c.runes).name.citations = []; }))
-      .toEqual(["runes[uruz] name.citations: needs at least one citation"]);
+      .toEqual(["runes[fehu] name.citations: needs at least one citation"]);
   });
 
   test("a legend with no citation is refused", () => {
@@ -35,17 +35,17 @@ describe("shape", () => {
   test("a claim with no label is refused", () => {
     const problems = broken((c) => { Reflect.deleteProperty(first(c.runes).gloss, "label"); });
     expect(problems).toHaveLength(1);
-    expect(problems[0]).toContain("runes[uruz] gloss.label");
+    expect(problems[0]).toContain("runes[fehu] gloss.label");
   });
 
   test("a stroke point outside the 100 by 100 grid is refused", () => {
     const problems = broken((c) => { first(c.runes).strokes = [[[0, 0], [0, 101]]]; });
     expect(problems).toHaveLength(1);
-    expect(problems[0]).toContain("runes[uruz] strokes.0.1.1");
+    expect(problems[0]).toContain("runes[fehu] strokes.0.1.1");
   });
 
   test("a stanza and an unnamed entry are still identified in the message", () => {
-    expect(broken((c) => { first(c.stanzas).translation = " "; })[0]).toContain("stanzas[uruz] translation");
+    expect(broken((c) => { first(c.stanzas).translation = " "; })[0]).toContain("stanzas[fehu] translation");
     expect(broken((c) => { Reflect.deleteProperty(first(c.sources), "id"); })[0]).toContain("sources[0] id");
   });
 });
@@ -64,21 +64,21 @@ describe("sources", () => {
 
 describe("runes", () => {
   test("an id can't be used twice", () => {
-    expect(broken((c) => { c.runes.push(first(c.runes)); })).toContain("runes[uruz] id is used more than once");
+    expect(broken((c) => { c.runes.push(first(c.runes)); })).toContain("runes[fehu] id is used more than once");
   });
 
   test("order and group have to match the rune row", () => {
     expect(broken((c) => { Object.assign(first(c.runes), { order: 3, group: 2 }); }))
-      .toEqual(["runes[uruz] order should be 2", "runes[uruz] group should be 1"]);
+      .toEqual(["runes[fehu] order should be 1", "runes[fehu] group should be 1"]);
   });
 
   test("every stanza's poem needs a dated entry", () => {
     expect(broken((c) => { c.poems = []; }))
-      .toContain("stanzas[uruz] is from the old-english poem, which has no file in content/poems");
+      .toContain("stanzas[fehu] is from the old-english poem, which has no file in content/poems");
   });
 
   test("every rune needs a stanza", () => {
-    expect(broken((c) => { c.stanzas.shift(); })).toEqual(["runes[uruz] has no poem stanza"]);
+    expect(broken((c) => { c.stanzas.shift(); })).toEqual(["runes[fehu] has no poem stanza"]);
   });
 
   test("a bindrune can't use a rune that isn't written yet", () => {
