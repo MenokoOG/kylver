@@ -1,0 +1,113 @@
+import { describe, expect, test } from "vitest";
+
+import { content as published } from "../../content/index.ts";
+import { checkContent } from "./content-check.ts";
+import type { Content } from "./content-schema.ts";
+
+/** A deep copy of the real content with one thing broken. */
+function broken(change: (content: Content) => void): string[] {
+  const copy = structuredClone(published);
+  change(copy);
+  return checkContent(copy);
+}
+
+function first<T>(entries: T[]): T {
+  const entry = entries[0];
+  if (entry === undefined) throw new Error("the published content is empty");
+  return entry;
+}
+
+test("the published content has no problems", () => {
+  expect(checkContent(published)).toEqual([]);
+});
+
+describe("shape", () => {
+  test("a claim with no citation is refused", () => {
+    expect(broken((c) => { first(c.runes).name.citations = []; }))
+      .toEqual(["runes[uruz] name.citations: needs at least one citation"]);
+  });
+
+  test("a legend with no citation is refused", () => {
+    expect(broken((c) => { first(first(c.legends).retelling).citations = []; }))
+      .toEqual(["legends[odin] retelling.0.citations: needs at least one citation"]);
+  });
+
+  test("a claim with no label is refused", () => {
+    const problems = broken((c) => { Reflect.deleteProperty(first(c.runes).gloss, "label"); });
+    expect(problems).toHaveLength(1);
+    expect(problems[0]).toContain("runes[uruz] gloss.label");
+  });
+
+  test("a stroke point outside the 100 by 100 grid is refused", () => {
+    const problems = broken((c) => { first(c.runes).strokes = [[[0, 0], [0, 101]]]; });
+    expect(problems).toHaveLength(1);
+    expect(problems[0]).toContain("runes[uruz] strokes.0.1.1");
+  });
+
+  test("a stanza and an unnamed entry are still identified in the message", () => {
+    expect(broken((c) => { first(c.stanzas).translation = " "; })[0]).toContain("stanzas[uruz] translation");
+    expect(broken((c) => { Reflect.deleteProperty(first(c.sources), "id"); })[0]).toContain("sources[0] id");
+  });
+});
+
+describe("sources", () => {
+  test("a citation of an unknown source is refused, wherever it sits", () => {
+    expect(broken((c) => { first(first(c.inscriptions).meaning.citations).sourceId = "nobody-1900"; }))
+      .toEqual(['inscriptions[elgesem] cites "nobody-1900", which isn\'t in content/sources.ts']);
+  });
+
+  test("Wikipedia can't be a source", () => {
+    expect(broken((c) => { first(c.sources).url = "https://en.wikipedia.org/wiki/Alu_(runic)"; }))
+      .toEqual(["sources[looijenga-2003] Wikipedia is a lead, never the citation"]);
+  });
+});
+
+describe("runes", () => {
+  test("an id can't be used twice", () => {
+    expect(broken((c) => { c.runes.push(first(c.runes)); })).toContain("runes[uruz] id is used more than once");
+  });
+
+  test("order and group have to match the rune row", () => {
+    expect(broken((c) => { Object.assign(first(c.runes), { order: 3, group: 2 }); }))
+      .toEqual(["runes[uruz] order should be 2", "runes[uruz] group should be 1"]);
+  });
+
+  test("every rune needs a stanza", () => {
+    expect(broken((c) => { c.stanzas.shift(); })).toEqual(["runes[uruz] has no poem stanza"]);
+  });
+
+  test("a bindrune can't use a rune that isn't written yet", () => {
+    const problems = broken((c) => {
+      c.bindrunes.push({
+        id: "sample",
+        runeIds: ["tiwaz", "tiwaz"],
+        mode: "stacked",
+        origin: first(c.runes).name,
+      });
+    });
+    expect(problems).toEqual(["bindrunes[sample] uses tiwaz, which has no file in content/runes"]);
+  });
+});
+
+describe("inscriptions", () => {
+  test("the runes have to spell the transliteration", () => {
+    expect(broken((c) => { first(c.inscriptions).runeIds.reverse(); }))
+      .toEqual(['inscriptions[elgesem] runes spell "ula", but the transliteration is "alu"']);
+  });
+
+  test("a disputed reading can't be in the test", () => {
+    expect(broken((c) => {
+      const inscription = first(c.inscriptions);
+      inscription.use = "test";
+      inscription.reading.label = "disputed";
+    })).toEqual(["inscriptions[elgesem] has a disputed reading, so it can't be in the test"]);
+  });
+
+  test("the test can't reuse a word learners have already seen", () => {
+    expect(broken((c) => {
+      c.inscriptions.push({ ...first(c.inscriptions), id: "another-alu", use: "test" });
+    })).toEqual([
+      'inscriptions[another-alu] is in the test, but learners already see "alu" in lessons or practice',
+    ]);
+  });
+});

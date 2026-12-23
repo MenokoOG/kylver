@@ -1,0 +1,101 @@
+import { z } from "zod";
+
+/** The 24 runes in teaching order. Ids are permanent, because saved progress refers to them. */
+export const RUNE_IDS = [
+  "fehu", "uruz", "thurisaz", "ansuz", "raido", "kaunan", "gebo", "wunjo",
+  "hagalaz", "naudiz", "isaz", "jera", "ihwaz", "pertho", "algiz", "sowilo",
+  "tiwaz", "berkanan", "ehwaz", "mannaz", "laguz", "ingwaz", "dagaz", "othalan",
+] as const;
+
+const text = z.string().trim().min(1);
+const id = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "use lowercase words joined by hyphens");
+const runeId = z.enum(RUNE_IDS);
+
+const citation = z.strictObject({ sourceId: id, pages: text });
+const citations = z.array(citation).min(1, "needs at least one citation");
+
+export const claimSchema = z.strictObject({
+  text,
+  label: z.enum(["historical", "disputed", "modern"]),
+  citations,
+});
+
+export const sourceSchema = z.strictObject({
+  id,
+  author: text,
+  title: text,
+  publisher: text,
+  year: z.int(),
+  url: z.url({ protocol: /^https$/ }).optional(),
+  rightsNote: text,
+});
+
+const coordinate = z.int().min(0).max(100);
+const strokes = z.array(z.array(z.tuple([coordinate, coordinate])).min(2)).min(1);
+
+export const runeSchema = z.strictObject({
+  id: runeId,
+  order: z.int().min(1).max(24),
+  group: z.int().min(1).max(3),
+  glyph: z.string().regex(/^[\u16A0-\u16EA]$/, "must be one runic character"),
+  transliteration: text,
+  name: claimSchema,
+  gloss: claimSchema,
+  soundNote: text,
+  strokes,
+  variants: z.array(strokes),
+});
+
+export const stanzaSchema = z.strictObject({
+  runeId,
+  poem: z.enum(["old-english", "norwegian", "icelandic"]),
+  originalText: text,
+  translation: text,
+  translator: text,
+  citations,
+  note: claimSchema.optional(),
+});
+
+export const legendSchema = z.strictObject({
+  id,
+  runeIds: z.array(runeId).min(1),
+  figure: text,
+  retelling: z.array(claimSchema).min(1),
+});
+
+export const inscriptionSchema = z.strictObject({
+  id,
+  object: text,
+  findPlace: text,
+  dating: claimSchema,
+  direction: z.enum(["left-to-right", "right-to-left"]),
+  runeIds: z.array(runeId).min(1),
+  transliteration: text,
+  reading: claimSchema,
+  meaning: claimSchema,
+  use: z.enum(["lesson", "practice", "test"]),
+});
+
+export const bindruneSchema = z.strictObject({
+  id,
+  runeIds: z.array(runeId).min(2),
+  mode: z.enum(["ligature", "stacked"]),
+  origin: claimSchema,
+});
+
+export type Claim = z.infer<typeof claimSchema>;
+export type Source = z.infer<typeof sourceSchema>;
+export type Rune = z.infer<typeof runeSchema>;
+export type Stanza = z.infer<typeof stanzaSchema>;
+export type Legend = z.infer<typeof legendSchema>;
+export type Inscription = z.infer<typeof inscriptionSchema>;
+export type Bindrune = z.infer<typeof bindruneSchema>;
+
+export interface Content {
+  sources: Source[];
+  runes: Rune[];
+  stanzas: Stanza[];
+  legends: Legend[];
+  inscriptions: Inscription[];
+  bindrunes: Bindrune[];
+}
