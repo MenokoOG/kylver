@@ -22,4 +22,5 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - Warnings when progress can't be saved, and a download of damaged progress before starting fresh.
 
 ### Changed
+- Each rune's first beat also gives its names in later sources, with citations.
 - The placeholder home page is replaced by the stone.

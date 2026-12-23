@@ -19,6 +19,11 @@ export const uruz: Rune = {
       { sourceId: "dickins-1915", pages: "12-13, 28-29" },
     ],
   },
+  laterNames: {
+    text: "Later sources call it ur in Old English, uraz in a late copy of a list of Gothic names, and úr in Old Norse.",
+    label: "historical",
+    citations: [{ sourceId: "dickins-1915", pages: "12-13, 28" }],
+  },
   soundNote: 'u, like the "oo" in "boot"',
   strokes: [
     [[25, 95], [25, 5]],

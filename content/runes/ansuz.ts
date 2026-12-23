@@ -19,6 +19,11 @@ export const ansuz: Rune = {
       { sourceId: "dickins-1915", pages: "12-13" },
     ],
   },
+  laterNames: {
+    text: "Later sources call it os in Old English and óss in Old Norse.",
+    label: "historical",
+    citations: [{ sourceId: "dickins-1915", pages: "12-13, 28-29" }],
+  },
   soundNote: 'a, like the "a" in "father"',
   strokes: [
     [[35, 95], [35, 5]],

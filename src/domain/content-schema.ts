@@ -41,6 +41,8 @@ export const runeSchema = z.strictObject({
   transliteration: text,
   name: claimSchema,
   gloss: claimSchema,
+  /** What later sources call the rune. None of them is an Elder Futhark source. */
+  laterNames: claimSchema,
   soundNote: text,
   strokes,
   variants: z.array(strokes),

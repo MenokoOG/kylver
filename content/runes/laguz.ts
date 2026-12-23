@@ -19,6 +19,11 @@ export const laguz: Rune = {
       { sourceId: "dickins-1915", pages: "18-19" },
     ],
   },
+  laterNames: {
+    text: "Later sources call it lagu in Old English, laaz in a late copy of a list of Gothic names, and lögr in Old Norse.",
+    label: "historical",
+    citations: [{ sourceId: "dickins-1915", pages: "18-19, 32" }],
+  },
   soundNote: 'l, like the "l" in "leaf"',
   strokes: [
     [[40, 95], [40, 5]],
