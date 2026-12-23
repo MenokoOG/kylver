@@ -1,13 +1,13 @@
 import type { Rune, Stanza } from "../../src/domain/content-schema.ts";
 
-export const kaunan: Rune = {
-  id: "kaunan",
+export const kenaz: Rune = {
+  id: "kenaz",
   order: 6,
   group: 1,
   glyph: "ᚲ",
   transliteration: "k",
   name: {
-    text: "*kaunan. The star marks a modern reconstruction. Scholars work it out from later names like the ones below.",
+    text: "*kenaz. The star marks a modern reconstruction from the Old English name, cen. Some books give *kaunan instead, after the Norse kaun.",
     label: "modern",
     citations: [{ sourceId: "dickins-1915", pages: "14, 24" }],
   },
@@ -28,8 +28,8 @@ export const kaunan: Rune = {
   variants: [],
 };
 
-export const kaunanStanza: Stanza = {
-  runeId: "kaunan",
+export const kenazStanza: Stanza = {
+  runeId: "kenaz",
   poem: "old-english",
   originalText: [
     "Cen byþ cwicera gehwam, cuþ on fyre",

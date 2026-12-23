@@ -10,10 +10,25 @@ export const MAX_PROGRESS_LENGTH = 100_000;
 
 const count = z.int().min(0);
 
+/** Rune ids that have changed. Progress saved under the old id moves to the new one. */
+const RENAMED: Record<string, RuneId> = { kaunan: "kenaz" };
+const currentId = (id: unknown) => (typeof id === "string" && Object.hasOwn(RENAMED, id) ? RENAMED[id] : id);
+const renameCarved = (ids: unknown) => (Array.isArray(ids) ? ids.map(currentId) : ids);
+const renameReviews = (reviews: unknown) =>
+  typeof reviews === "object" && reviews !== null && !Array.isArray(reviews)
+    ? Object.fromEntries(Object.entries(reviews).map(([id, review]) => [currentId(id), review]))
+    : reviews;
+
 const progressSchema = z.strictObject({
   version: z.literal(PROGRESS_VERSION),
-  carved: z.array(runeIdSchema).refine((ids) => new Set(ids).size === ids.length, "has a rune twice"),
-  reviews: z.partialRecord(runeIdSchema, z.strictObject({ step: count.max(HIGHEST_STEP), dueAt: count })),
+  carved: z.preprocess(
+    renameCarved,
+    z.array(runeIdSchema).refine((ids) => new Set(ids).size === ids.length, "has a rune twice"),
+  ),
+  reviews: z.preprocess(
+    renameReviews,
+    z.partialRecord(runeIdSchema, z.strictObject({ step: count.max(HIGHEST_STEP), dueAt: count })),
+  ),
   readingTests: z.array(
     z
       .strictObject({ takenAt: count, correct: count, total: count, passed: z.boolean() })

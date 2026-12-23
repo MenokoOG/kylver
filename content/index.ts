@@ -6,7 +6,7 @@ import { oldEnglishPoem } from "./poems/old-english.ts";
 import { ansuz, ansuzStanza } from "./runes/ansuz.ts";
 import { fehu, fehuStanza } from "./runes/fehu.ts";
 import { gebo, geboStanza } from "./runes/gebo.ts";
-import { kaunan, kaunanStanza } from "./runes/kaunan.ts";
+import { kenaz, kenazStanza } from "./runes/kenaz.ts";
 import { laguz, laguzStanza } from "./runes/laguz.ts";
 import { raido, raidoStanza } from "./runes/raido.ts";
 import { thurisaz, thurisazStanza } from "./runes/thurisaz.ts";
@@ -16,9 +16,9 @@ import { sources } from "./sources.ts";
 
 export const content: Content = {
   sources,
-  runes: [fehu, uruz, thurisaz, ansuz, raido, kaunan, gebo, wunjo, laguz],
+  runes: [fehu, uruz, thurisaz, ansuz, raido, kenaz, gebo, wunjo, laguz],
   poems: [oldEnglishPoem],
-  stanzas: [fehuStanza, uruzStanza, thurisazStanza, ansuzStanza, raidoStanza, kaunanStanza, geboStanza, wunjoStanza, laguzStanza],
+  stanzas: [fehuStanza, uruzStanza, thurisazStanza, ansuzStanza, raidoStanza, kenazStanza, geboStanza, wunjoStanza, laguzStanza],
   legends: [odin, reginn],
   inscriptions: [elgesem],
   bindrunes: [],

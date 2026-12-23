@@ -1,8 +1,8 @@
 import { z } from "zod";
 
-/** The 24 runes in teaching order. Ids are permanent, because saved progress refers to them. */
+/** The 24 runes in teaching order. Saved progress refers to these ids, so a rename needs an entry in progress.ts. */
 export const RUNE_IDS = [
-  "fehu", "uruz", "thurisaz", "ansuz", "raido", "kaunan", "gebo", "wunjo",
+  "fehu", "uruz", "thurisaz", "ansuz", "raido", "kenaz", "gebo", "wunjo",
   "hagalaz", "naudiz", "isaz", "jera", "ihwaz", "pertho", "algiz", "sowilo",
   "tiwaz", "berkanan", "ehwaz", "mannaz", "laguz", "ingwaz", "dagaz", "othalan",
 ] as const;
