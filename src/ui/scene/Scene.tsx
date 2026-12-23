@@ -31,6 +31,16 @@ function Meet({ rune, content }: { rune: Rune; content: Content }) {
       <ClaimText claim={rune.name} sources={content.sources} />
       <ClaimText claim={rune.gloss} sources={content.sources} />
       <ClaimText claim={rune.laterNames} sources={content.sources} />
+      {rune.variantNote !== undefined && (
+        <>
+          {rune.variants.map((shape) => (
+            <div key={describeShape(shape)} className={styles.big}>
+              <Glyph strokes={shape} label={`Another form of ${rune.id}: ${describeShape(shape)}`} />
+            </div>
+          ))}
+          <ClaimText claim={rune.variantNote} sources={content.sources} />
+        </>
+      )}
     </>
   );
 }

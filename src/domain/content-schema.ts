@@ -2,9 +2,9 @@ import { z } from "zod";
 
 /** The 24 runes in teaching order. Saved progress refers to these ids, so a rename needs an entry in progress.ts. */
 export const RUNE_IDS = [
-  "fehu", "uruz", "thurisaz", "ansuz", "raido", "kenaz", "gebo", "wunjo",
-  "hagalaz", "naudiz", "isaz", "jera", "ihwaz", "pertho", "algiz", "sowilo",
-  "tiwaz", "berkanan", "ehwaz", "mannaz", "laguz", "ingwaz", "dagaz", "othalan",
+  "fehu", "uruz", "thurisaz", "ansuz", "raidho", "kenaz", "gebo", "wunjo",
+  "hagalaz", "nauthiz", "isa", "jera", "eihwaz", "perthro", "algiz", "sowilo",
+  "tiwaz", "berkano", "ehwaz", "mannaz", "laguz", "ingwaz", "dagaz", "othala",
 ] as const;
 
 const text = z.string().trim().min(1);
@@ -46,6 +46,8 @@ export const runeSchema = z.strictObject({
   soundNote: text,
   strokes,
   variants: z.array(strokes),
+  /** Says where each variant shape comes from. Required when there is one. */
+  variantNote: claimSchema.optional(),
 });
 
 const poemId = z.enum(["old-english", "norwegian", "icelandic"]);

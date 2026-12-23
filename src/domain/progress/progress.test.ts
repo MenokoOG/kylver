@@ -71,11 +71,11 @@ describe("recording", () => {
 describe("renamed runes", () => {
   test("moves progress saved under an old rune id to the new one", () => {
     const review = { step: 1, dueAt: 5 };
-    const saved = JSON.stringify({ version: 1, carved: ["kaunan"], reviews: { kaunan: review }, readingTests: [] });
+    const saved = JSON.stringify({ version: 1, carved: ["kaunan", "raido"], reviews: { kaunan: review }, readingTests: [] });
     const parsed = parseProgress(saved);
     expect(parsed).toEqual({
       ok: true,
-      progress: { version: 1, carved: ["kenaz"], reviews: { kenaz: review }, readingTests: [] },
+      progress: { version: 1, carved: ["kenaz", "raidho"], reviews: { kenaz: review }, readingTests: [] },
     });
   });
 });

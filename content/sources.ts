@@ -10,6 +10,15 @@ export const sources: Source[] = [
     rightsNote: "In copyright. Facts are cited and reworded; no text is copied.",
   },
   {
+    id: "zimmermann-2021",
+    author: "Christiane Zimmermann",
+    title: "Corpus Editions of Inscriptions in the Older Futhark",
+    publisher: "Futhark: International Journal of Runic Studies 12, pp. 49-79",
+    year: 2021,
+    url: "https://www.diva-portal.org/smash/get/diva2:1722791/FULLTEXT01.pdf",
+    rightsNote: "The volume is published under CC BY. Facts are cited and reworded.",
+  },
+  {
     id: "dickins-1915",
     author: "Bruce Dickins",
     title: "Runic and Heroic Poems of the Old Teutonic Peoples",

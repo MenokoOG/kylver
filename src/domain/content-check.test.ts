@@ -72,6 +72,11 @@ describe("runes", () => {
       .toEqual(["runes[fehu] order should be 1", "runes[fehu] group should be 1"]);
   });
 
+  test("a variant shape with nothing to cite it is refused", () => {
+    expect(broken((c) => { first(c.runes).variants = [[[[30, 95], [30, 5]]]]; }))
+      .toEqual(["runes[fehu] has a variant shape with no variantNote to cite it"]);
+  });
+
   test("every stanza's poem needs a dated entry", () => {
     expect(broken((c) => { c.poems = []; }))
       .toContain("stanzas[fehu] is from the old-english poem, which has no file in content/poems");

@@ -1,13 +1,13 @@
 import type { Rune, Stanza } from "../../src/domain/content-schema.ts";
 
-export const raido: Rune = {
-  id: "raido",
+export const raidho: Rune = {
+  id: "raidho",
   order: 5,
   group: 1,
   glyph: "ᚱ",
   transliteration: "r",
   name: {
-    text: "*raido. The star marks a modern reconstruction. Scholars work it out from later names like the ones below.",
+    text: "*raidho. The star marks a modern reconstruction. Scholars work it out from later names like the ones below.",
     label: "modern",
     citations: [{ sourceId: "dickins-1915", pages: "14, 24" }],
   },
@@ -29,8 +29,8 @@ export const raido: Rune = {
   variants: [],
 };
 
-export const raidoStanza: Stanza = {
-  runeId: "raido",
+export const raidhoStanza: Stanza = {
+  runeId: "raidho",
   poem: "old-english",
   originalText: [
     "Rad byþ on recyde rinca gehwylcum",

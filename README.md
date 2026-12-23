@@ -2,7 +2,7 @@
 
 Learn to read the Elder Futhark.
 
-Pre-MVP, bootstrapped 2026-12-23. 9 of the 24 runes are written: the first group of eight, and laguz. You can learn them, carve them by drawing or with stroke buttons, and read "alu". Progress stays in your browser. There is no tutor yet, and nothing is deployed.
+Pre-MVP, bootstrapped 2026-12-23. 17 of the 24 runes are written: the first two groups of eight, and laguz. You can learn them, carve them by drawing or with stroke buttons, and read "alu". Progress stays in your browser. There is no tutor yet, and nothing is deployed.
 
 Kylver is a personal hobby project. It's named after the Kylver Stone, a rune stone from Gotland, Sweden.
 
