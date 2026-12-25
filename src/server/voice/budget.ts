@@ -45,3 +45,14 @@ export class MemoryBudgetStore implements BudgetStore {
     return Promise.resolve(this.#months.get(month) ?? 0);
   }
 }
+
+/**
+ * Why the store failed, for the server log: the store's HTTP status, or the kind of error and its
+ * network code. Never the address, the token or anything a visitor sent.
+ */
+export function storeFailure(error: unknown): string {
+  if (!(error instanceof Error)) return "unknown error";
+  if (/^budget store answered \d+$/.test(error.message)) return error.message;
+  const code = (error.cause as { code?: unknown } | undefined)?.code;
+  return typeof code === "string" ? `${error.name} ${code}` : error.name;
+}

@@ -3,7 +3,7 @@ import { afterEach, expect, test, vi } from "vitest";
 import type { VoiceEvent } from "@/domain/voice/request";
 
 import { content } from "../../../content";
-import { MemoryBudgetStore } from "./budget";
+import { MemoryBudgetStore, storeFailure } from "./budget";
 import { voiceConfig, type VoiceConfig } from "./config";
 import { visitorAddress, voiceDeps } from "./deps";
 import { handleVoice, type VoiceDeps, voiceStatus } from "./handle";
@@ -122,12 +122,16 @@ test("a visitor is limited per day, by a hash of the address", async () => {
 
 test("with no working budget store there is no model call", async () => {
   const { deps, calls, problems, store } = setup();
-  vi.spyOn(store, "reserve").mockRejectedValue(new Error("down"));
+  vi.spyOn(store, "reserve").mockRejectedValue(new Error("budget store answered 401"));
   expect((await handleVoice(ask(), "a", deps)).status).toBe(503);
-  vi.spyOn(store, "spent").mockRejectedValue(new Error("down"));
+  vi.spyOn(store, "spent").mockRejectedValue(new TypeError("fetch failed", { cause: { code: "ENOTFOUND", hostname: "secret-host.example" } }));
   expect(await (await voiceStatus(deps)).json()).toEqual({ available: false });
   expect(calls).toHaveLength(0);
-  expect(problems).toEqual(["budget store unreachable", "budget store unreachable"]);
+  expect(problems).toEqual(["budget store unreachable: budget store answered 401", "budget store unreachable: TypeError ENOTFOUND"]);
+  // The log says what kind of failure it was and never what was in it.
+  expect(storeFailure(new Error("token abc123 rejected"))).toBe("Error");
+  expect(storeFailure(new DOMException("timed out", "TimeoutError"))).toBe("TimeoutError");
+  expect(storeFailure("a string")).toBe("unknown error");
 });
 
 test("a resting voice refuses and says so in its status", async () => {
@@ -171,7 +175,7 @@ test("a failed settle leaves the reservation charged and is reported", async () 
   vi.spyOn(store, "settle").mockRejectedValue(new Error("down"));
   await events(await handleVoice(ask(), "a", deps));
   expect(await store.spent("2026-12")).toBeGreaterThan(COST);
-  expect(problems).toEqual(["budget settle failed"]);
+  expect(problems).toEqual(["budget settle failed: Error"]);
 });
 
 test("signatures are checked in full", () => {
