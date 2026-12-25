@@ -60,6 +60,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - Citations can name a part of a work, such as a poem in the Edda, when there are no page numbers.
 
 ### Fixed
+- The line above the stone said "24 are ready to learn" whatever you had carved. It now says how many are left to carve.
 - Headings no longer land under the sticky menu when the page jumps to them.
 - The menu is pinned only on wide screens. On a phone it took too much of the lesson.
 
