@@ -10,7 +10,7 @@
   padding: 0.5rem 0.75rem;
   border: 1px solid var(--edge);
   border-radius: 0.5rem;
-  background: white;
+  background: var(--field);
   color: var(--ink);
   font: inherit;
   font-weight: 400;
