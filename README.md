@@ -2,7 +2,7 @@
 
 Learn to read the Elder Futhark.
 
-Pre-MVP, bootstrapped 2026-12-23. All 24 runes are written, with names and meanings from the Elder Futhark Academy data. You can learn them, carve them by drawing or with stroke buttons, and read "alu". There are pages for 22 gods and 19 lore notes from the same data, linked to their runes. Practice reviews the runes that are due, and the write page spells a word in runes. Progress stays in your browser, and the progress page saves it to a file and brings it back. There is no tutor yet, and nothing is deployed.
+Pre-MVP, bootstrapped 2026-12-23. All 24 runes are written, with names and meanings from the Elder Futhark Academy data. You can learn them, carve them by drawing or with stroke buttons, and read "alu". There are pages for 22 gods and 19 lore notes from the same data, linked to their runes. Practice reviews the runes that are due, the write page spells a word in runes, and the bindrune page lets you read and build bindrunes and save them. Progress stays in your browser, and the progress page saves it to a file and brings it back. There is no tutor yet, and nothing is deployed.
 
 Kylver is a personal hobby project. It's named after the Kylver Stone, a rune stone from Gotland, Sweden.
 
@@ -36,8 +36,8 @@ npm run test:browser              # needs a build first
 ## Layout
 
 - `content/`: runes, poems, legends, inscriptions, gods and lore
-- `src/ui/`: the stone, the rune scene, carving, practice, the rune writer, saved progress, the site menu and the god and lore links
-- `src/domain/`: carving score, stroke buttons, recall questions, review schedule and sessions, rune spelling, reading score, progress, god and lore links and the content check. Plain TypeScript with no React and no network
+- `src/ui/`: the stone, the rune scene, carving, practice, bindrunes, the rune writer, saved progress, the site menu and the god and lore links
+- `src/domain/`: carving score, stroke buttons, recall questions, review schedule and sessions, bindrune composition, rune spelling, reading score, progress, god and lore links and the content check. Plain TypeScript with no React and no network
 - `src/app/`: pages
 - `docs/adr/`: why things are the way they are
 
