@@ -187,7 +187,7 @@ Not built yet:
 - Evals for the rune voices, and switching them on for the public site.
 - The AI tutor that proposes your next step.
 - The reading challenges at the end of each group, and the final reading test. Only one inscription is written so far.
-- Variant shapes for runes other than hagalaz.
+- Variant shapes for more runes. Hagalaz, algiz, berkano and ehwaz have theirs. The rest wait for a source that can be read and cited.
 
 ## Contributing
 

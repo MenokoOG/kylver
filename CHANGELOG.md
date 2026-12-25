@@ -5,6 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 ## [Unreleased]
 
 ### Added
+- Other forms for three more runes, each with a cited note, and either form can be carved: algiz turned over, berkano with four pockets, and ehwaz with a straight bar. The first two are from the Hole rune-stone (Solheim and others 2025).
 - Docs at `/docs`: seven pages on running Kylver, how it teaches, content and sources, architecture, the rune voices and budget gate, hosting and contributing. They are markdown files in `docs/guide/`, prebuilt into the site by a small reader that never treats HTML as markup. The menu and the footer link to them.
 - `CONTRIBUTING.md`.
 - While a rune's voice rests, its talk page writes out the rune's own words from the lesson (sound, meaning and poem stanza, with sources) in one of four effects picked at random: smoke, carve, ember or tide. A button writes it again in another.

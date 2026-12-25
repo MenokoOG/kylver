@@ -21,7 +21,17 @@ export const algiz: Rune = {
     [[50, 95], [50, 5]],
     [[22, 15], [50, 45], [78, 15]],
   ],
-  variants: [],
+  variants: [
+    [
+      [[50, 95], [50, 5]],
+      [[22, 85], [50, 55], [78, 85]],
+    ],
+  ],
+  variantNote: {
+    text: "The Hole rune-stone from Norway, dated between 50 BC and AD 275, has this rune both ways up: with its branches pointing up, and turned over with them pointing down.",
+    label: "historical",
+    citations: [{ sourceId: "solheim-2025", pages: "431-433" }],
+  },
 };
 
 export const algizStanza: Stanza = {

@@ -28,7 +28,7 @@ A rune is stored as straight strokes on a 100 by 100 grid. Your drawing is compa
 - About three quarters of each straight piece has to be drawn, and a little stray line is forgiven.
 - When a piece is missing, the app shows which one.
 
-A rune with a second known shape, such as hagalaz, accepts either. The limits live in `src/domain/strokes/score.ts`, and they are starting points to tune against real fingers on real phones.
+A rune with a second known shape accepts either. Hagalaz, algiz, berkano and ehwaz have one so far, each with a note that cites where the shape is found. The limits live in `src/domain/strokes/score.ts`, and they are starting points to tune against real fingers on real phones.
 
 ## Review
 

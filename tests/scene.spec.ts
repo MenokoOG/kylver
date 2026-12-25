@@ -88,6 +88,22 @@ test("a new learner carves every written rune and reads alu", async ({ page, isM
   await expect(page.getByText(`${content.runes.length} of 24 carved.`)).toBeVisible();
 });
 
+test("a rune's other form is shown with its source and can be carved", async ({ page, isMobile }) => {
+  const touch = isMobile ? await page.context().newCDPSession(page) : null;
+  for (const rune of content.runes.filter(({ variants }) => variants.length > 0)) {
+    const [variant] = rune.variants;
+    if (variant === undefined) throw new Error("no variant");
+    await page.goto(`/rune/${rune.id}`);
+    await expect(page.getByRole("img", { name: new RegExp(`^Another form of ${rune.id}`) })).toHaveCount(rune.variants.length);
+    await expect(page.getByText(rune.variantNote?.text ?? "no note")).toBeVisible();
+    await expectAccessible(page);
+
+    await page.getByRole("button", { name: "Next" }).click();
+    await draw(page, page.getByRole("img", { name: /Carving stone/ }), variant, touch);
+    await expect(page.getByText("Carved.", { exact: true })).toBeVisible();
+  }
+});
+
 test("a rune can be carved by keyboard alone", async ({ page }) => {
   const rune = content.runes[0];
   if (!rune) throw new Error("no runes");
