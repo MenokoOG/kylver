@@ -1,5 +1,5 @@
 # Render blueprint for Kylver. Creating the service from this file is a deploy, so it is the owner's step.
-# Secrets are asked for in the Render dashboard and never live in this file.
+# Secrets never live in this file. They are added in the Render dashboard.
 services:
   - type: web
     name: kylver
@@ -13,15 +13,13 @@ services:
     # Deploys are for releases, started by hand.
     autoDeployTrigger: "off"
     envVars:
-      - key: ANTHROPIC_API_KEY
-        sync: false
-      - key: UPSTASH_REDIS_REST_URL
-        sync: false
-      - key: UPSTASH_REDIS_REST_TOKEN
-        sync: false
+      # Render makes these two once and keeps them.
       - key: TRANSCRIPT_SIGNING_KEY
-        sync: false
+        generateValue: true
       - key: VISITOR_HASH_KEY
-        sync: false
+        generateValue: true
+      # Not listed, so the first deploy asks for nothing and the rune voices rest:
+      # ANTHROPIC_API_KEY, UPSTASH_REDIS_REST_URL, UPSTASH_REDIS_REST_TOKEN and
+      # KYLVER_CLIENT_IP_HEADER. Add them in the Render dashboard when the voices go live.
       - key: KYLVER_VOICE_CAP_USD
         value: "20"
