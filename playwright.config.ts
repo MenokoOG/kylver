@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const PORT = 3100;
+const PORT = Number(process.env.KYLVER_TEST_PORT ?? 3100);
 const isCI = Boolean(process.env.CI);
 
 export default defineConfig({

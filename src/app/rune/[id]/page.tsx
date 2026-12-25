@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { ProgressNotice } from "@/ui/progress/ProgressNotice";
 import { Scene } from "@/ui/scene/Scene";
+import voice from "@/ui/voice/Voice.module.css";
 
 import { content } from "../../../../content";
 
@@ -29,6 +31,9 @@ export default async function RunePage({ params }: Props) {
     <>
       <ProgressNotice />
       <Scene key={rune.id} rune={rune} content={content} />
+      <p className={voice.invite}>
+        <Link href={`/rune/${rune.id}/speak`}>Talk with this rune</Link>
+      </p>
     </>
   );
 }

@@ -35,3 +35,14 @@ test("the gods and lore pages link to each other and to the runes, and pass the 
   await page.getByRole("link", { name: "tiwaz" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "tiwaz" })).toBeVisible();
 });
+
+test("a rune's talk page opens from its lesson, rests without a budget store, and passes the scan", async ({ page }, testInfo) => {
+  await page.goto("/rune/fehu");
+  await page.getByRole("link", { name: "Talk with this rune" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Talk with Fehu" })).toBeVisible();
+  await expect(page.getByText("Fehu is resting right now. The lessons still work.")).toBeVisible();
+  await expect(page.getByText("An AI plays the rune")).toBeVisible();
+  const results = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze();
+  expect(results.violations).toEqual([]);
+  await page.screenshot({ path: testInfo.outputPath("speak.png"), fullPage: true });
+});
