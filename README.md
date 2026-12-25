@@ -1,10 +1,57 @@
 # Kylver
 
-Learn to read the Elder Futhark.
+Learn to read the Elder Futhark, the oldest runic alphabet. Carve each of the 24 runes with your finger, learn its sound and meaning, and read a real inscription.
 
-Pre-MVP, bootstrapped 2026-12-23. All 24 runes are written, with names and meanings from the Elder Futhark Academy data. You can learn them, carve them by drawing or with stroke buttons, and read "alu". There are pages for 22 gods and 19 lore notes from the same data, linked to their runes. Practice reviews the runes that are due, the write page spells a word in runes, and the bindrune page lets you read and build bindrunes and save them. Progress stays in your browser, and the progress page saves it to a file and brings it back. There is no tutor yet, and nothing is deployed.
+![The stone: 24 runes in three rows, 11 of them carved in gold](docs/screenshots/stone-desktop.png)
 
-Kylver is a personal hobby project. It's named after the Kylver Stone, a rune stone from Gotland, Sweden.
+Kylver is a personal hobby project. It's named after the Kylver Stone, a rune stone from Gotland, Sweden. It runs in the browser, needs no account, and keeps your progress on your own device.
+
+## What you can do
+
+### Learn a rune in five beats
+
+Every rune has a scene: meet it, carve it, read its story, recall it, then read it in a word. Carving works by finger, mouse or keyboard. The app checks your strokes and shows which piece is missing.
+
+<p>
+  <img src="docs/screenshots/rune-meet-phone.png" alt="Meeting ansuz: its shape, sound, name and meaning, each with a label and a source" width="260">
+  <img src="docs/screenshots/rune-carve-phone.png" alt="Carving ansuz on the stone with a faint guide" width="260">
+  <img src="docs/screenshots/rune-story-phone.png" alt="The story of ansuz: its Old English poem stanza, with a note on the poem's date" width="260">
+</p>
+
+### Practice, write and bind
+
+- **Practice.** Carved runes come back for review after 1, 3, 7, 16 and 35 days. A miss brings a rune back at once.
+- **Write in runes.** Type a word or your name and see it in runes. Tap a rune to open its lesson.
+- **Bindrunes.** Read four bindrunes, then build your own from 2 to 4 runes and save it as SVG or PNG. The same runes always give the same file.
+
+<p>
+  <img src="docs/screenshots/practice-phone.png" alt="A review question that shows a rune and asks for its sound" width="260">
+  <img src="docs/screenshots/write-phone.png" alt="The words kylver stone spelled in runes" width="260">
+  <img src="docs/screenshots/bindrune-phone.png" alt="A bindrune built from gebo and ansuz, with buttons to save it" width="260">
+</p>
+
+### Gods and lore
+
+22 gods and beings and 19 lore notes, each tied to the runes it's linked with. Every rune's story links to them.
+
+![The gods page, grouped into Aesir, Vanir and others](docs/screenshots/gods-desktop.png)
+
+![Odin's page: summary with sources, functions, domains and linked runes](docs/screenshots/god-desktop.png)
+
+### Keep your progress
+
+Progress lives in your browser. The progress page downloads it as a file and brings it back, so clearing the browser doesn't cost you your runes.
+
+## How the content stays honest
+
+Runes attract a lot of confident claims. Kylver holds its own to a few rules, and the build fails when one is broken.
+
+- Every claim carries a label: `historical`, `disputed` or `modern`.
+- Every claim cites a source. Wikipedia is refused as a citation.
+- Rune names, meanings, gods and lore come from the Elder Futhark Academy data, used as written and labeled `modern`.
+- The rune poems are much later than the Elder Futhark. Each stanza is shown with a dated note that says so.
+- Bindrunes on the bindrune page are made by Kylver or by you, and the page says so. None is passed off as a find.
+- The write page uses a modern letter-for-letter spelling and says so.
 
 ## Run it
 
@@ -14,6 +61,8 @@ Needs Node 24.
 npm ci
 npm run dev
 ```
+
+Then open http://localhost:3000.
 
 To try it on a phone on the same network, build first, serve on all interfaces, and open `http://<this computer's address>:3000`. A firewall may need to allow the port.
 
@@ -26,28 +75,53 @@ npm run build && npx next start --hostname 0.0.0.0
 ```bash
 npm run lint
 npm run typecheck
-npm test
-npm run check:content            # also runs at the start of every build
+npm test                          # unit tests, with an 80% coverage floor
+npm run check:content             # also runs at the start of every build
 npm run build
 npx playwright install chromium   # first time only
 npm run test:browser              # needs a build first
 ```
 
-## Layout
+The browser tests carve all 24 runes by touch and by mouse, carve one by keyboard alone, and scan the screens against WCAG 2.2 AA. CI runs all of the above on every push.
 
-- `content/`: runes, poems, legends, inscriptions, gods and lore
-- `src/ui/`: the stone, the rune scene, carving, practice, bindrunes, the rune writer, saved progress, the site menu and the god and lore links
-- `src/domain/`: carving score, stroke buttons, recall questions, review schedule and sessions, bindrune composition, rune spelling, reading score, progress, god and lore links and the content check. Plain TypeScript with no React and no network
-- `src/app/`: pages
-- `docs/adr/`: why things are the way they are
+## How it's built
 
-## Content
+Next.js 16, React 19 and strict TypeScript. Every page is prebuilt, so lessons don't depend on a server. There is no database, no account and no tracking.
 
-Runes, poems, legends, inscriptions, gods and lore are typed files in `content/`. The build stops if a claim has no citation or no label (`historical`, `disputed` or `modern`), if a rune has no poem stanza or a poem has no dating claim, or if a test inscription repeats a word from the lessons. Scholarly sources only: Wikipedia is refused.
+| Folder | What's in it |
+|---|---|
+| `content/` | Runes, poem stanzas, legends, inscriptions, gods, lore and sources, as typed files. One rune per file. |
+| `src/domain/` | The rules, in plain TypeScript with no React and no network: carving score, review schedule and sessions, rune spelling, bindrune composition, reading score, progress and the content check. A lint rule keeps framework code out. |
+| `src/ui/` | The stone, the rune scene, carving, practice, the rune writer, bindrunes, progress and the site menu. |
+| `src/app/` | Pages. |
+| `scripts/` | The content check and the screenshot script. |
+| `tests/` | Browser tests. |
+| `docs/adr/` | Why things are the way they are. |
 
-Gods and lore come from the Elder Futhark Academy data as written. They are labeled modern, and lore can only name gods and runes that exist.
+A rune is stored once, as strokes on a 100 by 100 grid. The same strokes draw the glyph, score your carving and build bindrunes. No rune comes from a font.
 
-To add a rune, copy a file in `content/runes/`, list it in `content/index.ts`, and run `npm run check:content`.
+### Add or change content
+
+Copy a file in `content/runes/`, `content/gods/` or `content/lore/`, list it in that folder's index, and run `npm run check:content`. The check names the entry and the field when something is missing.
+
+### Retake the screenshots
+
+```bash
+npm run build && npm run screenshots
+```
+
+This starts the built app, loads a sample learner with 11 runes carved, and writes the images in `docs/screenshots/`.
+
+## Status
+
+Pre-release. Nothing is deployed yet.
+
+Working now: all 24 runes, carving, practice, writing in runes, bindrunes, gods, lore and progress files.
+
+Not built yet:
+- The AI tutor.
+- The reading challenges at the end of each group, and the final reading test. Only one inscription is written so far.
+- Variant shapes for runes other than hagalaz.
 
 ## License
 

@@ -39,6 +39,8 @@ h1 {
 h1,
 h2,
 h3 {
+  /* Keeps a heading clear of the sticky menu when the page jumps to it. */
+  scroll-margin-top: 7rem;
   font-weight: 700;
   line-height: 1.2;
 }
