@@ -111,7 +111,7 @@ The voices call the Claude API, which costs money. Copy `.env.example` to `.env.
 
 ### Host it
 
-`render.yaml` describes Kylver as one Render web service on an always-on instance. Render asks for the secrets when the service is created. Set `KYLVER_CLIENT_IP_HEADER` to the header your host sets with the visitor's address, since the daily limit per visitor counts by it. Any host that runs a Node server works the same way: `npm ci --include=dev && npm run build`, then `npm run start`.
+`render.yaml` describes Kylver as one Render web service on an always-on instance. Creating the service asks for no secrets: Render makes the two signing keys, and the rune voices rest until you add `ANTHROPIC_API_KEY` and the two Upstash settings in the dashboard. Set `KYLVER_CLIENT_IP_HEADER` to the header your host sets with the visitor's address, since the daily limit per visitor counts by it. Any host that runs a Node server works the same way: `npm ci --include=dev && npm run build`, then `npm run start`.
 
 ## Checks
 
