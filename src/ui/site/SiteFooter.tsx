@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import styles from "./Site.module.css";
 
 const MAKER = "Lawrence Jefferson II";
@@ -17,6 +19,7 @@ export function SiteFooter() {
         Kylver is a hobby project by {MAKER}, {HANDLE}. It is open source under the Apache 2.0 license.
       </p>
       <nav aria-label="Maker" className={styles.nav}>
+        <Link href="/docs">Docs</Link>
         {LINKS.map(([href, name]) => (
           <a key={href} href={href} rel="noopener">
             {name}

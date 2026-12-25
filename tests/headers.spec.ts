@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const PAGES = ["/", "/rune/fehu", "/rune/ansuz/speak", "/practice", "/write", "/bindrunes", "/gods", "/realms", "/vegvisir", "/progress"];
+const PAGES = ["/", "/rune/fehu", "/rune/ansuz/speak", "/practice", "/write", "/bindrunes", "/gods", "/realms", "/vegvisir", "/progress", "/docs", "/docs/architecture"];
 
 test("pages and routes carry the security headers", async ({ request }) => {
   for (const path of ["/", "/rune/fehu", "/api/health", "/no-such-page"]) {

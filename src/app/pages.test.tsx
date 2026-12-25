@@ -2,6 +2,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test, vi } from "vitest";
 
 import { content } from "../../content";
+import DocPage, { generateMetadata as docMetadata, generateStaticParams as docParams } from "./docs/[slug]/page";
+import DocsPage from "./docs/page";
 import GodPage, { generateMetadata as godMetadata, generateStaticParams as godParams } from "./gods/[id]/page";
 import GodsPage from "./gods/page";
 import LoreEntryPage, { generateMetadata as loreMetadata, generateStaticParams as loreParams } from "./lore/[id]/page";
@@ -97,4 +99,28 @@ test("the lore page leads to the nine worlds and the vegvísir", () => {
   const html = renderToStaticMarkup(<LorePage />);
   expect(html).toContain('href="/realms"');
   expect(html).toContain('href="/vegvisir"');
+});
+
+test("the docs page lists every guide page, and each one is prebuilt with a title", async () => {
+  const html = renderToStaticMarkup(<DocsPage />);
+  const slugs = docParams().map(({ slug }) => slug);
+  expect(slugs).toContain("getting-started");
+  for (const slug of slugs) expect(html).toContain(`href="/docs/${slug}"`);
+  expect(await docMetadata({ params: Promise.resolve({ slug: "hosting" }) })).toEqual({ title: "Hosting · Kylver docs" });
+  expect(await docMetadata({ params: Promise.resolve({ slug: "nothing" }) })).toEqual({ title: "nothing · Kylver docs" });
+});
+
+test("a guide page shows its text, links on to its neighbors and names its source file", async () => {
+  const first = renderToStaticMarkup(await DocPage({ params: Promise.resolve({ slug: "getting-started" }) }));
+  expect(first).toContain('<h1 id="getting-started">Getting started</h1>');
+  expect(first).toContain("npm run dev");
+  expect(first).toContain('href="/docs"');
+  expect(first).toContain("Next: How Kylver teaches");
+  expect(first).not.toContain("Back:");
+  expect(first).toContain("https://github.com/MenokoOG/kylver/blob/main/docs/guide/getting-started.md");
+
+  const last = renderToStaticMarkup(await DocPage({ params: Promise.resolve({ slug: "contributing" }) }));
+  expect(last).toContain("Back: Hosting");
+  expect(last).not.toContain("Next:");
+  await expect(DocPage({ params: Promise.resolve({ slug: "nothing" }) })).rejects.toThrow("not found");
 });

@@ -1,0 +1,84 @@
+.prose {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.prose h2 {
+  margin-top: 1rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--gold);
+  font-size: 1.5rem;
+}
+
+.prose h3 {
+  font-size: 1.125rem;
+}
+
+.prose ul,
+.prose ol {
+  display: grid;
+  gap: 0.4rem;
+  padding-left: 1.5rem;
+}
+
+.prose code {
+  padding: 0.05rem 0.3rem;
+  border: 1px solid var(--edge);
+  border-radius: 0.3rem;
+  background: var(--field);
+  font-family: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+
+/* Long commands wrap, so a phone never needs to scroll sideways. */
+.prose pre {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--edge);
+  border-radius: 0.5rem;
+  background: var(--field);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.prose pre code {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.prose th,
+.prose td {
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--edge);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.prose th {
+  background: var(--glass);
+  /* A one-word heading stays whole on a phone. The cells under it do the wrapping. */
+  overflow-wrap: normal;
+}
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rim);
+}
+
+.pager a {
+  display: inline-block;
+  padding: 0.35rem 0;
+}
