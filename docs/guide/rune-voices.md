@@ -37,7 +37,7 @@ The voices rest, and no call is made, when any of these is true:
 - a production build has no shared budget store;
 - the budget store can't be reached.
 
-While a voice rests, its talk page writes out the rune's own words from the lesson, with sources. Nothing is sent anywhere.
+A talk page always writes out the rune's own words from the lesson, with sources. With the voice on, they sit above the talk. While a voice rests, they are the whole page, and nothing is sent anywhere.
 
 ## The limits on a talk
 

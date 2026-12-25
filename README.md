@@ -53,7 +53,7 @@ The vegvísir page covers the "Viking compass". The sources put it in Icelandic 
 
 Each rune has a talk page. Ask it about its sound, its shape or what the sources say, and it answers in its own voice. An AI plays the rune, working only from the same cited notes as the lesson. It says when a reading is modern, and it turns down fortune-telling. This part needs an API key and is off without one. The lessons never depend on it.
 
-While a voice is off, the page writes out the rune's own words from its lesson: its sound, its meaning and its poem stanza, with the sources underneath. The writing arrives in one of four effects picked at random (smoke, carve, ember or tide), and a button writes it again in another.
+The page also writes out the rune's own words from its lesson: its sound, its meaning and its poem stanza, with the sources underneath. The writing arrives in one of four effects picked at random (smoke, carve, ember or tide), and a button writes it again in another. With the voice on, the words sit above the talk. While a voice is off, they are the whole page.
 
 <p>
   <img src="docs/screenshots/words-dark-desktop.png" alt="Ansuz writing out its own words in glowing ember letters, part of the way through the verse" width="520">

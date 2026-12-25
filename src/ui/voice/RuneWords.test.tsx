@@ -23,6 +23,16 @@ test("the rune's words are written out, readable as plain text, with a note that
   expect(EFFECTS).toContain(effectShown());
 });
 
+test("with the voice on, the same words are written out above the talk", async () => {
+  vi.stubGlobal("fetch", () => Promise.resolve(Response.json({ available: true })));
+  render(<RuneVoice runeId="fehu" name="Fehu" intro={<RuneWords name="Fehu" lines={LINES} awake />} />);
+  await screen.findByText("Here are Fehu's words from the lesson. Ask it more below.");
+  for (const line of LINES) expect(screen.getByText(line).className).toBe("hidden");
+  expect(EFFECTS).toContain(effectShown());
+  expect(screen.getByLabelText("Ask Fehu")).toBeTruthy();
+  expect(screen.queryByText(/quiet for now/)).toBeNull();
+});
+
 test("writing it again always picks a different effect", () => {
   vi.spyOn(Math, "random").mockReturnValue(0);
   render(<RuneWords name="Fehu" lines={LINES} />);
