@@ -100,7 +100,7 @@ export async function handleVoice(body: unknown, address: string, deps: VoiceDep
         send({ type: "error", message: reply === "" ? "The rune didn't answer. Try again." : "The rune was cut off. Try again." });
       }
       try {
-        await store.settle(month, reserved, cost);
+        await store.settle(month, reserved, cost, crypto.randomUUID());
       } catch {
         deps.report("budget settle failed");
       }

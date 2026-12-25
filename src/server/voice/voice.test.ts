@@ -187,9 +187,11 @@ test("the memory store holds a cap, settles and forgets old days", async () => {
   const store = new MemoryBudgetStore();
   expect(await store.reserve("m", 60, 100)).toBe(true);
   expect(await store.reserve("m", 60, 100)).toBe(false);
-  await store.settle("m", 60, 10);
+  await store.settle("m", 60, 10, "a");
   expect(await store.spent("m")).toBe(10);
-  await store.settle("m", 60, 10);
+  await store.settle("m", 60, 10, "a");
+  expect(await store.spent("m")).toBe(10);
+  await store.settle("m", 60, 10, "b");
   expect(await store.spent("m")).toBe(0);
   expect(await store.countVisitor("d1", "v", 1)).toBe(true);
   expect(await store.countVisitor("d1", "v", 1)).toBe(false);

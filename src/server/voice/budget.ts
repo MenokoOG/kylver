@@ -2,8 +2,8 @@
 export interface BudgetStore {
   /** Adds the amount to the month's total only if the total stays within the cap. */
   reserve(month: string, amount: number, cap: number): Promise<boolean>;
-  /** Swaps a reservation for what the call really cost. */
-  settle(month: string, reserved: number, actual: number): Promise<void>;
+  /** Swaps a reservation for what the call really cost. The id makes a repeat of the same settle harmless. */
+  settle(month: string, reserved: number, actual: number, id: string): Promise<void>;
   /** Counts one message for a visitor. False once the visitor is past the day's limit. */
   countVisitor(day: string, visitor: string, limit: number): Promise<boolean>;
   spent(month: string): Promise<number>;
@@ -16,6 +16,7 @@ export interface BudgetStore {
 export class MemoryBudgetStore implements BudgetStore {
   readonly #months = new Map<string, number>();
   readonly #visitors = new Map<string, number>();
+  readonly #settled = new Set<string>();
 
   reserve(month: string, amount: number, cap: number): Promise<boolean> {
     const total = (this.#months.get(month) ?? 0) + amount;
@@ -24,7 +25,9 @@ export class MemoryBudgetStore implements BudgetStore {
     return Promise.resolve(true);
   }
 
-  settle(month: string, reserved: number, actual: number): Promise<void> {
+  settle(month: string, reserved: number, actual: number, id: string): Promise<void> {
+    if (this.#settled.has(id)) return Promise.resolve();
+    this.#settled.add(id);
     this.#months.set(month, Math.max(0, (this.#months.get(month) ?? 0) - reserved + actual));
     return Promise.resolve();
   }

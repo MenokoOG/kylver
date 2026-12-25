@@ -105,7 +105,8 @@ The voices call the Claude API, which costs money. Copy `.env.example` to `.env.
 - Every call reserves its worst-case cost against a monthly cap before it is made. The cap is $20 unless `KYLVER_VOICE_CAP_USD` says otherwise. Past the cap the voices rest until the next month.
 - A visitor gets 20 messages a day, a talk ends at 20 messages, and a message is 500 characters at most.
 - The model is `claude-opus-5-6` unless `KYLVER_VOICE_MODEL` names `claude-sonnet-5-6` or `claude-haiku-5-5`.
-- Spend is counted in the server's memory. That holds for one local server and nowhere else, so a production build keeps the voices resting. Set `KYLVER_VOICE_STORE=memory` only for a single server you run yourself.
+- On a local server, spend is counted in the server's memory. That holds for one server and nowhere else, so a production build keeps the voices resting unless it has a shared store. Set `KYLVER_VOICE_STORE=memory` only for a single server you run yourself.
+- On a public host, spend is counted in Upstash Redis. Set `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` (the standard token, since the read-only one can't count), plus `TRANSCRIPT_SIGNING_KEY` and `VISITOR_HASH_KEY`, two long random strings of your own. If the store can't be reached, the voices rest and no call is made.
 - Kylver stores no chat text. Messages go to Anthropic.
 
 ## Checks
@@ -158,7 +159,7 @@ Pre-release. Nothing is deployed yet.
 Working now: all 24 runes, carving, practice, writing in runes, bindrunes, gods, lore, the nine worlds, the vegvísir, light and dark themes, and progress files. Rune voices work on a local server with your own API key.
 
 Not built yet:
-- A shared budget store, so the rune voices can run on a public host.
+- Evals for the rune voices, and a first public deploy.
 - The AI tutor that proposes your next step.
 - The reading challenges at the end of each group, and the final reading test. Only one inscription is written so far.
 - Variant shapes for runes other than hagalaz.
