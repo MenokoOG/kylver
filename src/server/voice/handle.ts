@@ -10,6 +10,7 @@ import {
   voiceRequestSchema,
 } from "@/domain/voice/request";
 
+import { storeFailure } from "./budget";
 import type { VoiceConfig } from "./config";
 import type { VoiceModel } from "./model";
 import { signTurns, turnsAreSigned, visitorKey } from "./sign";
@@ -54,8 +55,8 @@ export async function handleVoice(body: unknown, address: string, deps: VoiceDep
     if (!(await store.reserve(month, reserved, config.cap))) {
       return refuse(503, "The runes are resting until next month. The lessons still work.");
     }
-  } catch {
-    deps.report("budget store unreachable");
+  } catch (error) {
+    deps.report(`budget store unreachable: ${storeFailure(error)}`);
     return refuse(503, "The runes are resting. The lessons still work.");
   }
 
@@ -101,8 +102,8 @@ export async function handleVoice(body: unknown, address: string, deps: VoiceDep
       }
       try {
         await store.settle(month, reserved, cost, crypto.randomUUID());
-      } catch {
-        deps.report("budget settle failed");
+      } catch (error) {
+        deps.report(`budget settle failed: ${storeFailure(error)}`);
       }
       controller.close();
     },
@@ -119,8 +120,8 @@ export async function voiceStatus(deps: Pick<VoiceDeps, "config" | "now" | "repo
   if (!("resting" in config)) {
     try {
       available = (await config.store.spent(deps.now().toISOString().slice(0, 7))) < config.cap;
-    } catch {
-      deps.report("budget store unreachable");
+    } catch (error) {
+      deps.report(`budget store unreachable: ${storeFailure(error)}`);
     }
   }
   return Response.json({ available }, { headers: { "cache-control": "no-store" } });

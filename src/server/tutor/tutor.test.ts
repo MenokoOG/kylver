@@ -193,7 +193,7 @@ test("the cap, the daily limit and a broken store each stop the call", async () 
   const broken = setup();
   vi.spyOn(broken.store, "countVisitor").mockRejectedValue(new Error("down"));
   expect((await handleTutor(ask(), "a", broken.deps)).status).toBe(503);
-  expect(broken.problems).toEqual(["budget store unreachable"]);
+  expect(broken.problems).toEqual(["budget store unreachable: Error"]);
   expect(broken.calls).toHaveLength(0);
 });
 
@@ -241,7 +241,7 @@ test("a refusal, an empty reply, a failure before any text and a cut-off reply a
   const unsettled = setup();
   vi.spyOn(unsettled.store, "settle").mockRejectedValue(new Error("down"));
   expect(done(await events(await handleTutor(ask(), "a", unsettled.deps))).turns).toHaveLength(2);
-  expect(unsettled.problems).toEqual(["budget settle failed"]);
+  expect(unsettled.problems).toEqual(["budget settle failed: Error"]);
 });
 
 test("the Claude call sends the passages as search results with citations on, and reads text and citations back", async () => {

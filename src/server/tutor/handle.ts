@@ -6,6 +6,7 @@ import { buildIndex, type Index, retrieve } from "@/domain/tutor/retrieve";
 import { actualCost, worstCaseCost } from "@/domain/voice/pricing";
 import { MAX_OUTPUT_TOKENS } from "@/domain/voice/request";
 
+import { storeFailure } from "../voice/budget";
 import type { VoiceConfig } from "../voice/config";
 import { type SignedTurn, signTurns, turnsAreSigned, visitorKey } from "../voice/sign";
 import type { TutorModel } from "./model";
@@ -122,8 +123,8 @@ export async function handleTutor(body: unknown, address: string, deps: TutorDep
     if (!(await store.reserve(month, reserved, config.cap))) {
       return refuse(503, "The tutor is resting until next month. The lessons still work.");
     }
-  } catch {
-    deps.report("budget store unreachable");
+  } catch (error) {
+    deps.report(`budget store unreachable: ${storeFailure(error)}`);
     return refuse(503, "The tutor is resting. The lessons still work.");
   }
 
@@ -166,8 +167,8 @@ export async function handleTutor(body: unknown, address: string, deps: TutorDep
     }
     try {
       await store.settle(month, reserved, cost, crypto.randomUUID());
-    } catch {
-      deps.report("budget settle failed");
+    } catch (error) {
+      deps.report(`budget settle failed: ${storeFailure(error)}`);
     }
   });
 }
