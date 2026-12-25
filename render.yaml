@@ -1,0 +1,24 @@
+# Render blueprint for Kylver. Creating the service from this file is a deploy, so it is the owner's step.
+# Secrets are asked for in the Render dashboard and never live in this file.
+services:
+  - type: web
+    name: kylver
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run start
+    # Deploys are for releases, started by hand.
+    autoDeployTrigger: "off"
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: UPSTASH_REDIS_REST_URL
+        sync: false
+      - key: UPSTASH_REDIS_REST_TOKEN
+        sync: false
+      - key: TRANSCRIPT_SIGNING_KEY
+        sync: false
+      - key: VISITOR_HASH_KEY
+        sync: false
+      - key: KYLVER_VOICE_CAP_USD
+        value: "20"

@@ -23,7 +23,7 @@ export interface VoiceDeps {
   report: (problem: string) => void;
 }
 
-/** Netlify stops a streaming function at 60 seconds. Ending first lets the budget settle. */
+/** A reply that runs this long is ended, so the budget settles and the learner isn't left waiting. */
 const TIMEOUT_MS = 50_000;
 const REFUSAL = "I can't help with that. Want to go back to the runes?";
 
