@@ -49,5 +49,5 @@ test("with every rune carved there is nothing left to offer", () => {
 test("the site menu reaches every part of the app", () => {
   render(<SiteNav />);
   const links = screen.getAllByRole("link").map((link) => link.getAttribute("href"));
-  expect(links).toEqual(["/", "/", "/practice", "/write", "/bindrunes", "/gods", "/lore", "/realms", "/progress"]);
+  expect(links).toEqual(["/", "/", "/practice", "/write", "/bindrunes", "/gods", "/lore", "/realms", "/progress", "/docs"]);
 });

@@ -13,6 +13,7 @@ const LINKS = [
   ["/lore", "Lore"],
   ["/realms", "Worlds"],
   ["/progress", "Progress"],
+  ["/docs", "Docs"],
 ] as const;
 
 export function SiteNav() {

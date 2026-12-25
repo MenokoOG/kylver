@@ -68,6 +68,10 @@ A switch in the menu turns on the dark theme: black mirror glass with gold edges
   <img src="docs/screenshots/bindrune-dark-phone.png" alt="Three tiwaz runes stacked on one stave, in the dark theme" width="260">
 </p>
 
+## Docs
+
+The guide is on the site at https://kylver-c5l5.onrender.com/docs and in [`docs/guide/`](docs/guide/): [getting started](docs/guide/getting-started.md), [how Kylver teaches](docs/guide/how-kylver-teaches.md), [content and sources](docs/guide/content-and-sources.md), [architecture](docs/guide/architecture.md), [rune voices and the budget gate](docs/guide/rune-voices.md), [hosting](docs/guide/hosting.md) and [contributing](docs/guide/contributing.md).
+
 ## How the content stays honest
 
 Runes attract a lot of confident claims. Kylver holds its own to a few rules, and the build fails when one is broken.
@@ -136,11 +140,13 @@ Next.js 16, React 19 and strict TypeScript. Every page is prebuilt, so lessons d
 | `content/` | Runes, poem stanzas, legends, inscriptions, gods, lore, the nine worlds, articles and sources, as typed files. One rune per file. |
 | `src/domain/` | The rules, in plain TypeScript with no React and no network: carving score, review schedule and sessions, rune spelling, bindrune composition, reading score, progress and the content check. A lint rule keeps framework code out. |
 | `src/server/voice/` | The only code that costs money: the budget gate, the signed conversation and the Claude call. |
+| `src/server/docs/` | Reads the guide's markdown for the `/docs` pages. |
 | `src/ui/` | The stone, the rune scene, carving, practice, the rune writer, bindrunes, progress, the site menu, the theme switch and the graphics. |
 | `src/app/` | Pages, and the two voice routes under `api/voice`. |
 | `scripts/` | The content check and the screenshot script. |
 | `tests/` | Browser tests. |
 | `docs/adr/` | Why things are the way they are. |
+| `docs/guide/` | The guide, as markdown. The site builds `/docs` from it. |
 
 A rune is stored once, as strokes on a 100 by 100 grid. The same strokes draw the glyph, score your carving and build bindrunes. No rune comes from a font. The logo, the icon and the name in runes on the home page are drawn the same way, as SVG.
 
@@ -171,6 +177,10 @@ Not built yet:
 - The AI tutor that proposes your next step.
 - The reading challenges at the end of each group, and the final reading test. Only one inscription is written so far.
 - Variant shapes for runes other than hagalaz.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

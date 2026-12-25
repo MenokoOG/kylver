@@ -5,6 +5,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 ## [Unreleased]
 
 ### Added
+- Docs at `/docs`: seven pages on running Kylver, how it teaches, content and sources, architecture, the rune voices and budget gate, hosting and contributing. They are markdown files in `docs/guide/`, prebuilt into the site by a small reader that never treats HTML as markup. The menu and the footer link to them.
+- `CONTRIBUTING.md`.
 - While a rune's voice rests, its talk page writes out the rune's own words from the lesson (sound, meaning and poem stanza, with sources) in one of four effects picked at random: smoke, carve, ember or tide. A button writes it again in another.
 - The landing page: all 24 runes rise slowly behind it, and its heading and tagline gather out of smoke a letter at a time. Both stay still for anyone who asks for reduced motion.
 - Security headers on every response: a content security policy, HSTS, no framing, no content sniffing, a referrer policy and a permissions policy.
