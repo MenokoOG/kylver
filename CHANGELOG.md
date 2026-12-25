@@ -63,10 +63,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 
 ### Fixed
 - The price table had Claude Haiku 5.5's cache-read price at the full input price. It is now the published $0.01 per million tokens. The old figure overcounted, so no cap was ever at risk.
+- The line above the stone said "24 are ready to learn" whatever you had carved. It now says how many are left to carve.
 - Headings no longer land under the sticky menu when the page jumps to them.
 - The menu is pinned only on wide screens. On a phone it took too much of the lesson.
 
 ### Changed
+- README screenshots retaken with the floating runes, the smoke text and a rune writing out its own words.
 - The rune voices no longer read a Netlify header for the visitor's address.
 - New look: CENTO light glass tiles with a gold accent, replacing the dark stone theme.
 - Every rune's name and meaning now comes from the Elder Futhark Academy data and is labeled modern. Citations without page numbers are allowed for it.
