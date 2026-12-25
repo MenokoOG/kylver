@@ -12,6 +12,7 @@ const LINKS = [
   ["/gods", "Gods"],
   ["/lore", "Lore"],
   ["/realms", "Worlds"],
+  ["/tutor", "Tutor"],
   ["/progress", "Progress"],
   ["/docs", "Docs"],
 ] as const;

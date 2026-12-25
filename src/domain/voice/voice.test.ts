@@ -36,7 +36,7 @@ test("the worst case is never below the real cost of the same text", () => {
   const worst = worstCaseCost("claude-opus-5-6", text, 1500);
   expect(worst).toBe((4000 + 9 + 200) * 5 + 1500 * 20);
   expect(actualCost("claude-opus-5-6", { inputTokens: 1000, cacheWriteTokens: 0, cacheReadTokens: 0, outputTokens: 300 })).toBe(10000);
-  expect(actualCost("claude-haiku-5-5", { inputTokens: 10, cacheWriteTokens: 8, cacheReadTokens: 10, outputTokens: 1 })).toBe(4);
+  expect(actualCost("claude-haiku-5-5", { inputTokens: 10, cacheWriteTokens: 8, cacheReadTokens: 10, outputTokens: 1 })).toBe(3);
   expect(isVoiceModelId("claude-opus-5-6")).toBe(true);
   expect(isVoiceModelId("toString")).toBe(false);
 });

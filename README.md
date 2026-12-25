@@ -53,6 +53,10 @@ The vegvísir page covers the "Viking compass". The sources put it in Icelandic 
 
 Each rune has a talk page. Ask it about its sound, its shape or what the sources say, and it answers in its own voice. An AI plays the rune, working only from the same cited notes as the lesson. It says when a reading is modern, and it turns down fortune-telling. This part needs an API key and is off without one. The lessons never depend on it.
 
+### Ask the tutor
+
+The tutor page takes a question in your own words. Kylver finds the passages of its own checked content that match, and an AI answers from those passages only. Each answer lists the passages it used, with their labels and sources. When the content has nothing on a question, the tutor says so. With no API key the page still shows the matching passages as written.
+
 ### Keep your progress
 
 Progress lives in your browser. The progress page downloads it as a file and brings it back, so clearing the browser doesn't cost you your runes.
@@ -70,7 +74,7 @@ A switch in the menu turns on the dark theme: black mirror glass with gold edges
 
 ## Docs
 
-The guide is on the site at https://kylver-c5l5.onrender.com/docs and in [`docs/guide/`](docs/guide/): [getting started](docs/guide/getting-started.md), [how Kylver teaches](docs/guide/how-kylver-teaches.md), [content and sources](docs/guide/content-and-sources.md), [architecture](docs/guide/architecture.md), [rune voices and the budget gate](docs/guide/rune-voices.md), [hosting](docs/guide/hosting.md) and [contributing](docs/guide/contributing.md).
+The guide is on the site at https://kylver-c5l5.onrender.com/docs and in [`docs/guide/`](docs/guide/): [getting started](docs/guide/getting-started.md), [how Kylver teaches](docs/guide/how-kylver-teaches.md), [content and sources](docs/guide/content-and-sources.md), [architecture](docs/guide/architecture.md), [rune voices and the budget gate](docs/guide/rune-voices.md), [the tutor](docs/guide/tutor.md), [hosting](docs/guide/hosting.md) and [contributing](docs/guide/contributing.md).
 
 ## How the content stays honest
 
@@ -84,6 +88,7 @@ Runes attract a lot of confident claims. Kylver holds its own to a few rules, an
 - Bindrunes on the bindrune page are made by Kylver or by you, and the page says so. None is passed off as a find.
 - The write page uses a modern letter-for-letter spelling and says so.
 - A rune's voice is an AI, and its page says so. It is given the labeled notes and nothing else, and told to keep modern readings marked as modern.
+- The tutor is an AI, and its page says so. It is given only the passages found for the question. The server drops any citation of a passage it didn't send, and the page marks an answer that cites nothing.
 
 ## Run it
 
@@ -112,6 +117,7 @@ The voices call the Claude API, which costs money. Copy `.env.example` to `.env.
 - On a local server, spend is counted in the server's memory. That holds for one server and nowhere else, so a production build keeps the voices resting unless it has a shared store. Set `KYLVER_VOICE_STORE=memory` only for a single server you run yourself.
 - On a public host, spend is counted in Upstash Redis. Set `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` (the standard token, since the read-only one can't count), plus `TRANSCRIPT_SIGNING_KEY` and `VISITOR_HASH_KEY`, two long random strings of your own. If the store can't be reached, the voices rest and no call is made.
 - Kylver stores no chat text. Messages go to Anthropic.
+- The tutor at `/tutor` turns on with the same settings. It shares the cap and the daily limit, and a talk with it ends at 10 questions.
 
 ### Host it
 
@@ -138,11 +144,12 @@ Next.js 16, React 19 and strict TypeScript. Every page is prebuilt, so lessons d
 | Folder | What's in it |
 |---|---|
 | `content/` | Runes, poem stanzas, legends, inscriptions, gods, lore, the nine worlds, articles and sources, as typed files. One rune per file. |
-| `src/domain/` | The rules, in plain TypeScript with no React and no network: carving score, review schedule and sessions, rune spelling, bindrune composition, reading score, progress and the content check. A lint rule keeps framework code out. |
-| `src/server/voice/` | The only code that costs money: the budget gate, the signed conversation and the Claude call. |
+| `src/domain/` | The rules, in plain TypeScript with no React and no network: carving score, review schedule and sessions, rune spelling, bindrune composition, reading score, progress, the tutor's search and the content check. A lint rule keeps framework code out. |
+| `src/server/voice/` | The budget gate, the signed conversation and the Claude call for a rune's voice. With the tutor's call, the only code that costs money. |
+| `src/server/tutor/` | The tutor: finds passages, makes one Claude call through the same gate, and checks every citation. |
 | `src/server/docs/` | Reads the guide's markdown for the `/docs` pages. |
 | `src/ui/` | The stone, the rune scene, carving, practice, the rune writer, bindrunes, progress, the site menu, the theme switch and the graphics. |
-| `src/app/` | Pages, and the two voice routes under `api/voice`. |
+| `src/app/` | Pages, and the routes under `api/voice` and `api/tutor`. |
 | `scripts/` | The content check and the screenshot script. |
 | `tests/` | Browser tests. |
 | `docs/adr/` | Why things are the way they are. |
@@ -168,12 +175,12 @@ Every response carries a content security policy, HSTS and the usual hardening h
 
 ## Status
 
-Pre-release. A first deploy is live at https://kylver-c5l5.onrender.com with the rune voices resting.
+Pre-release. A first deploy is live at https://kylver-c5l5.onrender.com with the rune voices and the tutor's AI resting.
 
-Working now: all 24 runes, carving, practice, writing in runes, bindrunes, gods, lore, the nine worlds, the vegvísir, light and dark themes, and progress files. Rune voices work on a local server with your own API key.
+Working now: all 24 runes, carving, practice, writing in runes, bindrunes, gods, lore, the nine worlds, the vegvísir, light and dark themes, and progress files. Rune voices and the tutor work on a local server with your own API key. Without one, the tutor shows the matching passages and calls no AI.
 
 Not built yet:
-- Evals for the rune voices, and switching them on for the public site.
+- Evals for the rune voices and the tutor, and switching them on for the public site.
 - The AI tutor that proposes your next step.
 - The reading challenges at the end of each group, and the final reading test. Only one inscription is written so far.
 - Variant shapes for runes other than hagalaz.

@@ -10,6 +10,7 @@ export const GUIDE = [
   { slug: "content-and-sources", summary: "Labels, citations, the content check, and how to add a rune or a claim." },
   { slug: "architecture", summary: "What lives in each folder, and the decisions behind it." },
   { slug: "rune-voices", summary: "How a rune answers, and the budget gate that every AI call goes through." },
+  { slug: "tutor", summary: "Ask a question and get an answer built from Kylver's own cited content." },
   { slug: "hosting", summary: "One web service on Render, its settings and the security headers." },
   { slug: "contributing", summary: "How to send a change, and what it has to pass." },
 ] as const;
