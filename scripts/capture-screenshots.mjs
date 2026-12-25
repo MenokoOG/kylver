@@ -9,7 +9,7 @@ const DAY = 24 * 60 * 60 * 1000;
 /** The README uses these. Anything else is skipped, so the folder holds no unused files. */
 const USED = new Set([
   "stone-desktop", "stone-dark-desktop", "gods-desktop", "god-desktop",
-  "rune-meet-dark-phone", "bindrune-dark-phone",
+  "rune-meet-dark-phone", "bindrune-dark-phone", "worlds-dark-desktop", "vegvisir-dark-desktop",
   "rune-meet-phone", "rune-carve-phone", "rune-story-phone", "practice-phone", "write-phone", "bindrune-phone",
 ]);
 const CARVED = ["fehu", "uruz", "thurisaz", "ansuz", "raidho", "kenaz", "gebo", "wunjo", "hagalaz", "nauthiz", "laguz"];
@@ -88,6 +88,11 @@ try {
     for (const rune of ["tiwaz", "tiwaz", "tiwaz"]) await page.getByRole("button", { name: `Add ${rune}` }).click();
     await page.getByRole("img", { name: /Your bindrune/ }).evaluate((shape) => shape.scrollIntoView({ block: "center" }));
     await shot("bindrune-dark");
+    await page.goto(`${BASE}/realms`);
+    await page.getByRole("img", { name: /tree with nine lights/ }).evaluate((tree) => tree.scrollIntoView({ block: "center" }));
+    await shot("worlds-dark");
+    await page.goto(`${BASE}/vegvisir`);
+    await shot("vegvisir-dark");
     await context.close();
   }
 } finally {

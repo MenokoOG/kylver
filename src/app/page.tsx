@@ -47,7 +47,7 @@ export default function HomePage() {
           <li>
             <Link href="/lore" className={site.card}>
               <strong>Lore</strong>
-              <span className={site.small}>{content.lore.length} short notes on the myths and the rune poems.</span>
+              <span className={site.small}>{content.lore.length} short notes on the myths and the rune poems, plus the nine worlds and the vegvísir.</span>
             </Link>
           </li>
         </ul>

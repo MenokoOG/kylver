@@ -1,0 +1,43 @@
+.figure {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  border: 1px solid var(--rim);
+  border-radius: 1rem;
+  background: var(--glass);
+  box-shadow: var(--lift);
+}
+
+.figure figcaption {
+  max-width: 28rem;
+  font-size: 0.875rem;
+  color: var(--faded);
+  text-align: center;
+}
+
+.tree,
+.stave {
+  width: min(100%, 16rem);
+  height: auto;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tree circle {
+  fill: var(--gold);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.ground {
+  stroke: var(--gold);
+  stroke-width: 2;
+}
+
+.stave {
+  stroke-width: 3;
+}

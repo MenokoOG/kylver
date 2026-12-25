@@ -66,10 +66,9 @@ test("progress can be downloaded, cleared and brought back from the file", async
   await expect(page.getByText("2 of 24 carved.")).toBeVisible();
 });
 
-test("a bindrune can be read, built and saved as SVG and PNG", async ({ page }, testInfo) => {
+test("a bindrune can be read, built and saved as SVG and PNG", async ({ page }) => {
   await page.goto("/bindrunes");
   await expectAccessible(page);
-  await page.screenshot({ path: testInfo.outputPath("bindrune-quiz.png"), fullPage: true });
   await page.getByRole("group", { name: "Runes to choose from" }).getByRole("button", { name: "tiwaz" }).click();
   await page.getByRole("button", { name: "Check" }).click();
   await expect(page.getByText("Right. It holds tiwaz.")).toBeVisible();
@@ -78,7 +77,6 @@ test("a bindrune can be read, built and saved as SVG and PNG", async ({ page }, 
   await page.getByRole("button", { name: "Add ansuz" }).click();
   await expect(page.getByRole("img", { name: "Your bindrune of gebo, ansuz" })).toBeVisible();
   await expectAccessible(page);
-  await page.screenshot({ path: testInfo.outputPath("bindrune-built.png"), fullPage: true });
 
   for (const kind of ["SVG", "PNG"]) {
     const download = page.waitForEvent("download");

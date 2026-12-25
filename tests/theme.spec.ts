@@ -11,6 +11,8 @@ test.describe("on a device set to dark", () => {
   test.use({ colorScheme: "dark" });
 
   test("every kind of screen opens dark and passes the scan", async ({ page }, testInfo) => {
+    // Many pages and scans in one test, beside the long carving test.
+    test.setTimeout(180_000);
     await page.addInitScript(() => {
       const progress = { version: 1, carved: ["fehu", "ansuz"], reviews: { fehu: { step: 0, dueAt: 1 } }, readingTests: [] };
       window.localStorage.setItem("kylver.progress", JSON.stringify(progress));

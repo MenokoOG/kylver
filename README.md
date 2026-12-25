@@ -38,6 +38,17 @@ Every rune has a scene: meet it, carve it, read its story, recall it, then read 
 
 ![Odin's page: summary with sources, functions, domains and linked runes](docs/screenshots/god-desktop.png)
 
+### The nine worlds and the vegvísir
+
+The worlds page sets out what the Poetic Edda and Snorri's Edda say about the nine worlds and the tree Yggdrasil, one cited claim at a time. It says plainly that neither text lists the nine, and that the usual list is a translator's note from 1923.
+
+The vegvísir page covers the "Viking compass". The sources put it in Icelandic books of magic from the 1800s, so the page says it is no rune and far later than the Elder Futhark.
+
+<p>
+  <img src="docs/screenshots/worlds-dark-desktop.png" alt="The nine worlds page with a drawing of a tree holding nine lights" width="400">
+  <img src="docs/screenshots/vegvisir-dark-desktop.png" alt="The vegvísir page with a modern drawing of the eight-armed stave" width="400">
+</p>
+
 ### Keep your progress
 
 Progress lives in your browser. The progress page downloads it as a file and brings it back, so clearing the browser doesn't cost you your runes.
@@ -61,6 +72,7 @@ Runes attract a lot of confident claims. Kylver holds its own to a few rules, an
 - Every claim cites a source. Wikipedia is refused as a citation.
 - Rune names, meanings, gods and lore come from the Elder Futhark Academy data, used as written and labeled `modern`.
 - The rune poems are much later than the Elder Futhark. Each stanza is shown with a dated note that says so.
+- The Eddas and the vegvísir are later still. Their pages say so at the top, and their drawings are marked as modern.
 - Bindrunes on the bindrune page are made by Kylver or by you, and the page says so. None is passed off as a find.
 - The write page uses a modern letter-for-letter spelling and says so.
 
@@ -101,7 +113,7 @@ Next.js 16, React 19 and strict TypeScript. Every page is prebuilt, so lessons d
 
 | Folder | What's in it |
 |---|---|
-| `content/` | Runes, poem stanzas, legends, inscriptions, gods, lore and sources, as typed files. One rune per file. |
+| `content/` | Runes, poem stanzas, legends, inscriptions, gods, lore, the nine worlds, articles and sources, as typed files. One rune per file. |
 | `src/domain/` | The rules, in plain TypeScript with no React and no network: carving score, review schedule and sessions, rune spelling, bindrune composition, reading score, progress and the content check. A lint rule keeps framework code out. |
 | `src/ui/` | The stone, the rune scene, carving, practice, the rune writer, bindrunes, progress, the site menu, the theme switch and the graphics. |
 | `src/app/` | Pages. |
@@ -127,7 +139,7 @@ This starts the built app, loads a sample learner with 11 runes carved, and writ
 
 Pre-release. Nothing is deployed yet.
 
-Working now: all 24 runes, carving, practice, writing in runes, bindrunes, gods, lore and progress files.
+Working now: all 24 runes, carving, practice, writing in runes, bindrunes, gods, lore, the nine worlds, the vegvísir, light and dark themes, and progress files.
 
 Not built yet:
 - The AI tutor.
