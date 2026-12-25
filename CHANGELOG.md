@@ -5,6 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 ## [Unreleased]
 
 ### Added
+- First public deploy, on Render, with the rune voices resting.
 - `/api/health` for the host's health check. It calls nothing, so it can't use up the budget store's commands.
 - The Render blueprint asks for no secrets. Render makes the two signing keys, and the voices rest until the API key and Upstash settings are added by hand.
 - `render.yaml`, a blueprint for hosting on Render on an always-on instance with a health check, and ADR 0005.

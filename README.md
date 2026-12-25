@@ -158,12 +158,12 @@ This starts the built app, loads a sample learner with 11 runes carved, and writ
 
 ## Status
 
-Pre-release. Nothing is deployed yet.
+Pre-release. A first deploy is live at https://kylver-c5l5.onrender.com with the rune voices resting.
 
 Working now: all 24 runes, carving, practice, writing in runes, bindrunes, gods, lore, the nine worlds, the vegvísir, light and dark themes, and progress files. Rune voices work on a local server with your own API key.
 
 Not built yet:
-- Evals for the rune voices, and a first public deploy.
+- Evals for the rune voices, and switching them on for the public site.
 - The AI tutor that proposes your next step.
 - The reading challenges at the end of each group, and the final reading test. Only one inscription is written so far.
 - Variant shapes for runes other than hagalaz.
