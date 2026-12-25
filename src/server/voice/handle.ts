@@ -114,9 +114,17 @@ export async function handleVoice(body: unknown, address: string, deps: VoiceDep
 }
 
 /** Whether the voice can answer right now. It never says how much has been spent. */
+/** The reasons for resting already written to the log. They name a setting and never hold its value. */
+const toldResting = new Set<string>();
+
 export async function voiceStatus(deps: Pick<VoiceDeps, "config" | "now" | "report">): Promise<Response> {
   const { config } = deps;
   let available = false;
+  // Said once per reason for as long as the server runs, so the log shows which setting keeps the AI off.
+  if ("resting" in config && !toldResting.has(config.resting)) {
+    toldResting.add(config.resting);
+    deps.report(`resting: ${config.resting}`);
+  }
   if (!("resting" in config)) {
     try {
       available = (await config.store.spent(deps.now().toISOString().slice(0, 7))) < config.cap;
