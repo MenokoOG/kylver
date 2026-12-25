@@ -2,8 +2,10 @@ import type { z } from "zod";
 
 import {
   bindruneSchema,
+  godSchema,
   inscriptionSchema,
   legendSchema,
+  loreSchema,
   poemSchema,
   RUNE_IDS,
   runeSchema,
@@ -24,6 +26,8 @@ export function checkContent(content: Content): string[] {
     ...checkShape("legends", legendSchema, content.legends),
     ...checkShape("inscriptions", inscriptionSchema, content.inscriptions),
     ...checkShape("bindrunes", bindruneSchema, content.bindrunes),
+    ...checkShape("gods", godSchema, content.gods),
+    ...checkShape("lore", loreSchema, content.lore),
   ];
   // The checks below trust the shape, so a malformed file is reported on its own first.
   if (shape.length > 0) return shape;
@@ -35,6 +39,7 @@ export function checkContent(content: Content): string[] {
     ...checkStanzas(content),
     ...checkRuneReferences(content),
     ...checkInscriptions(content),
+    ...checkGodReferences(content),
   ];
 }
 
@@ -57,8 +62,8 @@ function nameOf(entry: unknown, index: number): string {
 }
 
 function checkDuplicateIds(content: Content): string[] {
-  const { sources, runes, poems, legends, inscriptions, bindrunes } = content;
-  return Object.entries({ sources, runes, poems, legends, inscriptions, bindrunes }).flatMap(([kind, entries]) => {
+  const { sources, runes, poems, legends, inscriptions, bindrunes, gods, lore } = content;
+  return Object.entries({ sources, runes, poems, legends, inscriptions, bindrunes, gods, lore }).flatMap(([kind, entries]) => {
     const seen = new Set<string>();
     return entries.flatMap(({ id }) => {
       if (seen.has(id)) return [`${kind}[${id}] id is used more than once`];
@@ -70,8 +75,8 @@ function checkDuplicateIds(content: Content): string[] {
 
 function checkSources(content: Content): string[] {
   const known = new Set(content.sources.map((source) => source.id));
-  const { runes, poems, stanzas, legends, inscriptions, bindrunes } = content;
-  const missing = Object.entries({ runes, poems, stanzas, legends, inscriptions, bindrunes }).flatMap(([kind, entries]) =>
+  const { runes, poems, stanzas, legends, inscriptions, bindrunes, gods, lore } = content;
+  const missing = Object.entries({ runes, poems, stanzas, legends, inscriptions, bindrunes, gods, lore }).flatMap(([kind, entries]) =>
     entries.flatMap((entry, index) =>
       citedSourceIds(entry)
         .filter((sourceId) => !known.has(sourceId))
@@ -123,6 +128,8 @@ function checkRuneReferences(content: Content): string[] {
     ...content.legends.map(({ id, runeIds }) => ({ from: `legends[${id}]`, runeIds })),
     ...content.inscriptions.map(({ id, runeIds }) => ({ from: `inscriptions[${id}]`, runeIds })),
     ...content.bindrunes.map(({ id, runeIds }) => ({ from: `bindrunes[${id}]`, runeIds })),
+    ...content.gods.map(({ id, runeIds }) => ({ from: `gods[${id}]`, runeIds })),
+    ...content.lore.map(({ id, runeIds }) => ({ from: `lore[${id}]`, runeIds })),
   ];
   return references.flatMap(({ from, runeIds }) =>
     [...new Set(runeIds)]
@@ -151,4 +158,11 @@ function checkInscriptions(content: Content): string[] {
     }
     return problems;
   });
+}
+
+function checkGodReferences(content: Content): string[] {
+  const known = new Set(content.gods.map((god) => god.id));
+  return content.lore.flatMap(({ id, godIds }) =>
+    godIds.filter((godId) => !known.has(godId)).map((godId) => `lore[${id}] names ${godId}, which has no file in content/gods`),
+  );
 }

@@ -1,0 +1,25 @@
+import type { God } from "../../src/domain/content-schema.ts";
+import { odinn } from "./odinn.ts";
+import { thor } from "./thor.ts";
+import { tyr } from "./tyr.ts";
+import { freyja } from "./freyja.ts";
+import { freyr } from "./freyr.ts";
+import { njordhr } from "./njordhr.ts";
+import { frigg } from "./frigg.ts";
+import { heimdallr } from "./heimdallr.ts";
+import { baldr } from "./baldr.ts";
+import { hel } from "./hel.ts";
+import { mani } from "./mani.ts";
+import { sol } from "./sol.ts";
+import { nornir } from "./nornir.ts";
+import { valkyrjur } from "./valkyrjur.ts";
+import { ullr } from "./ullr.ts";
+import { ymir } from "./ymir.ts";
+import { ing } from "./ing.ts";
+import { ostara } from "./ostara.ts";
+import { forseti } from "./forseti.ts";
+import { loki } from "./loki.ts";
+import { idunn } from "./idunn.ts";
+import { skadhi } from "./skadhi.ts";
+
+export const gods: God[] = [odinn, thor, tyr, freyja, freyr, njordhr, frigg, heimdallr, baldr, hel, mani, sol, nornir, valkyrjur, ullr, ymir, ing, ostara, forseti, loki, idunn, skadhi];
