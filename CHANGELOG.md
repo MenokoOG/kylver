@@ -4,6 +4,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-25
+
+The first tagged release.
+
 ### Added
 - Other forms for three more runes, each with a cited note, and either form can be carved: algiz turned over, berkano with four pockets, and ehwaz with a straight bar. The first two are from the Hole rune-stone (Solheim and others 2025).
 - The tutor at `/tutor`: ask a question and get an answer built from Kylver's own checked content. Plain code finds the matching claims, one AI call answers from them, and each answer lists the claims it used with their labels and sources. The server drops any citation of a claim it didn't send. It shares the rune voices' monthly cap, daily limit and signed conversation. While the AI rests, the page shows the matching claims as written. ADR 0006.
@@ -83,3 +87,6 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - Carving now checks which way each line runs and compares every rune at one size. Before this, ansuz drawn for fehu was accepted.
 - Stroke buttons offer at most 8 choices, and recall questions vary their wrong answers.
 - The placeholder home page is replaced by the stone.
+
+[Unreleased]: https://github.com/MenokoOG/kylver/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/MenokoOG/kylver/releases/tag/v0.1.0

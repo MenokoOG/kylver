@@ -52,6 +52,23 @@ If you think a claim is wrong, an issue with the source and page number is the m
 - Anything that calls the AI goes through the budget gate. Tests use a fake model and never spend money.
 - Update `README.md`, `CHANGELOG.md` and these pages in the same change when you make them stale.
 
+## Cutting a release
+
+Kylver follows semantic versioning, and `CHANGELOG.md` follows the Keep a Changelog format. Every change adds a line under "Unreleased" in the same pull request.
+
+A release is cut by the owner, in this order:
+
+1. In one pull request, set the new version in `package.json` and `package-lock.json` with `npm version <version> --no-git-tag-version`. Rename "Unreleased" in the changelog to the version and today's date, add a new empty "Unreleased" above it, and update the links at the bottom of the file.
+2. Merge it once CI passes.
+3. Tag the merge commit on `main` and push the tag.
+
+```bash
+git tag -a v0.1.0 -m "Kylver 0.1.0"
+git push origin v0.1.0
+```
+
+The release workflow does the rest. It fails if the tag and `package.json` disagree or if the changelog has no section for the version. Otherwise it publishes a GitHub release with that section as its notes.
+
 ## Accessibility
 
 Carving works by finger, mouse and keyboard, and every screen is scanned in light and dark. A change that adds a screen adds it to a scan. Motion has to stay still for anyone who asks for reduced motion.

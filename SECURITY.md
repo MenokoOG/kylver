@@ -1,6 +1,6 @@
 # Security policy
 
-Kylver is a personal hobby project, pre-release. Only the latest commit on `main` is supported.
+Kylver is a personal hobby project. Security fixes go into the latest release and `main`. Older releases get no fixes.
 
 ## Report a problem
 

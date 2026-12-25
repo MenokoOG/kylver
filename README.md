@@ -1,12 +1,57 @@
-# Kylver
+<p align="center">
+  <img src="src/app/icon.svg" alt="The Kylver logo: the rune kenaz in gold on a dark tile" width="96">
+</p>
 
-Learn to read the Elder Futhark, the oldest runic alphabet. Carve each of the 24 runes with your finger, learn its sound and meaning, and read a real inscription.
+<h1 align="center">Kylver</h1>
+
+<p align="center">
+  Learn to read the Elder Futhark, the oldest runic alphabet.<br>
+  Carve each of the 24 runes with your finger, learn its sound and meaning, and read a real inscription.
+</p>
+
+<p align="center">
+  <a href="https://github.com/MenokoOG/kylver/actions/workflows/ci.yml"><img src="https://github.com/MenokoOG/kylver/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
+  <a href="https://github.com/MenokoOG/kylver/releases/latest"><img src="https://img.shields.io/github/v/release/MenokoOG/kylver?sort=semver" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-blue" alt="License: Apache 2.0"></a>
+  <img src="https://img.shields.io/badge/node-24-339933" alt="Node 24">
+  <img src="https://img.shields.io/badge/WCAG-2.2%20AA%20scanned-informational" alt="Scanned against WCAG 2.2 AA">
+</p>
+
+<p align="center">
+  <a href="https://kylver-c5l5.onrender.com"><strong>Live site</strong></a> ·
+  <a href="https://kylver-c5l5.onrender.com/docs">Docs</a> ·
+  <a href="CHANGELOG.md">Changelog</a> ·
+  <a href="https://github.com/MenokoOG/kylver/releases">Releases</a> ·
+  <a href="https://github.com/MenokoOG/kylver/issues">Issues</a>
+</p>
 
 ![The stone: 24 runes in three rows, 11 of them carved in gold](docs/screenshots/stone-desktop.png)
 
-Kylver is a personal hobby project. It's named after the Kylver Stone, a rune stone from Gotland, Sweden. It runs in the browser, needs no account, and keeps your progress on your own device.
+## About
 
-## What you can do
+Kylver is a free, open source web app that teaches the Elder Futhark one rune at a time. It's named after the Kylver Stone, a rune stone from Gotland, Sweden.
+
+It runs in the browser, needs no account, and keeps your progress on your own device. There is no database and no tracking.
+
+Every claim in it carries a label and a source, and the build fails when one is missing.
+
+Kylver is a personal hobby project by Lawrence Jefferson II (Menoko OG).
+
+## Contents
+
+- [Features](#features)
+- [How the content stays honest](#how-the-content-stays-honest)
+- [Quick start](#quick-start)
+- [Checks](#checks)
+- [How it's built](#how-its-built)
+- [Docs](#docs)
+- [Versioning and releases](#versioning-and-releases)
+- [Status](#status)
+- [Contributing](#contributing)
+- [Security](#security)
+- [License](#license)
+
+## Features
 
 ### Learn a rune in five beats
 
@@ -83,10 +128,6 @@ On the landing page all 24 runes rise slowly behind the stone, and the name and 
   <img src="docs/screenshots/bindrune-dark-phone.png" alt="Three tiwaz runes stacked on one stave, in the dark theme" width="260">
 </p>
 
-## Docs
-
-The guide is on the site at https://kylver-c5l5.onrender.com/docs and in [`docs/guide/`](docs/guide/): [getting started](docs/guide/getting-started.md), [how Kylver teaches](docs/guide/how-kylver-teaches.md), [content and sources](docs/guide/content-and-sources.md), [architecture](docs/guide/architecture.md), [rune voices and the budget gate](docs/guide/rune-voices.md), [the tutor](docs/guide/tutor.md), [hosting](docs/guide/hosting.md) and [contributing](docs/guide/contributing.md).
-
 ## How the content stays honest
 
 Runes attract a lot of confident claims. Kylver holds its own to a few rules, and the build fails when one is broken.
@@ -101,7 +142,7 @@ Runes attract a lot of confident claims. Kylver holds its own to a few rules, an
 - A rune's voice is an AI, and its page says so. It is given the labeled notes and nothing else, and told to keep modern readings marked as modern.
 - The tutor is an AI, and its page says so. It is given only the passages found for the question. The server drops any citation of a passage it didn't send, and the page marks an answer that cites nothing.
 
-## Run it
+## Quick start
 
 Needs Node 24.
 
@@ -184,22 +225,55 @@ This starts the built app, loads a sample learner with 11 runes carved, and writ
 
 Every response carries a content security policy, HSTS and the usual hardening headers, set in `next.config.ts` from `src/server/security-headers.ts`. The policy keeps scripts, styles, images and requests to the site itself. Inline scripts and styles are allowed, because the pages are built ahead of time and Next.js writes its start-up data inline.
 
+## Docs
+
+The guide is on the site at https://kylver-c5l5.onrender.com/docs and in [`docs/guide/`](docs/guide/).
+
+| Page | What it covers |
+|---|---|
+| [Getting started](docs/guide/getting-started.md) | Running Kylver on your own computer. |
+| [How Kylver teaches](docs/guide/how-kylver-teaches.md) | The stone, the five beats of a rune and the review schedule. |
+| [Content and sources](docs/guide/content-and-sources.md) | Labels, citations and the content check. |
+| [Architecture](docs/guide/architecture.md) | How the code is laid out and why. |
+| [Rune voices and the budget gate](docs/guide/rune-voices.md) | The AI voices, the monthly cap and the limits on a talk. |
+| [The tutor](docs/guide/tutor.md) | How a question finds passages and gets a cited answer. |
+| [Hosting](docs/guide/hosting.md) | Putting Kylver on a public host. |
+| [Contributing](docs/guide/contributing.md) | How to send a change, and how a release is cut. |
+
+The reasons behind the larger choices are in [`docs/adr/`](docs/adr/).
+
+## Versioning and releases
+
+Kylver follows [semantic versioning](https://semver.org/). The version lives in `package.json`, and every release is a git tag of the form `v0.1.0` with a matching [GitHub release](https://github.com/MenokoOG/kylver/releases).
+
+[CHANGELOG.md](CHANGELOG.md) lists what changed in each version, in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format. Work that has merged but isn't released yet sits under "Unreleased".
+
+While the version is below 1.0.0, a minor version can change how things work. Saved progress files are the exception: a newer Kylver always reads an older file.
+
+Pushing a version tag runs the release workflow. It checks that the tag matches `package.json` and publishes the release with that version's changelog section as its notes. The steps are in the [contributing guide](docs/guide/contributing.md#cutting-a-release).
+
 ## Status
 
-Pre-release. A first deploy is live at https://kylver-c5l5.onrender.com with the rune voices and the tutor's AI resting.
+The current release is 0.1.0. It is live at https://kylver-c5l5.onrender.com with the rune voices and the tutor switched on.
 
-Working now: all 24 runes, carving, practice, writing in runes, bindrunes, gods, lore, the nine worlds, the vegvísir, light and dark themes, and progress files. Rune voices and the tutor work on a local server with your own API key. Without one, the tutor shows the matching passages and calls no AI.
+Working now: all 24 runes, carving, practice, writing in runes, bindrunes, gods, lore, the nine worlds, the vegvísir, the rune voices, the tutor, light and dark themes, and progress files. On your own computer the voices and the tutor need your own API key. Without one, the tutor shows the matching passages and calls no AI.
 
 Not built yet:
-- Evals for the rune voices and the tutor, and switching them on for the public site.
+- Evals for the rune voices and the tutor against the real model.
 - The AI tutor that proposes your next step.
 - The reading challenges at the end of each group, and the final reading test. Only one inscription is written so far.
 - Variant shapes for more runes. Hagalaz, algiz, berkano and ehwaz have theirs. The rest wait for a source that can be read and cited.
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+Fixes and corrections are welcome, most of all a correction to a claim with a source behind it. Start with [CONTRIBUTING.md](CONTRIBUTING.md). For anything bigger than a small fix, [open an issue](https://github.com/MenokoOG/kylver/issues) first.
+
+## Security
+
+Please don't open a public issue for a security problem. [SECURITY.md](SECURITY.md) says how to report one privately.
 
 ## License
 
-Apache 2.0. See [LICENSE](LICENSE).
+Kylver is released under the [Apache License 2.0](LICENSE).
+
+Copyright 2026 Lawrence Jefferson II.
