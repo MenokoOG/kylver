@@ -4,9 +4,12 @@ services:
   - type: web
     name: kylver
     runtime: node
-    plan: free
+    # 0.5 CPU and 512 MB, always on. $7 a month on render.com/pricing (read 2026-12-24).
+    plan: 0.5c-512mb
     buildCommand: npm ci --include=dev && npm run build
     startCommand: npm run start
+    # Answers 200 from the running server, voices resting or not.
+    healthCheckPath: /api/voice/status
     # Deploys are for releases, started by hand.
     autoDeployTrigger: "off"
     envVars:
