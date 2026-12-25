@@ -63,6 +63,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - Citations can name a part of a work, such as a poem in the Edda, when there are no page numbers.
 
 ### Fixed
+- When a setting keeps the rune voices and the tutor resting, the server log now names which one, once per reason. It never logs a value.
 - When the budget store can't be reached, the server log now says why: the store's HTTP status or the kind of network error. It never logs the address or the token.
 - The price table had Claude Haiku 5.5's cache-read price at the full input price. It is now the published $0.01 per million tokens. The old figure overcounted, so no cap was ever at risk.
 - The line above the stone said "24 are ready to learn" whatever you had carved. It now says how many are left to carve.

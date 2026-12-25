@@ -135,10 +135,14 @@ test("with no working budget store there is no model call", async () => {
 });
 
 test("a resting voice refuses and says so in its status", async () => {
-  const { deps } = setup();
+  const { deps, problems } = setup();
   const resting = { ...deps, config: { resting: "no API key" } };
   expect((await handleVoice(ask(), "a", resting)).status).toBe(503);
   expect(await (await voiceStatus(resting)).json()).toEqual({ available: false });
+  expect(await (await voiceStatus(resting)).json()).toEqual({ available: false });
+  await voiceStatus({ ...deps, config: { resting: "budget store address isn't https" } });
+  // The log names the setting once per reason, however often the status is asked.
+  expect(problems).toEqual(["resting: no API key", "resting: budget store address isn't https"]);
 });
 
 test("a failure before any text costs nothing; a failure after text keeps the reservation", async () => {
