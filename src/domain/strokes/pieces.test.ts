@@ -16,6 +16,23 @@ test("no rune has two pieces with one name, and no two runes share a name set", 
   expect(new Set(names.map((rune) => rune.toSorted().join("|"))).size).toBe(names.length);
 });
 
+test("a variant shape has no two pieces with one name, and no rune's own pieces spell it", () => {
+  const own = new Set(names.map((rune) => rune.toSorted().join("|")));
+  for (const rune of content.runes) {
+    const described = rune.variants.map((variant) => describeShape(variant));
+    expect(new Set(described).size, `${rune.id} variants read out alike`).toBe(described.length);
+    for (const variant of rune.variants) {
+      const variantNames = piecesOf(variant).map(({ name }) => name);
+      expect(new Set(variantNames).size, `${rune.id} variant`).toBe(variantNames.length);
+      expect(own.has(variantNames.toSorted().join("|")), `${rune.id} variant`).toBe(false);
+      const offered = pieceChoices([rune.strokes, ...rune.variants], shapes).map(({ name }) => name);
+      expect(new Set(offered).size).toBe(offered.length);
+      expect(offered).toEqual(expect.arrayContaining(variantNames));
+      expect(assembles(variantNames, [rune.strokes, ...rune.variants])).toBe(true);
+    }
+  }
+});
+
 test("every written rune can be assembled from the choices, and only from its own pieces", () => {
   names.forEach((rune, index) => {
     const shape = shapes[index];

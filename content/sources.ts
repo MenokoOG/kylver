@@ -71,6 +71,16 @@ export const sources: Source[] = [
     rightsNote: "The volume is published under CC BY. Facts are cited and reworded.",
   },
   {
+    id: "solheim-2025",
+    author:
+      "Steinar Solheim, Kristel Zilmer, Judyta Zawalska, Krister Sande Kristoffersen Vasshus, Anette Sand-Eriksen, Justin J.L. Kimball and John Asbjørn Munch Havstein",
+    title: "Inscribed sandstone fragments of Hole, Norway: radiocarbon dates provide insight into rune-stone traditions",
+    publisher: "Antiquity 99 (404), pp. 422-439. Cambridge University Press",
+    year: 2025,
+    url: "https://doi.org/10.15184/aqy.2024.225",
+    rightsNote: "Open access under CC BY-NC-SA 4.0. Facts are cited and reworded; no text or picture is copied.",
+  },
+  {
     id: "dickins-1915",
     author: "Bruce Dickins",
     title: "Runic and Heroic Poems of the Old Teutonic Peoples",

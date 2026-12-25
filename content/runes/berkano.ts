@@ -21,7 +21,17 @@ export const berkano: Rune = {
     [[30, 95], [30, 5]],
     [[30, 5], [72, 27], [30, 50], [72, 73], [30, 95]],
   ],
-  variants: [],
+  variants: [
+    [
+      [[30, 95], [30, 5]],
+      [[30, 5], [72, 16], [30, 27], [72, 39], [30, 50], [72, 61], [30, 73], [72, 84], [30, 95]],
+    ],
+  ],
+  variantNote: {
+    text: "On the Hole rune-stone from Norway, dated between 50 BC and AD 275, this rune is cut with four pockets, and in other places on the stone with at least three. The writers who published the stone know of no other example from its time.",
+    label: "historical",
+    citations: [{ sourceId: "solheim-2025", pages: "431, 433" }],
+  },
 };
 
 export const berkanoStanza: Stanza = {

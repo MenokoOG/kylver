@@ -5,6 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 ## [Unreleased]
 
 ### Added
+- Other forms for three more runes, each with a cited note, and either form can be carved: algiz turned over, berkano with four pockets, and ehwaz with a straight bar. The first two are from the Hole rune-stone (Solheim and others 2025).
 - The tutor at `/tutor`: ask a question and get an answer built from Kylver's own checked content. Plain code finds the matching claims, one AI call answers from them, and each answer lists the claims it used with their labels and sources. The server drops any citation of a claim it didn't send. It shares the rune voices' monthly cap, daily limit and signed conversation. While the AI rests, the page shows the matching claims as written. ADR 0006.
 - A guide page on the tutor.
 - Docs at `/docs`: seven pages on running Kylver, how it teaches, content and sources, architecture, the rune voices and budget gate, hosting and contributing. They are markdown files in `docs/guide/`, prebuilt into the site by a small reader that never treats HTML as markup. The menu and the footer link to them.

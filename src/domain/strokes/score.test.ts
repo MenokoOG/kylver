@@ -5,6 +5,14 @@ import { resample, type Point, type Stroke } from "./geometry.ts";
 import { scoreCarving } from "./score.ts";
 
 const runes = content.runes.map((rune) => ({ id: rune.id, strokes: rune.strokes as Stroke[] }));
+/** Every shape a carving is scored against: each rune's own, then its variants. */
+const forms = content.runes.flatMap((rune) =>
+  [rune.strokes, ...rune.variants].map((strokes, index) => ({
+    id: rune.id,
+    form: index === 0 ? rune.id : `${rune.id}, variant ${index}`,
+    strokes: strokes as Stroke[],
+  })),
+);
 
 function strokesOf(id: string): Stroke[] {
   const rune = runes.find((entry) => entry.id === id);
@@ -56,6 +64,22 @@ describe.each(runes)("carving $id", ({ id, strokes }) => {
   test("the other runes are refused", () => {
     for (const other of runes.filter((rune) => rune.id !== id)) {
       expect(scoreCarving(other.strokes, [strokes]).accepted, `${other.id} drawn for ${id}`).toBe(false);
+    }
+  });
+});
+
+describe.each(forms.filter(({ id, form }) => form !== id))("carving $form", ({ id, strokes }) => {
+  test("an exact, a wobbly and a moved copy are accepted", () => {
+    expect(scoreCarving(strokes, [strokes]).accepted).toBe(true);
+    expect(scoreCarving(handDrawn(strokes, 4), [strokes]).accepted).toBe(true);
+    const moved = move(handDrawn(strokes, 3), ([x, y]) => [x * 3.4 + 210, y * 3.4 - 90]);
+    expect(scoreCarving(moved, [strokes]).accepted).toBe(true);
+  });
+
+  test("every form of the other runes is refused, and it is refused for them", () => {
+    for (const other of forms.filter((entry) => entry.id !== id)) {
+      expect(scoreCarving(other.strokes, [strokes]).accepted, `${other.form} drawn for ${id}`).toBe(false);
+      expect(scoreCarving(strokes, [other.strokes]).accepted, `${id} variant drawn for ${other.form}`).toBe(false);
     }
   });
 });

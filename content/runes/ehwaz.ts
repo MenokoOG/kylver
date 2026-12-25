@@ -22,7 +22,21 @@ export const ehwaz: Rune = {
     [[75, 95], [75, 5]],
     [[25, 5], [50, 30], [75, 5]],
   ],
-  variants: [],
+  variants: [
+    [
+      [[25, 95], [25, 5]],
+      [[75, 95], [75, 5]],
+      [[25, 5], [75, 5]],
+    ],
+  ],
+  variantNote: {
+    text: "This rune has two forms. One joins the two staves with a straight bar. The other joins them with two slanting branches, and its earliest known example is on the Hole rune-stone from Norway.",
+    label: "historical",
+    citations: [
+      { sourceId: "zimmermann-2021", pages: "53" },
+      { sourceId: "solheim-2025", pages: "432" },
+    ],
+  },
 };
 
 export const ehwazStanza: Stanza = {
