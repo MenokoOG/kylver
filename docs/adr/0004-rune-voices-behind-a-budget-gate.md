@@ -20,7 +20,7 @@ We will play each rune with one Claude Messages API call per learner message, fr
 - Counting input with the token-counting endpoint. It is exact, but it adds a network call that can fail. The byte ceiling needs no call and can't undercount.
 
 ## Consequences
-The cap holds as long as the price table is right, so the table carries the date it was checked. The byte ceiling over-reserves, which means the voices rest a little before the cap is truly reached. The store in this change lives in one server's memory, so a public host needs a shared store before the voices can go live there. Evals for invented facts, divination and prompt injection are still owed, and each run costs money.
+The cap holds as long as the price table is right, so the table carries the date it was checked. The byte ceiling over-reserves, which means the voices rest a little before the cap is truly reached. A local server counts spend in memory. A public host counts it in Upstash Redis, where each step is one atomic script and a settle carries an id so a retry can't count twice. A retried reservation can count twice, which errs toward resting early. Evals for invented facts, divination and prompt injection are still owed, and each run costs money.
 
 ## Related
 Spec, Tutor and Budget gate sections. The tutor that proposes next steps will reuse this gate.

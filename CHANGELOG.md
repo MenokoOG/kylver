@@ -5,6 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 ## [Unreleased]
 
 ### Added
+- A shared budget store for the rune voices, on Upstash Redis. Reserving, settling and counting visitors each run as one atomic script, and a repeated settle is harmless. With it set, the voices can run on a public host.
 - Talk with a rune: each rune answers in its own voice, played by an AI from the lesson's cited notes. It runs behind a hard monthly cap, a daily limit per visitor and a signed conversation, and rests when no API key or budget store is set. ADR 0004.
 - Browser tests can run on another port with `KYLVER_TEST_PORT`.
 - Repo bootstrap: README, license, changelog, first ADR.
