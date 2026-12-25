@@ -1,0 +1,131 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  border-bottom: 1px solid var(--rim);
+  background: var(--glass);
+  backdrop-filter: blur(16px);
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.25rem;
+  padding: 0.5rem 1rem;
+}
+
+.nav a {
+  display: inline-block;
+  padding: 0.5rem 0.25rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+.nav a:hover {
+  border-bottom-color: var(--gold);
+}
+
+.page {
+  display: grid;
+  gap: 1.25rem;
+  width: min(100%, 48rem);
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+.page section {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.lede {
+  color: var(--faded);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: grid;
+  gap: 0.25rem;
+  height: 100%;
+  padding: 1rem;
+  border: 1px solid var(--rim);
+  border-radius: 1rem;
+  background: var(--glass);
+  box-shadow: var(--lift);
+  backdrop-filter: blur(16px);
+  text-decoration: none;
+  transition: transform 150ms;
+}
+
+a.card:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold);
+}
+
+.card strong {
+  font-size: 1.125rem;
+}
+
+.small {
+  font-size: 0.875rem;
+  color: var(--faded);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0;
+  list-style: none;
+}
+
+.tags li {
+  padding: 0.1rem 0.6rem;
+  border: 1px solid var(--edge);
+  border-radius: 1rem;
+  background: var(--glass);
+  font-size: 0.875rem;
+}
+
+.runes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.runes a {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  width: 5rem;
+  padding: 0.5rem;
+  border: 1px solid var(--edge);
+  border-radius: 0.5rem;
+  background: var(--glass);
+  box-shadow: var(--raised);
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.runes svg {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.links {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0;
+  list-style: none;
+}

@@ -109,3 +109,10 @@
 .word [aria-current] {
   border-bottom-color: var(--gold);
 }
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}

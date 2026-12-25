@@ -1,7 +1,9 @@
 import type { Content } from "../src/domain/content-schema.ts";
+import { gods } from "./gods/index.ts";
 import { elgesem } from "./inscriptions/elgesem.ts";
 import { frodi } from "./legends/frodi.ts";
 import { odin } from "./legends/odin.ts";
+import { lore } from "./lore/index.ts";
 import { reginn } from "./legends/reginn.ts";
 import { oldEnglishPoem } from "./poems/old-english.ts";
 import { hagalaz, hagalazStanza } from "./runes/hagalaz.ts";
@@ -38,4 +40,6 @@ export const content: Content = {
   legends: [odin, reginn, frodi],
   inscriptions: [elgesem],
   bindrunes: [],
+  gods,
+  lore,
 };

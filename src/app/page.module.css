@@ -3,7 +3,11 @@
   justify-items: center;
   align-content: center;
   gap: 1rem;
-  min-height: 100dvh;
+  min-height: calc(100dvh - 3.5rem);
   padding: 1.5rem 1rem;
   text-align: center;
+}
+
+.more {
+  width: min(100%, 44rem);
 }

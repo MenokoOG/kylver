@@ -11,8 +11,11 @@ const text = z.string().trim().min(1);
 const id = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "use lowercase words joined by hyphens");
 export const runeIdSchema = z.enum(RUNE_IDS);
 
-/** Pages are left out only for sources without them, such as a data file. */
-const citation = z.strictObject({ sourceId: id, pages: text.optional() });
+/**
+ * Pages are left out only for sources without them, such as a data file. `section` names a part of
+ * a work, such as a poem in the Edda, where the entry gives no page.
+ */
+const citation = z.strictObject({ sourceId: id, pages: text.optional(), section: text.optional() });
 const citations = z.array(citation).min(1, "needs at least one citation");
 
 export const claimSchema = z.strictObject({
@@ -91,6 +94,27 @@ export const bindruneSchema = z.strictObject({
   origin: claimSchema,
 });
 
+/** A god or other being from the owner's data. `runeIds` are the runes that data links it to. */
+export const godSchema = z.strictObject({
+  id,
+  name: text,
+  group: text,
+  functions: z.array(text).min(1),
+  domains: z.array(text).min(1),
+  summary: claimSchema,
+  runeIds: z.array(runeIdSchema),
+});
+
+/** A short study note from the owner's data, tied to the gods and runes it names. */
+export const loreSchema = z.strictObject({
+  id,
+  title: text,
+  body: claimSchema,
+  tags: z.array(text),
+  godIds: z.array(id),
+  runeIds: z.array(runeIdSchema),
+});
+
 export type RuneId = z.infer<typeof runeIdSchema>;
 export type Claim = z.infer<typeof claimSchema>;
 export type Source = z.infer<typeof sourceSchema>;
@@ -100,6 +124,8 @@ export type Stanza = z.infer<typeof stanzaSchema>;
 export type Legend = z.infer<typeof legendSchema>;
 export type Inscription = z.infer<typeof inscriptionSchema>;
 export type Bindrune = z.infer<typeof bindruneSchema>;
+export type God = z.infer<typeof godSchema>;
+export type Lore = z.infer<typeof loreSchema>;
 
 export interface Content {
   sources: Source[];
@@ -109,4 +135,6 @@ export interface Content {
   legends: Legend[];
   inscriptions: Inscription[];
   bindrunes: Bindrune[];
+  gods: God[];
+  lore: Lore[];
 }

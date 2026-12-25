@@ -17,3 +17,21 @@ test("the home page has no automated WCAG 2.2 AA violations", async ({ page }) =
 
   expect(results.violations).toEqual([]);
 });
+
+test("the gods and lore pages link to each other and to the runes, and pass the scan", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("navigation", { name: "Site" }).getByRole("link", { name: "Gods" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Gods" })).toBeVisible();
+  expect((await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze()).violations).toEqual([]);
+
+  await page.getByRole("link", { name: /Tyr/ }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Tyr" })).toBeVisible();
+  expect((await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze()).violations).toEqual([]);
+
+  await page.getByRole("link", { name: "Tyr, Oaths, and Tiwaz" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Tyr, Oaths, and Tiwaz" })).toBeVisible();
+  expect((await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze()).violations).toEqual([]);
+
+  await page.getByRole("link", { name: "tiwaz" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "tiwaz" })).toBeVisible();
+});

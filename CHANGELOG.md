@@ -28,6 +28,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 
 - The third group: tiwaz, berkano, ehwaz, mannaz, ingwaz, dagaz and othala, with Old English stanzas. All 24 runes are written.
 
+- Gods: 22 gods and beings from the Elder Futhark Academy data, each with its summary, sources and linked runes.
+- Lore: 19 study notes from the same data, tied to the gods and runes they name.
+- The story beat links each rune to its gods and lore.
+- A site menu, and a button on the home page that goes to the next rune to carve.
+- Citations can name a part of a work, such as a poem in the Edda, when there are no page numbers.
+
 ### Changed
 - New look: CENTO light glass tiles with a gold accent, replacing the dark stone theme.
 - Every rune's name and meaning now comes from the Elder Futhark Academy data and is labeled modern. Citations without page numbers are allowed for it.

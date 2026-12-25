@@ -89,10 +89,27 @@ test("the story shows the stanza, its date and any legend, and says when there i
   says(/Odin/);
   unmount();
 
-  render(<Scene rune={uruz} content={content} />);
+  const { unmount: unmount2 } = render(<Scene rune={uruz} content={content} />);
   click("Next");
   click("Next");
-  says(/no sourced link/);
+  says(/Anglo-Saxon Rune Poem/);
+  unmount2();
+
+  render(<Scene rune={rune("isa")} content={content} />);
+  click("Next");
+  fireEvent.click(screen.getByRole("button", { name: "Stroke buttons" }));
+  for (const { name } of piecesOf(rune("isa").strokes)) click(name);
+  click("Next");
+  says(/links no god or legend/);
+});
+
+test("the story links to the gods the data ties to the rune", () => {
+  save("ansuz");
+  render(<Scene rune={ansuz} content={content} />);
+  click("Next");
+  click("Next");
+  expect(screen.getByRole("link", { name: "Odhinn (Odin)" }).getAttribute("href")).toBe("/gods/odinn");
+  expect(screen.getByRole("link", { name: "Odin and the Rune-Ordeal" }).getAttribute("href")).toBe("/lore/odinn-rune-ordeal");
 });
 
 test("the first beat gives the meaning with its label and a source that has no pages", () => {

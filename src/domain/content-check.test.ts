@@ -97,7 +97,13 @@ describe("runes", () => {
         origin: first(c.runes).name,
       });
     });
-    expect(problems).toEqual(["bindrunes[sample] uses tiwaz, which has no file in content/runes"]);
+    expect(problems).toEqual([
+      "bindrunes[sample] uses tiwaz, which has no file in content/runes",
+      "gods[tyr] uses tiwaz, which has no file in content/runes",
+      "gods[mani] uses tiwaz, which has no file in content/runes",
+      "lore[tyr-oaths-and-tiwaz] uses tiwaz, which has no file in content/runes",
+      "lore[valkyries-and-choice] uses tiwaz, which has no file in content/runes",
+    ]);
   });
 });
 
@@ -121,5 +127,26 @@ describe("inscriptions", () => {
     })).toEqual([
       'inscriptions[another-alu] is in the test, but learners already see "alu" in lessons or practice',
     ]);
+  });
+});
+
+describe("gods and lore", () => {
+  test("a god summary with no citation is refused", () => {
+    expect(broken((c) => { first(c.gods).summary.citations = []; }))
+      .toEqual(["gods[odinn] summary.citations: needs at least one citation"]);
+  });
+
+  test("lore can't name a god that isn't written", () => {
+    expect(broken((c) => { first(c.lore).godIds.push("nobody"); }))
+      .toEqual(["lore[divine-society] names nobody, which has no file in content/gods"]);
+  });
+
+  test("lore and gods can't cite a source that isn't listed", () => {
+    expect(broken((c) => { first(c.lore).body.citations = [{ sourceId: "missing", section: "somewhere" }]; }))
+      .toEqual(['lore[divine-society] cites "missing", which isn\'t in content/sources.ts']);
+  });
+
+  test("two gods can't share an id", () => {
+    expect(broken((c) => { c.gods.push(first(c.gods)); })).toEqual(["gods[odinn] id is used more than once"]);
   });
 });

@@ -1,4 +1,8 @@
+import Link from "next/link";
+
 import type { Content, RuneId } from "@/domain/content-schema";
+import { godsOfRune, loreOfRune } from "@/domain/lore/links";
+
 
 import { Citations, ClaimText } from "./Claim";
 import styles from "./Scene.module.css";
@@ -7,6 +11,8 @@ export function Story({ runeId, content }: { runeId: RuneId; content: Content })
   const { sources } = content;
   const stanzas = content.stanzas.filter((stanza) => stanza.runeId === runeId);
   const legends = content.legends.filter((legend) => legend.runeIds.includes(runeId));
+  const gods = godsOfRune(content, runeId);
+  const lessons = loreOfRune(content, runeId);
 
   return (
     <>
@@ -38,7 +44,32 @@ export function Story({ runeId, content }: { runeId: RuneId; content: Content })
           ))}
         </section>
       ))}
-      {legends.length === 0 && <p>We have no sourced link between this rune and a god or legend.</p>}
+      {gods.length > 0 && (
+        <section>
+          <h3>Gods linked with this rune</h3>
+          <p className={styles.links}>
+            {gods.map((god) => (
+              <Link key={god.id} href={`/gods/${god.id}`} className="button">
+                {god.name}
+              </Link>
+            ))}
+          </p>
+          <p className={styles.meta}>A modern link from the Elder Futhark Academy data, not a claim about early carvers.</p>
+        </section>
+      )}
+      {lessons.length > 0 && (
+        <section>
+          <h3>Lore</h3>
+          <p className={styles.links}>
+            {lessons.map((entry) => (
+              <Link key={entry.id} href={`/lore/${entry.id}`} className="button">
+                {entry.title}
+              </Link>
+            ))}
+          </p>
+        </section>
+      )}
+      {legends.length + gods.length + lessons.length === 0 && <p>Our data links no god or legend to this rune.</p>}
     </>
   );
 }

@@ -2,7 +2,7 @@
 
 Learn to read the Elder Futhark.
 
-Pre-MVP, bootstrapped 2026-12-23. All 24 runes are written, with names and meanings from the Elder Futhark Academy data. You can learn them, carve them by drawing or with stroke buttons, and read "alu". Progress stays in your browser. There is no tutor yet, and nothing is deployed.
+Pre-MVP, bootstrapped 2026-12-23. All 24 runes are written, with names and meanings from the Elder Futhark Academy data. You can learn them, carve them by drawing or with stroke buttons, and read "alu". There are pages for 22 gods and 19 lore notes from the same data, linked to their runes. Progress stays in your browser. There is no tutor yet, and nothing is deployed.
 
 Kylver is a personal hobby project. It's named after the Kylver Stone, a rune stone from Gotland, Sweden.
 
@@ -35,15 +35,17 @@ npm run test:browser              # needs a build first
 
 ## Layout
 
-- `content/`: runes, poems, legends and inscriptions
-- `src/ui/`: the stone, the rune scene, carving and saved progress
-- `src/domain/`: carving score, stroke buttons, recall questions, review schedule, reading score, progress and the content check. Plain TypeScript with no React and no network
+- `content/`: runes, poems, legends, inscriptions, gods and lore
+- `src/ui/`: the stone, the rune scene, carving, saved progress, the site menu and the god and lore links
+- `src/domain/`: carving score, stroke buttons, recall questions, review schedule, reading score, progress, god and lore links and the content check. Plain TypeScript with no React and no network
 - `src/app/`: pages
 - `docs/adr/`: why things are the way they are
 
 ## Content
 
-Runes, poems, legends and inscriptions are typed files in `content/`. The build stops if a claim has no citation or no label (`historical`, `disputed` or `modern`), if a rune has no poem stanza or a poem has no dating claim, or if a test inscription repeats a word from the lessons. Scholarly sources only: Wikipedia is refused.
+Runes, poems, legends, inscriptions, gods and lore are typed files in `content/`. The build stops if a claim has no citation or no label (`historical`, `disputed` or `modern`), if a rune has no poem stanza or a poem has no dating claim, or if a test inscription repeats a word from the lessons. Scholarly sources only: Wikipedia is refused.
+
+Gods and lore come from the Elder Futhark Academy data as written. They are labeled modern, and lore can only name gods and runes that exist.
 
 To add a rune, copy a file in `content/runes/`, list it in `content/index.ts`, and run `npm run check:content`.
 
