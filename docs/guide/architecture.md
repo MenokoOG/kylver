@@ -10,7 +10,7 @@ Kylver is Next.js 16, React 19 and strict TypeScript. Every page is prebuilt, so
 | `src/domain/` | The rules, in plain TypeScript with no React and no network. |
 | `src/ui/` | React components: the stone, the rune scene, carving, practice, the rune writer, bindrunes, progress, the menu and the graphics. |
 | `src/app/` | Pages and API routes. Thin: a page picks content and hands it to components. |
-| `src/server/` | Code that only runs on the server: the security headers, the guide reader, and the AI calls with their budget gate. |
+| `src/server/` | Code that only runs on the server: the security headers, the guide reader, and the AI calls for the rune voices and the tutor, with their budget gate. |
 | `scripts/` | The content check and the screenshot script. |
 | `tests/` | Browser tests. |
 | `docs/adr/` | Why things are the way they are. |
@@ -35,6 +35,7 @@ Kylver is Next.js 16, React 19 and strict TypeScript. Every page is prebuilt, so
 | `reading/` | The reading score and its 80% pass mark. |
 | `lore/` | Which gods and notes link to a rune. |
 | `voice/` | A rune's instructions, the price table and the request shape. |
+| `tutor/` | The passages made from the content, the search over them, and the tutor's instructions. |
 | `markdown/` | The small markdown reader behind these pages. |
 
 `content-schema.ts` and `content-check.ts` sit at the top and define what valid content is.
@@ -48,7 +49,8 @@ A rune is stored once, as strokes on a 100 by 100 grid. The same strokes draw th
 Each page is built ahead of time, including one page per rune, god, lore note and guide page. The only code that runs per request is under `src/app/api/`:
 
 - `/api/health`, which answers 200 and calls nothing;
-- `/api/voice` and `/api/voice/status`, for the rune voices.
+- `/api/voice` and `/api/voice/status`, for the rune voices;
+- `/api/tutor` and `/api/tutor/status`, for the tutor.
 
 Progress never reaches the server. It lives in the browser.
 
@@ -71,3 +73,4 @@ Each significant choice has a short record in `docs/adr/`.
 - [0003: Strokes are the single source for glyphs](https://github.com/MenokoOG/kylver/blob/main/docs/adr/0003-strokes-are-the-source-for-glyphs.md)
 - [0004: Rune voices run behind a budget gate](https://github.com/MenokoOG/kylver/blob/main/docs/adr/0004-rune-voices-behind-a-budget-gate.md)
 - [0005: Host on Render](https://github.com/MenokoOG/kylver/blob/main/docs/adr/0005-host-on-render.md)
+- [0006: The tutor answers from retrieved content](https://github.com/MenokoOG/kylver/blob/main/docs/adr/0006-tutor-answers-from-retrieved-content.md)

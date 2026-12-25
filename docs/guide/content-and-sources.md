@@ -94,4 +94,4 @@ Rune ids are saved in learners' progress. Renaming one needs an entry in `src/do
 
 ## What the AI is given
 
-A rune's voice works from this same content and nothing else. Each note it receives carries its label. See [Rune voices and the budget gate](rune-voices.md).
+A rune's voice works from this same content and nothing else. Each note it receives carries its label. See [Rune voices and the budget gate](rune-voices.md). The tutor searches this content one claim at a time and cites the claims it uses. See [The tutor](tutor.md).

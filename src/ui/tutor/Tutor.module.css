@@ -1,0 +1,85 @@
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.exchange {
+  border-color: var(--gold);
+}
+
+.question {
+  color: var(--faded);
+}
+
+.reply {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.answer {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.mark {
+  margin-left: 0.1rem;
+  font-size: 0.75em;
+  font-weight: 700;
+}
+
+.heading {
+  font-weight: 700;
+}
+
+.sources {
+  display: grid;
+  gap: 0.75rem;
+  padding-left: 1.5rem;
+}
+
+ul.sources {
+  padding: 0;
+  list-style: none;
+}
+
+/* The list sits inside a turn, whose own items are tiles. These are plain. */
+.sources li {
+  display: list-item;
+  padding: 0 0 0.75rem;
+  border: 0;
+  border-bottom: 1px solid var(--rim);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.sources li > * + * {
+  margin-top: 0.25rem;
+}
+
+.sources li:last-child {
+  border-bottom: 0;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+  align-items: baseline;
+  font-size: 0.875rem;
+  color: var(--faded);
+}
+
+.label {
+  padding: 0 0.5rem;
+  border: 1px solid var(--edge);
+  border-radius: 1rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.sources a {
+  display: inline-block;
+  padding: 0.35rem 0;
+}
