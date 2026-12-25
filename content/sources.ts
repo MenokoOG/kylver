@@ -45,6 +45,15 @@ export const sources: Source[] = [
     rightsNote: "A researcher's article, not peer reviewed. It gives the shelfmark and date of each manuscript. Facts are cited and reworded.",
   },
   {
+    id: "strandagaldur-grimoires",
+    author: "Strandagaldur",
+    title: "Grimoires",
+    publisher: "Museum of Icelandic Sorcery and Witchcraft",
+    year: 2021,
+    url: "https://galdrasyning.is/en/galdraskraedur/",
+    rightsNote: "A museum web page with no named writer; 2021 is its copyright line. It does not mention the vegvísir. Used only for the date of the Huld manuscript. Facts are cited and reworded.",
+  },
+  {
     id: "looijenga-2003",
     author: "Tineke Looijenga",
     title: "Texts and Contexts of the Oldest Runic Inscriptions",
