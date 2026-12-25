@@ -82,10 +82,11 @@ test("the nine worlds page shows all nine in order, each with labeled and cited 
   expect(html).toContain("<h2>Yggdrasil, the tree</h2>");
 });
 
-test("the vegvísir page dates the stave to 1860, says it is no rune, and marks its drawing as modern", () => {
+test("the vegvísir page gives both years for Huld, says it is no rune, and marks its drawing as modern", () => {
   const html = renderToStaticMarkup(<VegvisirPage />);
   expect(html).toContain("ÍB 383 4to");
   expect(html).toContain("1860");
+  expect(html).toContain("1847");
   expect(html).toContain("It is not a rune and not a bindrune");
   expect(html).toContain("not a tracing of the manuscript page");
   expect(html).toContain("Origins of the &quot;vegvísir&quot; symbol");
