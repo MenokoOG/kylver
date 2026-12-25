@@ -109,6 +109,10 @@ The voices call the Claude API, which costs money. Copy `.env.example` to `.env.
 - On a public host, spend is counted in Upstash Redis. Set `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` (the standard token, since the read-only one can't count), plus `TRANSCRIPT_SIGNING_KEY` and `VISITOR_HASH_KEY`, two long random strings of your own. If the store can't be reached, the voices rest and no call is made.
 - Kylver stores no chat text. Messages go to Anthropic.
 
+### Host it
+
+`render.yaml` describes Kylver as one Render web service. Render asks for the secrets when the service is created. Set `KYLVER_CLIENT_IP_HEADER` to the header your host sets with the visitor's address, since the daily limit per visitor counts by it. Any host that runs a Node server works the same way: `npm ci --include=dev && npm run build`, then `npm run start`.
+
 ## Checks
 
 ```bash

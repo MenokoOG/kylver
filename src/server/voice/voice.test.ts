@@ -212,8 +212,11 @@ test("settings fail closed", () => {
 });
 
 test("the visitor's address comes from the host's headers", () => {
-  expect(visitorAddress(new Headers({ "x-nf-client-connection-ip": "1.1.1.1", "x-forwarded-for": "2.2.2.2" }))).toBe("1.1.1.1");
-  expect(visitorAddress(new Headers({ "x-forwarded-for": "2.2.2.2, 3.3.3.3" }))).toBe("2.2.2.2");
+  const both = new Headers({ "x-real": " 1.1.1.1 ", "x-forwarded-for": "2.2.2.2, 3.3.3.3" });
+  expect(visitorAddress(both, "x-real")).toBe("1.1.1.1");
+  expect(visitorAddress(both, undefined)).toBe("2.2.2.2");
+  expect(visitorAddress(both, "x-missing")).toBe("2.2.2.2");
+  expect(visitorAddress(new Headers({ "x-nf-client-connection-ip": "9.9.9.9" }), undefined)).toBe("local");
   expect(visitorAddress(new Headers())).toBe("local");
   const deps = voiceDeps();
   expect(deps.content).toBe(content);

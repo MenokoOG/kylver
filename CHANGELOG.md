@@ -5,6 +5,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 ## [Unreleased]
 
 ### Added
+- `render.yaml`, a blueprint for hosting on Render, and ADR 0005.
+- `KYLVER_CLIENT_IP_HEADER` names the header the host sets with the visitor's address.
 - A shared budget store for the rune voices, on Upstash Redis. Reserving, settling and counting visitors each run as one atomic script, and a repeated settle is harmless. With it set, the voices can run on a public host.
 - Talk with a rune: each rune answers in its own voice, played by an AI from the lesson's cited notes. It runs behind a hard monthly cap, a daily limit per visitor and a signed conversation, and rests when no API key or budget store is set. ADR 0004.
 - Browser tests can run on another port with `KYLVER_TEST_PORT`.
@@ -53,6 +55,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - The menu is pinned only on wide screens. On a phone it took too much of the lesson.
 
 ### Changed
+- The rune voices no longer read a Netlify header for the visitor's address.
 - New look: CENTO light glass tiles with a gold accent, replacing the dark stone theme.
 - Every rune's name and meaning now comes from the Elder Futhark Academy data and is labeled modern. Citations without page numbers are allowed for it.
 - Removed the later-names line from each rune.
