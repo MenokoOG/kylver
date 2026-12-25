@@ -5,6 +5,7 @@ import { afterEach, expect, test, vi } from "vitest";
 
 import type { VoiceEvent } from "@/domain/voice/request";
 
+import { GET as health } from "../../app/api/health/route";
 import { GET } from "../../app/api/voice/status/route";
 import { POST } from "../../app/api/voice/route";
 import RunePage from "../../app/rune/[id]/page";
@@ -139,6 +140,7 @@ test("every rune has a talk page, with the AI and privacy notices, linked from i
 
 test("with no key the routes answer that the voice is resting", async () => {
   vi.stubEnv("ANTHROPIC_API_KEY", "");
+  expect(await health().json()).toEqual({ ok: true });
   expect(await (await GET()).json()).toEqual({ available: false });
   const post = (body: string) => POST(new Request("http://localhost/api/voice", { method: "POST", body }));
   expect((await post('{"runeId":"fehu","turns":[],"message":"hi"}')).status).toBe(503);

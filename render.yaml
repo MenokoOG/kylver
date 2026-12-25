@@ -8,8 +8,9 @@ services:
     plan: 0.5c-512mb
     buildCommand: npm ci --include=dev && npm run build
     startCommand: npm run start
-    # Answers 200 from the running server, voices resting or not.
-    healthCheckPath: /api/voice/status
+    # Answers 200 from the running server and calls nothing. The voice status route reads the budget
+    # store, so checking it all day would use up the store's free commands.
+    healthCheckPath: /api/health
     # Deploys are for releases, started by hand.
     autoDeployTrigger: "off"
     envVars:

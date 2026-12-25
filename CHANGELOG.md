@@ -5,6 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 ## [Unreleased]
 
 ### Added
+- `/api/health` for the host's health check. It calls nothing, so it can't use up the budget store's commands.
 - `render.yaml`, a blueprint for hosting on Render on an always-on instance with a health check, and ADR 0005.
 - `KYLVER_CLIENT_IP_HEADER` names the header the host sets with the visitor's address.
 - A shared budget store for the rune voices, on Upstash Redis. Reserving, settling and counting visitors each run as one atomic script, and a repeated settle is harmless. With it set, the voices can run on a public host.
