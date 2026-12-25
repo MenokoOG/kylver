@@ -116,3 +116,16 @@
   justify-content: center;
   gap: 0.5rem;
 }
+
+.file {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+.file input {
+  max-width: 100%;
+  font: inherit;
+  font-weight: 400;
+}

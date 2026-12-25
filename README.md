@@ -2,7 +2,7 @@
 
 Learn to read the Elder Futhark.
 
-Pre-MVP, bootstrapped 2026-12-23. All 24 runes are written, with names and meanings from the Elder Futhark Academy data. You can learn them, carve them by drawing or with stroke buttons, and read "alu". There are pages for 22 gods and 19 lore notes from the same data, linked to their runes. Practice reviews the runes that are due, and the write page spells a word in runes. Progress stays in your browser. There is no tutor yet, and nothing is deployed.
+Pre-MVP, bootstrapped 2026-12-23. All 24 runes are written, with names and meanings from the Elder Futhark Academy data. You can learn them, carve them by drawing or with stroke buttons, and read "alu". There are pages for 22 gods and 19 lore notes from the same data, linked to their runes. Practice reviews the runes that are due, and the write page spells a word in runes. Progress stays in your browser, and the progress page saves it to a file and brings it back. There is no tutor yet, and nothing is deployed.
 
 Kylver is a personal hobby project. It's named after the Kylver Stone, a rune stone from Gotland, Sweden.
 

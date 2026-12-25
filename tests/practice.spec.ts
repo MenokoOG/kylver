@@ -39,3 +39,29 @@ test("a word typed on the write page appears in runes", async ({ page }) => {
   await page.getByRole("link", { name: "laguz, the sound l" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "laguz" })).toBeVisible();
 });
+
+test("progress can be downloaded, cleared and brought back from the file", async ({ page }, testInfo) => {
+  await page.goto("/progress");
+  await page.evaluate(() => {
+    const progress = { version: 1, carved: ["fehu", "uruz"], reviews: {}, readingTests: [] };
+    window.localStorage.setItem("kylver.progress", JSON.stringify(progress));
+  });
+  await page.reload();
+  await expect(page.getByText("2 of 24 runes carved.")).toBeVisible();
+  await expectAccessible(page);
+
+  const download = page.waitForEvent("download");
+  await page.getByRole("link", { name: "Download my progress" }).click();
+  const file = testInfo.outputPath("kylver-progress.json");
+  await (await download).saveAs(file);
+
+  await page.getByRole("button", { name: "Clear my progress" }).click();
+  await page.getByRole("button", { name: "Yes, clear everything" }).click();
+  await expect(page.getByText("Progress cleared.")).toBeVisible();
+
+  await page.getByLabel("Choose a progress file").setInputFiles(file);
+  await page.getByRole("button", { name: "Use the file" }).click();
+  await expect(page.getByText("Progress restored from the file.")).toBeVisible();
+  await page.goto("/");
+  await expect(page.getByText("2 of 24 carved.")).toBeVisible();
+});
