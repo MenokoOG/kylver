@@ -1,7 +1,4 @@
 .header {
-  position: sticky;
-  top: 0;
-  z-index: 1;
   border-bottom: 1px solid var(--rim);
   background: var(--glass);
   backdrop-filter: blur(16px);
@@ -11,13 +8,13 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.25rem 1.25rem;
-  padding: 0.5rem 1rem;
+  gap: 0 1.25rem;
+  padding: 0 1rem 0.25rem;
 }
 
 .nav a {
   display: inline-block;
-  padding: 0.5rem 0.25rem;
+  padding: 0.35rem 0.25rem;
   font-weight: 600;
   text-decoration: none;
   border-bottom: 2px solid transparent;
@@ -128,4 +125,80 @@ a.card:hover {
   gap: 0.25rem;
   padding: 0;
   list-style: none;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem 1.25rem;
+  padding: 0.25rem 1rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0;
+  font-weight: 700;
+  font-size: 1.125rem;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+
+.brand svg {
+  width: 2rem;
+  height: 2rem;
+}
+
+.theme {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+}
+
+.theme svg {
+  width: 1rem;
+  height: 1rem;
+  fill: currentColor;
+}
+
+.hero {
+  width: min(100%, 30rem);
+  height: auto;
+}
+
+.heroRunes {
+  fill: none;
+  stroke: url(#hero-metal);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.heroFloor {
+  stroke: var(--gold);
+  stroke-width: 1;
+  opacity: 0.7;
+}
+
+.metalTop {
+  stop-color: var(--ink);
+}
+
+.metalBottom {
+  stop-color: var(--gold);
+}
+
+/* The menu wraps to three rows on a phone, which is too much to pin over the lesson. */
+@media (min-width: 48rem) {
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
 }

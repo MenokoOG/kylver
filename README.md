@@ -42,6 +42,17 @@ Every rune has a scene: meet it, carve it, read its story, recall it, then read 
 
 Progress lives in your browser. The progress page downloads it as a file and brings it back, so clearing the browser doesn't cost you your runes.
 
+### Light or dark
+
+A switch in the menu turns on the dark theme: black mirror glass with gold edges. With no choice saved, Kylver follows your device.
+
+![The stone in the dark theme, under the app's name written in runes and mirrored](docs/screenshots/stone-dark-desktop.png)
+
+<p>
+  <img src="docs/screenshots/rune-meet-dark-phone.png" alt="Meeting ansuz in the dark theme" width="260">
+  <img src="docs/screenshots/bindrune-dark-phone.png" alt="Three tiwaz runes stacked on one stave, in the dark theme" width="260">
+</p>
+
 ## How the content stays honest
 
 Runes attract a lot of confident claims. Kylver holds its own to a few rules, and the build fails when one is broken.
@@ -92,13 +103,13 @@ Next.js 16, React 19 and strict TypeScript. Every page is prebuilt, so lessons d
 |---|---|
 | `content/` | Runes, poem stanzas, legends, inscriptions, gods, lore and sources, as typed files. One rune per file. |
 | `src/domain/` | The rules, in plain TypeScript with no React and no network: carving score, review schedule and sessions, rune spelling, bindrune composition, reading score, progress and the content check. A lint rule keeps framework code out. |
-| `src/ui/` | The stone, the rune scene, carving, practice, the rune writer, bindrunes, progress and the site menu. |
+| `src/ui/` | The stone, the rune scene, carving, practice, the rune writer, bindrunes, progress, the site menu, the theme switch and the graphics. |
 | `src/app/` | Pages. |
 | `scripts/` | The content check and the screenshot script. |
 | `tests/` | Browser tests. |
 | `docs/adr/` | Why things are the way they are. |
 
-A rune is stored once, as strokes on a 100 by 100 grid. The same strokes draw the glyph, score your carving and build bindrunes. No rune comes from a font.
+A rune is stored once, as strokes on a 100 by 100 grid. The same strokes draw the glyph, score your carving and build bindrunes. No rune comes from a font. The logo, the icon and the name in runes on the home page are drawn the same way, as SVG.
 
 ### Add or change content
 

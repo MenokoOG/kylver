@@ -37,11 +37,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - The home page says how many runes are due for review.
 - Your progress: download it as a file, bring it back from a file, or start over. A bad or oversized file is refused and changes nothing.
 - Bindrunes: read four made by Kylver, where every rune has to be named, then build your own from 2 to 4 runes, stacked on one stave or joined as a ligature, and save it as SVG or PNG. The same runes, order and mode always give the same file.
+- Dark theme: black mirror glass with gold edges. A switch in the menu saves the choice, and with none saved the app follows the device.
+- Graphics: a kenaz logo and browser icon, and the app's name in runes on the home page, mirrored below.
 - README rewritten around screenshots of the app, with a script that retakes them (`npm run screenshots`).
 - Citations can name a part of a work, such as a poem in the Edda, when there are no page numbers.
 
 ### Fixed
 - Headings no longer land under the sticky menu when the page jumps to them.
+- The menu is pinned only on wide screens. On a phone it took too much of the lesson.
 
 ### Changed
 - New look: CENTO light glass tiles with a gold accent, replacing the dark stone theme.

@@ -131,3 +131,8 @@
   font: inherit;
   font-weight: 400;
 }
+
+.scene nav a {
+  display: inline-block;
+  padding: 0.5rem;
+}

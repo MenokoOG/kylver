@@ -12,6 +12,47 @@
   --rim: rgb(255 255 255 / 0.85);
   --lift: 0 1px 0 var(--rim) inset, 0 0.5rem 1.5rem rgb(20 20 25 / 0.12);
   --raised: -4px -4px 10px var(--rim), 4px 4px 12px rgb(106 106 120 / 0.25);
+  --bright: white;
+  --field: white;
+  --surface: linear-gradient(145deg, rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.55));
+  --pressed: rgb(201 168 74 / 0.45);
+  --guide: rgb(20 20 25 / 0.14);
+  --missing: #b4530a;
+  --backdrop:
+    radial-gradient(40rem 30rem at 10% 0%, rgb(201 168 74 / 0.35), transparent 70%),
+    radial-gradient(36rem 32rem at 100% 40%, rgb(138 138 150 / 0.35), transparent 70%),
+    linear-gradient(160deg, var(--mist), var(--haze));
+}
+
+/*
+ * Dark: a black mirror. Tiles are dark glass with a pale sheen across one corner, lit from above by
+ * a cold glow. Gold stays for edges and fills.
+ */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #ececf4;
+  --faded: #a9a9ba;
+  --mist: #0b0c12;
+  --haze: #06070a;
+  --edge: #7d7d94;
+  --gold: #d9bd6a;
+  --focus: #f0d77a;
+  --glass: linear-gradient(135deg, rgb(255 255 255 / 0.13), rgb(255 255 255 / 0.03) 38%, rgb(255 255 255 / 0.02) 70%, rgb(255 255 255 / 0.07)),
+    rgb(18 19 28 / 0.72);
+  --rim: rgb(255 255 255 / 0.2);
+  --lift: 0 1px 0 var(--rim) inset, 0 -1px 0 rgb(0 0 0 / 0.6) inset, 0 0.75rem 2rem rgb(0 0 0 / 0.65);
+  --raised: -2px -2px 8px rgb(255 255 255 / 0.05), 4px 4px 14px rgb(0 0 0 / 0.65);
+  --bright: rgb(255 255 255 / 0.16);
+  --field: #12131c;
+  --surface: linear-gradient(145deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.03) 45%, rgb(255 255 255 / 0.08)), #0e0f17;
+  --pressed: rgb(217 189 106 / 0.4);
+  --guide: rgb(236 236 244 / 0.16);
+  --missing: #ffb366;
+  --backdrop:
+    radial-gradient(60rem 26rem at 50% -8%, rgb(150 165 215 / 0.28), transparent 70%),
+    radial-gradient(34rem 28rem at 100% 55%, rgb(217 189 106 / 0.12), transparent 70%),
+    radial-gradient(30rem 30rem at 0% 90%, rgb(110 120 170 / 0.16), transparent 70%),
+    linear-gradient(180deg, var(--mist), #12131d 45%, var(--haze));
 }
 
 * {
@@ -21,10 +62,7 @@
 
 body {
   min-height: 100dvh;
-  background:
-    radial-gradient(40rem 30rem at 10% 0%, rgb(201 168 74 / 0.35), transparent 70%),
-    radial-gradient(36rem 32rem at 100% 40%, rgb(138 138 150 / 0.35), transparent 70%),
-    linear-gradient(160deg, var(--mist), var(--haze));
+  background: var(--backdrop);
   background-attachment: fixed;
   color: var(--ink);
   font-family: system-ui, sans-serif;
@@ -40,7 +78,7 @@ h1,
 h2,
 h3 {
   /* Keeps a heading clear of the sticky menu when the page jumps to it. */
-  scroll-margin-top: 7rem;
+  scroll-margin-top: 9rem;
   font-weight: 700;
   line-height: 1.2;
 }
@@ -70,7 +108,7 @@ button,
 
 button:not(:disabled):hover,
 .button:hover {
-  background: white;
+  background: var(--bright);
   transform: translateY(-1px);
 }
 
@@ -83,7 +121,7 @@ button:disabled {
 
 button[aria-pressed="true"] {
   border-color: var(--ink);
-  background: rgb(201 168 74 / 0.45);
+  background: var(--pressed);
   box-shadow: inset 0 0 0 1px var(--ink);
 }
 

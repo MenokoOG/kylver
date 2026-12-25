@@ -1,6 +1,7 @@
 import { ProgressNotice } from "@/ui/progress/ProgressNotice";
 import Link from "next/link";
 
+import { RuneHero } from "@/ui/site/RuneHero";
 import site from "@/ui/site/Site.module.css";
 import { NextStep } from "@/ui/stone/NextStep";
 import { Stone } from "@/ui/stone/Stone";
@@ -13,6 +14,7 @@ export default function HomePage() {
     <>
       <ProgressNotice />
       <main className={styles.main}>
+        <RuneHero runes={content.runes} />
         <h1>Kylver</h1>
         <p>Learn to read the Elder Futhark.</p>
         <NextStep runes={content.runes} />

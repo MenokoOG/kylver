@@ -8,7 +8,8 @@ const OUT = "docs/screenshots";
 const DAY = 24 * 60 * 60 * 1000;
 /** The README uses these. Anything else is skipped, so the folder holds no unused files. */
 const USED = new Set([
-  "stone-desktop", "gods-desktop", "god-desktop",
+  "stone-desktop", "stone-dark-desktop", "gods-desktop", "god-desktop",
+  "rune-meet-dark-phone", "bindrune-dark-phone",
   "rune-meet-phone", "rune-carve-phone", "rune-story-phone", "practice-phone", "write-phone", "bindrune-phone",
 ]);
 const CARVED = ["fehu", "uruz", "thurisaz", "ansuz", "raidho", "kenaz", "gebo", "wunjo", "hagalaz", "nauthiz", "laguz"];
@@ -75,6 +76,18 @@ try {
     await shot("god");
     await page.goto(`${BASE}/lore/odinn-rune-ordeal`);
     await shot("lore");
+
+    // The same learner with the dark mirror theme on.
+    await page.goto(`${BASE}/`);
+    await page.getByRole("button", { name: "Dark" }).click();
+    await page.getByText("11 of 24 carved.").waitFor();
+    await shot("stone-dark");
+    await page.goto(`${BASE}/rune/ansuz`);
+    await shot("rune-meet-dark");
+    await page.goto(`${BASE}/bindrunes`);
+    for (const rune of ["tiwaz", "tiwaz", "tiwaz"]) await page.getByRole("button", { name: `Add ${rune}` }).click();
+    await page.getByRole("img", { name: /Your bindrune/ }).evaluate((shape) => shape.scrollIntoView({ block: "center" }));
+    await shot("bindrune-dark");
     await context.close();
   }
 } finally {
