@@ -10,6 +10,8 @@
 
 .scene section {
   display: grid;
+  justify-items: center;
+  width: 100%;
   gap: 0.5rem;
 }
 

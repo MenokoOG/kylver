@@ -36,6 +36,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - Write in runes: type a word or a name and see it spelled in runes, each linked to its lesson.
 - The home page says how many runes are due for review.
 - Your progress: download it as a file, bring it back from a file, or start over. A bad or oversized file is refused and changes nothing.
+- Bindrunes: read four made by Kylver, where every rune has to be named, then build your own from 2 to 4 runes, stacked on one stave or joined as a ligature, and save it as SVG or PNG. The same runes, order and mode always give the same file.
 - Citations can name a part of a work, such as a poem in the Edda, when there are no page numbers.
 
 ### Changed

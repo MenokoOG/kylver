@@ -6,6 +6,7 @@ const LINKS = [
   ["/", "The stone"],
   ["/practice", "Practice"],
   ["/write", "Write"],
+  ["/bindrunes", "Bindrunes"],
   ["/gods", "Gods"],
   ["/lore", "Lore"],
   ["/progress", "Progress"],

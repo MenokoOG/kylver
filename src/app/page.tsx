@@ -31,6 +31,12 @@ export default function HomePage() {
             </Link>
           </li>
           <li>
+            <Link href="/bindrunes" className={site.card}>
+              <strong>Bindrunes</strong>
+              <span className={site.small}>Read runes joined into one shape, then build and save your own.</span>
+            </Link>
+          </li>
+          <li>
             <Link href="/gods" className={site.card}>
               <strong>Gods</strong>
               <span className={site.small}>{content.gods.length} gods and beings, and the runes linked with each.</span>
