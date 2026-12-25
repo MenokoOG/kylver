@@ -5,6 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 ## [Unreleased]
 
 ### Added
+- `/api/health` for the host's health check. It calls nothing, so it can't use up the budget store's commands.
 - The Render blueprint asks for no secrets. Render makes the two signing keys, and the voices rest until the API key and Upstash settings are added by hand.
 - `render.yaml`, a blueprint for hosting on Render on an always-on instance with a health check, and ADR 0005.
 - `KYLVER_CLIENT_IP_HEADER` names the header the host sets with the visitor's address.
