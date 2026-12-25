@@ -8,6 +8,7 @@ const LINKS = [
   ["/write", "Write"],
   ["/gods", "Gods"],
   ["/lore", "Lore"],
+  ["/progress", "Progress"],
 ] as const;
 
 export function SiteNav() {
