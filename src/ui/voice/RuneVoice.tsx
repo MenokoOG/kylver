@@ -1,6 +1,6 @@
 "use client";
 
-import { type FormEvent, useEffect, useState } from "react";
+import { type FormEvent, type ReactNode, useEffect, useState } from "react";
 
 import type { RuneId } from "@/domain/content-schema";
 import { MAX_LEARNER_MESSAGES, MAX_MESSAGE_LENGTH, type Turn, type VoiceEvent } from "@/domain/voice/request";
@@ -11,7 +11,17 @@ import styles from "./Voice.module.css";
 const NO_ANSWER = "The rune didn't answer. Try again.";
 
 /** A conversation with one rune. The reply is shown as plain text, never as markup. */
-export function RuneVoice({ runeId, name }: { runeId: RuneId; name: string }) {
+interface Props {
+  runeId: RuneId;
+  name: string;
+  /** Shown in place of the plain resting line while the voice is off. */
+  resting?: ReactNode;
+  /** Shown above and below the talk, and only while the voice is on: what the AI is, and where messages go. */
+  intro?: ReactNode;
+  outro?: ReactNode;
+}
+
+export function RuneVoice({ runeId, name, resting, intro, outro }: Props) {
   const [available, setAvailable] = useState<boolean | null>(null);
   const [turns, setTurns] = useState<Turn[]>([]);
   const [signature, setSignature] = useState<string>();
@@ -78,11 +88,13 @@ export function RuneVoice({ runeId, name }: { runeId: RuneId; name: string }) {
 
   if (available === null) return <p role="status">Waking {name}…</p>;
   if (!available && turns.length === 0) {
+    if (problem === "" && resting !== undefined) return resting;
     return <p role="status">{problem || `${name} is resting right now. The lessons still work.`}</p>;
   }
 
   return (
     <>
+      {intro}
       <ol className={styles.turns} aria-label={`Your talk with ${name}`}>
         {turns.map((turn, at) => (
           <li key={at} className={turn.role === "rune" ? styles.rune : styles.learner}>
@@ -123,6 +135,7 @@ export function RuneVoice({ runeId, name }: { runeId: RuneId; name: string }) {
           </button>
         </form>
       )}
+      {outro}
     </>
   );
 }

@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import "./zod-setup.ts";
+
 /** The 24 runes in teaching order. Saved progress refers to these ids, so a rename needs an entry in progress.ts. */
 export const RUNE_IDS = [
   "fehu", "uruz", "thurisaz", "ansuz", "raidho", "kenaz", "gebo", "wunjo",

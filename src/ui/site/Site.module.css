@@ -202,3 +202,23 @@ a.card:hover {
     z-index: 1;
   }
 }
+
+.footer {
+  margin-top: 3rem;
+  padding: 1.25rem 1rem 1.5rem;
+  border-top: 1px solid var(--rim);
+  background: var(--glass);
+  text-align: center;
+}
+
+.footer p {
+  max-width: 40rem;
+  margin: 0 auto 0.25rem;
+  font-size: 0.9375rem;
+}
+
+/* The link back up a level sits right under the menu. Padding keeps it a full-size touch target. */
+.page > nav a {
+  display: inline-block;
+  padding: 0.35rem 0;
+}

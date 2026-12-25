@@ -10,7 +10,9 @@ export default defineConfig({
   // Glass blur is slow to draw without a GPU, and the carving test loads every worker.
   timeout: 60_000,
   reporter: isCI ? "github" : "list",
-  use: { baseURL: `http://127.0.0.1:${PORT}`, trace: "retain-on-failure" },
+  // Reduced motion keeps the landing page still, so scans and screenshots never catch a letter
+  // half faded in. tests/headers.spec.ts turns motion back on to check the effects themselves.
+  use: { baseURL: `http://127.0.0.1:${PORT}`, trace: "retain-on-failure", contextOptions: { reducedMotion: "reduce" } },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },
     { name: "phone", use: { ...devices["Pixel 7"] } },

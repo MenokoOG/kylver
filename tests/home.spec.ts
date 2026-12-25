@@ -57,8 +57,15 @@ test("a rune's talk page opens from its lesson, rests without a budget store, an
   await page.goto("/rune/fehu");
   await page.getByRole("link", { name: "Talk with this rune" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Talk with Fehu" })).toBeVisible();
-  await expect(page.getByText("Fehu is resting right now. The lessons still work.")).toBeVisible();
-  await expect(page.getByText("An AI plays the rune")).toBeVisible();
+  await expect(page.getByText("Fehu's voice is quiet for now. Here are its words from the lesson.")).toBeVisible();
+  const words = page.getByRole("region", { name: "Fehu, in its own words" });
+  await expect(words.getByText("Wealth is a comfort to everyone,")).toBeAttached();
+  const first = await words.locator("[data-effect]").first().getAttribute("data-effect");
+  await words.getByRole("button", { name: "Write it again" }).click();
+  await expect(words.locator("[data-effect]").first()).not.toHaveAttribute("data-effect", first ?? "");
+  // Nothing is sent anywhere while the voice rests, so the AI and privacy notes stay off the page.
+  await expect(page.getByText("An AI plays the rune")).toHaveCount(0);
+  await expect(page.getByText("Your messages go to Anthropic")).toHaveCount(0);
   const results = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze();
   expect(results.violations).toEqual([]);
   await page.screenshot({ path: testInfo.outputPath("speak.png"), fullPage: true });

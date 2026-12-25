@@ -126,16 +126,32 @@ test("events are read across split chunks", async () => {
   expect(seen).toEqual([{ type: "text", text: "ᚠ one" }, { type: "text", text: "two" }]);
 });
 
-test("every rune has a talk page, with the AI and privacy notices, linked from its lesson", async () => {
+test("every rune has a talk page, linked from its lesson, that waits to learn if the voice is on", async () => {
   expect(generateStaticParams()).toHaveLength(24);
   expect((await generateMetadata(at("fehu"))).title).toBe("Talk with fehu · Kylver");
   const html = renderToStaticMarkup(await SpeakPage(at("ansuz")));
   expect(html).toContain("<h1>Talk with Ansuz</h1>");
-  expect(html).toContain("An AI plays the rune");
-  expect(html).toContain("keeps them for up to 30 days");
+  expect(html).toContain("Waking Ansuz");
+  // The AI and privacy notices belong to a live voice, so they aren't in the prebuilt page.
+  expect(html).not.toContain("An AI plays the rune");
   expect(html).toContain('href="/rune/ansuz"');
   await expect(SpeakPage(at("nope"))).rejects.toThrow("not found");
   expect(renderToStaticMarkup(await RunePage(at("ansuz")))).toContain('href="/rune/ansuz/speak"');
+});
+
+test("the AI and privacy notices show with a live voice and stay away from a resting one", async () => {
+  const notices = { intro: <p>An AI plays the rune.</p>, outro: <p>Your messages go to Anthropic.</p> };
+  server(() => new Response(""));
+  render(<RuneVoice runeId="fehu" name="Fehu" {...notices} />);
+  await screen.findByLabelText("Ask Fehu");
+  expect(screen.getByText("An AI plays the rune.")).toBeTruthy();
+  expect(screen.getByText("Your messages go to Anthropic.")).toBeTruthy();
+  cleanup();
+  server(() => new Response(""), false);
+  render(<RuneVoice runeId="fehu" name="Fehu" {...notices} />);
+  await screen.findByText("Fehu is resting right now. The lessons still work.");
+  expect(screen.queryByText("An AI plays the rune.")).toBeNull();
+  expect(screen.queryByText("Your messages go to Anthropic.")).toBeNull();
 });
 
 test("with no key the routes answer that the voice is resting", async () => {

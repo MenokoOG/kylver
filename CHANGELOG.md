@@ -5,6 +5,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 ## [Unreleased]
 
 ### Added
+- While a rune's voice rests, its talk page writes out the rune's own words from the lesson (sound, meaning and poem stanza, with sources) in one of four effects picked at random: smoke, carve, ember or tide. A button writes it again in another.
+- The landing page: all 24 runes rise slowly behind it, and its heading and tagline gather out of smoke a letter at a time. Both stay still for anyone who asks for reduced motion.
+- Security headers on every response: a content security policy, HSTS, no framing, no content sniffing, a referrer policy and a permissions policy.
+- A footer on every page that names the maker and links to his site, his GitHub and the source code.
 - First public deploy, on Render, with the rune voices resting.
 - `/api/health` for the host's health check. It calls nothing, so it can't use up the budget store's commands.
 - The Render blueprint asks for no secrets. Render makes the two signing keys, and the voices rest until the API key and Upstash settings are added by hand.

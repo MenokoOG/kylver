@@ -156,6 +156,10 @@ npm run build && npm run screenshots
 
 This starts the built app, loads a sample learner with 11 runes carved, and writes the images in `docs/screenshots/`.
 
+### Security headers
+
+Every response carries a content security policy, HSTS and the usual hardening headers, set in `next.config.ts` from `src/server/security-headers.ts`. The policy keeps scripts, styles, images and requests to the site itself. Inline scripts and styles are allowed, because the pages are built ahead of time and Next.js writes its start-up data inline.
+
 ## Status
 
 Pre-release. A first deploy is live at https://kylver-c5l5.onrender.com with the rune voices resting.
