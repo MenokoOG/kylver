@@ -49,6 +49,10 @@ The vegvísir page covers the "Viking compass". The sources put it in Icelandic 
   <img src="docs/screenshots/vegvisir-dark-desktop.png" alt="The vegvísir page with a modern drawing of the eight-armed stave" width="400">
 </p>
 
+### Talk with a rune
+
+Each rune has a talk page. Ask it about its sound, its shape or what the sources say, and it answers in its own voice. An AI plays the rune, working only from the same cited notes as the lesson. It says when a reading is modern, and it turns down fortune-telling. This part needs an API key and is off without one. The lessons never depend on it.
+
 ### Keep your progress
 
 Progress lives in your browser. The progress page downloads it as a file and brings it back, so clearing the browser doesn't cost you your runes.
@@ -75,6 +79,7 @@ Runes attract a lot of confident claims. Kylver holds its own to a few rules, an
 - The Eddas and the vegvísir are later still. Their pages say so at the top, and their drawings are marked as modern.
 - Bindrunes on the bindrune page are made by Kylver or by you, and the page says so. None is passed off as a find.
 - The write page uses a modern letter-for-letter spelling and says so.
+- A rune's voice is an AI, and its page says so. It is given the labeled notes and nothing else, and told to keep modern readings marked as modern.
 
 ## Run it
 
@@ -92,6 +97,16 @@ To try it on a phone on the same network, build first, serve on all interfaces, 
 ```bash
 npm run build && npx next start --hostname 0.0.0.0
 ```
+
+### Turn on the rune voices
+
+The voices call the Claude API, which costs money. Copy `.env.example` to `.env.local` and set `ANTHROPIC_API_KEY`. Then `npm run dev` and open a rune's talk page.
+
+- Every call reserves its worst-case cost against a monthly cap before it is made. The cap is $20 unless `KYLVER_VOICE_CAP_USD` says otherwise. Past the cap the voices rest until the next month.
+- A visitor gets 20 messages a day, a talk ends at 20 messages, and a message is 500 characters at most.
+- The model is `claude-opus-5-6` unless `KYLVER_VOICE_MODEL` names `claude-sonnet-5-6` or `claude-haiku-5-5`.
+- Spend is counted in the server's memory. That holds for one local server and nowhere else, so a production build keeps the voices resting. Set `KYLVER_VOICE_STORE=memory` only for a single server you run yourself.
+- Kylver stores no chat text. Messages go to Anthropic.
 
 ## Checks
 
@@ -115,8 +130,9 @@ Next.js 16, React 19 and strict TypeScript. Every page is prebuilt, so lessons d
 |---|---|
 | `content/` | Runes, poem stanzas, legends, inscriptions, gods, lore, the nine worlds, articles and sources, as typed files. One rune per file. |
 | `src/domain/` | The rules, in plain TypeScript with no React and no network: carving score, review schedule and sessions, rune spelling, bindrune composition, reading score, progress and the content check. A lint rule keeps framework code out. |
+| `src/server/voice/` | The only code that costs money: the budget gate, the signed conversation and the Claude call. |
 | `src/ui/` | The stone, the rune scene, carving, practice, the rune writer, bindrunes, progress, the site menu, the theme switch and the graphics. |
-| `src/app/` | Pages. |
+| `src/app/` | Pages, and the two voice routes under `api/voice`. |
 | `scripts/` | The content check and the screenshot script. |
 | `tests/` | Browser tests. |
 | `docs/adr/` | Why things are the way they are. |
@@ -139,10 +155,11 @@ This starts the built app, loads a sample learner with 11 runes carved, and writ
 
 Pre-release. Nothing is deployed yet.
 
-Working now: all 24 runes, carving, practice, writing in runes, bindrunes, gods, lore, the nine worlds, the vegvísir, light and dark themes, and progress files.
+Working now: all 24 runes, carving, practice, writing in runes, bindrunes, gods, lore, the nine worlds, the vegvísir, light and dark themes, and progress files. Rune voices work on a local server with your own API key.
 
 Not built yet:
-- The AI tutor.
+- A shared budget store, so the rune voices can run on a public host.
+- The AI tutor that proposes your next step.
 - The reading challenges at the end of each group, and the final reading test. Only one inscription is written so far.
 - Variant shapes for runes other than hagalaz.
 

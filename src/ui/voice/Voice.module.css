@@ -1,0 +1,62 @@
+.turns {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.turns li {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--rim);
+  border-radius: 1rem;
+  background: var(--glass);
+  box-shadow: var(--lift);
+}
+
+.turns p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.learner {
+  margin-left: 1.5rem;
+}
+
+.rune {
+  margin-right: 1.5rem;
+  border-color: var(--gold);
+}
+
+.form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.form label {
+  display: grid;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+.form input {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--edge);
+  border-radius: 0.5rem;
+  background: var(--field);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+}
+
+.glyph {
+  width: 6rem;
+  margin: 0 auto;
+}
+
+.invite {
+  padding: 0 1rem 2rem;
+  text-align: center;
+}

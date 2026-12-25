@@ -5,6 +5,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 ## [Unreleased]
 
 ### Added
+- Talk with a rune: each rune answers in its own voice, played by an AI from the lesson's cited notes. It runs behind a hard monthly cap, a daily limit per visitor and a signed conversation, and rests when no API key or budget store is set. ADR 0004.
+- Browser tests can run on another port with `KYLVER_TEST_PORT`.
 - Repo bootstrap: README, license, changelog, first ADR.
 - Next.js app with a placeholder home page, strict TypeScript, and lint rules that keep `src/domain` free of framework code.
 - Unit tests with an 80% coverage floor, and browser tests with an accessibility scan.
