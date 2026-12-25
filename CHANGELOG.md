@@ -62,6 +62,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - The menu is pinned only on wide screens. On a phone it took too much of the lesson.
 
 ### Changed
+- README screenshots retaken with the floating runes, the smoke text and a rune writing out its own words.
 - The rune voices no longer read a Netlify header for the visitor's address.
 - New look: CENTO light glass tiles with a gold accent, replacing the dark stone theme.
 - Every rune's name and meaning now comes from the Elder Futhark Academy data and is labeled modern. Citations without page numbers are allowed for it.

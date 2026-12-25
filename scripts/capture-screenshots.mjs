@@ -10,6 +10,7 @@ const DAY = 24 * 60 * 60 * 1000;
 const USED = new Set([
   "stone-desktop", "stone-dark-desktop", "gods-desktop", "god-desktop",
   "rune-meet-dark-phone", "bindrune-dark-phone", "worlds-dark-desktop", "vegvisir-dark-desktop",
+  "smoke-dark-desktop", "words-dark-desktop", "words-dark-phone",
   "rune-meet-phone", "rune-carve-phone", "rune-story-phone", "practice-phone", "write-phone", "bindrune-phone",
 ]);
 const CARVED = ["fehu", "uruz", "thurisaz", "ansuz", "raidho", "kenaz", "gebo", "wunjo", "hagalaz", "nauthiz", "laguz"];
@@ -45,9 +46,12 @@ try {
       if (USED.has(`${file}-${name}`)) await page.screenshot({ path: `${OUT}/${file}-${name}.png` });
     };
     const next = () => page.getByRole("button", { name: "Next" }).click();
+    // Long enough for the landing text to finish gathering, so only the floating runes are still moving.
+    const settle = () => page.waitForTimeout(4500);
 
     await page.goto(`${BASE}/`);
     await page.getByText("11 of 24 carved.").waitFor();
+    await settle();
     await shot("stone");
 
     await page.goto(`${BASE}/rune/ansuz`);
@@ -81,6 +85,7 @@ try {
     await page.goto(`${BASE}/`);
     await page.getByRole("button", { name: "Dark" }).click();
     await page.getByText("11 of 24 carved.").waitFor();
+    await settle();
     await shot("stone-dark");
     await page.goto(`${BASE}/rune/ansuz`);
     await shot("rune-meet-dark");
@@ -93,6 +98,22 @@ try {
     await shot("worlds-dark");
     await page.goto(`${BASE}/vegvisir`);
     await shot("vegvisir-dark");
+
+    // The landing text caught part of the way out of the smoke.
+    await page.goto(`${BASE}/`);
+    await page.getByRole("heading", { level: 1, name: "Kylver" }).waitFor();
+    await page.waitForTimeout(1300);
+    await shot("smoke-dark");
+
+    // A resting rune writing out its own words. The effect is picked at random, so the pick is
+    // pinned to "ember" here to keep the picture the same from run to run.
+    await page.addInitScript(() => {
+      Math.random = () => 0.6;
+    });
+    await page.goto(`${BASE}/rune/ansuz/speak`);
+    await page.getByRole("button", { name: "Write it again" }).waitFor();
+    await page.waitForTimeout(3600);
+    await shot("words-dark");
     await context.close();
   }
 } finally {
