@@ -36,6 +36,16 @@ export default async function SpeakPage({ params }: Props) {
   // The rune's words while its voice rests: its sound, its meaning and its poem stanza, all from the lesson.
   const lines = [`I am ${name}. My sound is ${rune.soundNote}.`, rune.gloss.text, ...(stanza?.translation.split("\n") ?? [])];
   const cited = [...rune.gloss.citations, ...(stanza?.citations ?? [])];
+  // Written out whether the voice is on or resting, so the page always has the rune's words to read.
+  const words = (awake: boolean) => (
+    <>
+      <RuneWords name={name} lines={lines} awake={awake} />
+      <p className={styles.small}>
+        The meaning is a modern reading. The verse is Kylver&apos;s translation of the Old English rune poem, which is
+        far later than the runes themselves. Sources: <Citations citations={cited} sources={content.sources} />
+      </p>
+    </>
+  );
 
   return (
     <main className={styles.page}>
@@ -50,10 +60,13 @@ export default async function SpeakPage({ params }: Props) {
         runeId={rune.id}
         name={name}
         intro={
+          <>
+            {words(true)}
             <p className={styles.lede}>
               Ask {name} about its sound, its shape and what the sources say. An AI plays the rune, from the same cited notes
               as the lesson. It can still be wrong, so check the lesson.
             </p>
+          </>
         }
         outro={
             <p className={styles.small}>
@@ -62,15 +75,7 @@ export default async function SpeakPage({ params }: Props) {
               teaches.
             </p>
         }
-        resting={
-          <>
-            <RuneWords name={name} lines={lines} />
-            <p className={styles.small}>
-              The meaning is a modern reading. The verse is Kylver&apos;s translation of the Old English rune poem, which
-              is far later than the runes themselves. Sources: <Citations citations={cited} sources={content.sources} />
-            </p>
-          </>
-        }
+        resting={words(false)}
       />
     </main>
   );

@@ -71,6 +71,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - The menu is pinned only on wide screens. On a phone it took too much of the lesson.
 
 ### Changed
+- A rune's talk page writes out the rune's own words, in the four effects, with the voice on as well as while it rests. They sit above the talk.
 - README screenshots retaken with the floating runes, the smoke text and a rune writing out its own words.
 - The rune voices no longer read a Netlify header for the visitor's address.
 - New look: CENTO light glass tiles with a gold accent, replacing the dark stone theme.
