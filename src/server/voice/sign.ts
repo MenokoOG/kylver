@@ -1,16 +1,22 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 
-import type { RuneId } from "@/domain/content-schema";
-import type { Turn } from "@/domain/voice/request";
-
-/** Signs a conversation so the browser can hold it without being able to forge a rune's turn. */
-export function signTurns(key: string, runeId: RuneId, turns: readonly Turn[]): string {
-  return createHmac("sha256", key).update(JSON.stringify([runeId, turns.map(({ role, text }) => [role, text])])).digest("hex");
+/** One turn as it is signed: who spoke and what was said. */
+export interface SignedTurn {
+  role: string;
+  text: string;
 }
 
-export function turnsAreSigned(key: string, runeId: RuneId, turns: readonly Turn[], signature: string | undefined): boolean {
+/**
+ * Signs a conversation so the browser can hold it without being able to forge a reply. `scope` is
+ * the rune's id for a rune's talk and "tutor" for the tutor, so one can't be replayed as the other.
+ */
+export function signTurns(key: string, scope: string, turns: readonly SignedTurn[]): string {
+  return createHmac("sha256", key).update(JSON.stringify([scope, turns.map(({ role, text }) => [role, text])])).digest("hex");
+}
+
+export function turnsAreSigned(key: string, scope: string, turns: readonly SignedTurn[], signature: string | undefined): boolean {
   if (signature === undefined) return false;
-  const expected = Buffer.from(signTurns(key, runeId, turns), "hex");
+  const expected = Buffer.from(signTurns(key, scope, turns), "hex");
   const given = Buffer.from(signature, "hex");
   return given.length === expected.length && timingSafeEqual(given, expected);
 }

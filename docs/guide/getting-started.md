@@ -56,6 +56,8 @@ Two things to know. Run `npx playwright install chromium` once, the first time. 
 
 Each rune has a talk page where an AI plays the rune. It calls the Claude API, which costs money, so it rests until you set an API key. The lessons never depend on it. [Rune voices and the budget gate](rune-voices.md) covers how to turn them on and what keeps the spend under a cap.
 
+The tutor page at `/tutor` answers questions from Kylver's own content. With no API key it still finds the matching passages and shows them as written. [The tutor](tutor.md) explains how.
+
 ## Where to go next
 
 - [How Kylver teaches](how-kylver-teaches.md) for what a learner sees.

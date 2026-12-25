@@ -6,6 +6,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 
 ### Added
 - Other forms for three more runes, each with a cited note, and either form can be carved: algiz turned over, berkano with four pockets, and ehwaz with a straight bar. The first two are from the Hole rune-stone (Solheim and others 2025).
+- The tutor at `/tutor`: ask a question and get an answer built from Kylver's own checked content. Plain code finds the matching claims, one AI call answers from them, and each answer lists the claims it used with their labels and sources. The server drops any citation of a claim it didn't send. It shares the rune voices' monthly cap, daily limit and signed conversation. While the AI rests, the page shows the matching claims as written. ADR 0006.
+- A guide page on the tutor.
 - Docs at `/docs`: seven pages on running Kylver, how it teaches, content and sources, architecture, the rune voices and budget gate, hosting and contributing. They are markdown files in `docs/guide/`, prebuilt into the site by a small reader that never treats HTML as markup. The menu and the footer link to them.
 - `CONTRIBUTING.md`.
 - While a rune's voice rests, its talk page writes out the rune's own words from the lesson (sound, meaning and poem stanza, with sources) in one of four effects picked at random: smoke, carve, ember or tide. A button writes it again in another.
@@ -61,6 +63,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - Citations can name a part of a work, such as a poem in the Edda, when there are no page numbers.
 
 ### Fixed
+- The price table had Claude Haiku 5.5's cache-read price at the full input price. It is now the published $0.01 per million tokens. The old figure overcounted, so no cap was ever at risk.
 - The line above the stone said "24 are ready to learn" whatever you had carved. It now says how many are left to carve.
 - Headings no longer land under the sticky menu when the page jumps to them.
 - The menu is pinned only on wide screens. On a phone it took too much of the lesson.

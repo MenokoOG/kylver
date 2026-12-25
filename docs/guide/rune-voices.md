@@ -2,7 +2,7 @@
 
 Each rune has a talk page. Ask it about its sound, its shape or what the sources say, and it answers in its own voice. An AI plays the rune. This is the one part of Kylver that costs money per use, and anyone on the internet can reach it, so every call goes through a gate first.
 
-[ADR 0004](https://github.com/MenokoOG/kylver/blob/main/docs/adr/0004-rune-voices-behind-a-budget-gate.md) records the decision.
+[ADR 0004](https://github.com/MenokoOG/kylver/blob/main/docs/adr/0004-rune-voices-behind-a-budget-gate.md) records the decision. [The tutor](tutor.md) goes through the same gate and spends from the same cap.
 
 ## What a rune knows
 
@@ -18,7 +18,7 @@ Each note carries its label. The rune is told to stay inside the notes, to say w
 
 Before a call, the server reserves the call's worst-case cost against a monthly cap. After the call, it swaps the reservation for what the call really cost.
 
-1. **Count the visitor.** A visitor gets 20 messages a day.
+1. **Count the visitor.** A visitor gets 20 messages a day, across the rune voices and the tutor.
 2. **Reserve.** The worst case is the byte length of everything sent, priced as a cache write, plus the full output limit. A token is never shorter than one byte, so this can't undercount. If the reservation would pass the cap, there is no call.
 3. **Call.** One call to one model. There is no fallback model, because a second model would spend outside the reservation.
 4. **Settle.** The reservation is replaced with the real cost from the API's usage numbers.

@@ -31,7 +31,7 @@ Creating the service asks for no secrets. Secrets never live in `render.yaml`.
 
 ## The rune voices on a public host
 
-They rest until you add three values on the service's Environment page: `ANTHROPIC_API_KEY`, `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`. Set `KYLVER_CLIENT_IP_HEADER` too, to the header your host sets with the visitor's address. [Rune voices and the budget gate](rune-voices.md) explains each one.
+The rune voices and the tutor's AI rest until you add three values on the service's Environment page: `ANTHROPIC_API_KEY`, `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`. Set `KYLVER_CLIENT_IP_HEADER` too, to the header your host sets with the visitor's address. [Rune voices and the budget gate](rune-voices.md) explains each one.
 
 Spend is counted in Upstash Redis even with one server, because an instance can restart at any time and a count held in memory would go back to zero.
 
@@ -59,6 +59,6 @@ Check these by hand or with `curl`.
 
 - The home page, a rune page and `/docs` answer 200.
 - `/api/health` answers 200.
-- `/api/voice/status` says `{"available":false}` while the voices rest.
+- `/api/voice/status` and `/api/tutor/status` say `{"available":false}` while the voices and the tutor's AI rest.
 - The response headers include the content security policy.
 - The browser console shows no errors.
