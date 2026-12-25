@@ -36,6 +36,23 @@ test("the gods and lore pages link to each other and to the runes, and pass the 
   await expect(page.getByRole("heading", { level: 1, name: "tiwaz" })).toBeVisible();
 });
 
+for (const scheme of ["light", "dark"] as const) {
+  test(`the nine worlds and the vegvísir pass the scan in ${scheme}`, async ({ page }, testInfo) => {
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.goto("/lore");
+    await page.getByRole("link", { name: /The nine worlds/ }).click();
+    await expect(page.getByRole("heading", { level: 2, name: "Nithavellir" })).toBeVisible();
+    expect((await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze()).violations).toEqual([]);
+    await page.screenshot({ path: testInfo.outputPath(`realms-${scheme}.png`) });
+
+    await page.goto("/vegvisir");
+    await expect(page.getByRole("img", { name: /eight arms/ })).toBeVisible();
+    expect((await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze()).violations).toEqual([]);
+    await expect(page.locator("html")).toHaveAttribute("data-theme", scheme);
+    await page.screenshot({ path: testInfo.outputPath(`vegvisir-${scheme}.png`) });
+  });
+}
+
 test("a rune's talk page opens from its lesson, rests without a budget store, and passes the scan", async ({ page }, testInfo) => {
   await page.goto("/rune/fehu");
   await page.getByRole("link", { name: "Talk with this rune" }).click();

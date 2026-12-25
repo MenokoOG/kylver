@@ -39,6 +39,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - The home page says how many runes are due for review.
 - Your progress: download it as a file, bring it back from a file, or start over. A bad or oversized file is refused and changes nothing.
 - Bindrunes: read four made by Kylver, where every rune has to be named, then build your own from 2 to 4 runes, stacked on one stave or joined as a ligature, and save it as SVG or PNG. The same runes, order and mode always give the same file.
+- The nine worlds: what the Poetic Edda and Snorri's Edda say about each world and about Yggdrasil, claim by claim, with a note that the usual list of nine is Bellows's and that he called the ninth uncertain.
+- Vegvísir: a page that dates the stave to Icelandic manuscripts of the 1800s and says it is not a rune. Its drawing is marked as modern.
 - Dark theme: black mirror glass with gold edges. A switch in the menu saves the choice, and with none saved the app follows the device.
 - Graphics: a kenaz logo and browser icon, and the app's name in runes on the home page, mirrored below.
 - README rewritten around screenshots of the app, with a script that retakes them (`npm run screenshots`).

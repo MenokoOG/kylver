@@ -115,6 +115,21 @@ export const loreSchema = z.strictObject({
   runeIds: z.array(runeIdSchema),
 });
 
+/** One of the nine worlds as Bellows lists them. Each claim says what one named text tells of it. */
+export const realmSchema = z.strictObject({
+  id,
+  order: z.int().min(1).max(9),
+  name: text,
+  /** The spelling Bellows prints, when it differs. */
+  alsoSpelled: text.optional(),
+  /** Whose world it is, in a word or two. */
+  of: text,
+  claims: z.array(claimSchema).min(1),
+});
+
+/** A short cited piece that isn't about one rune, god or world. */
+export const articleSchema = z.strictObject({ id, title: text, claims: z.array(claimSchema).min(1) });
+
 export type RuneId = z.infer<typeof runeIdSchema>;
 export type Claim = z.infer<typeof claimSchema>;
 export type Source = z.infer<typeof sourceSchema>;
@@ -126,6 +141,8 @@ export type Inscription = z.infer<typeof inscriptionSchema>;
 export type Bindrune = z.infer<typeof bindruneSchema>;
 export type God = z.infer<typeof godSchema>;
 export type Lore = z.infer<typeof loreSchema>;
+export type Realm = z.infer<typeof realmSchema>;
+export type Article = z.infer<typeof articleSchema>;
 
 export interface Content {
   sources: Source[];
@@ -137,4 +154,6 @@ export interface Content {
   bindrunes: Bindrune[];
   gods: God[];
   lore: Lore[];
+  realms: Realm[];
+  articles: Article[];
 }

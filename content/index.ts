@@ -1,10 +1,12 @@
 import type { Content } from "../src/domain/content-schema.ts";
+import { articles } from "./articles/index.ts";
 import { gods } from "./gods/index.ts";
 import { elgesem } from "./inscriptions/elgesem.ts";
 import { frodi } from "./legends/frodi.ts";
 import { odin } from "./legends/odin.ts";
 import { lore } from "./lore/index.ts";
 import { reginn } from "./legends/reginn.ts";
+import { realms } from "./realms/index.ts";
 import { oldEnglishPoem } from "./poems/old-english.ts";
 import { hagalaz, hagalazStanza } from "./runes/hagalaz.ts";
 import { nauthiz, nauthizStanza } from "./runes/nauthiz.ts";
@@ -42,4 +44,6 @@ export const content: Content = {
   bindrunes: [],
   gods,
   lore,
+  realms,
+  articles,
 };
