@@ -1,0 +1,142 @@
+.written {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 0.3em;
+}
+
+.word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.letter {
+  display: inline-block;
+  animation-duration: 1.6s;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+  animation-fill-mode: both;
+}
+
+/* Gathers out of drifting smoke. */
+.smoke {
+  animation-name: smoke;
+}
+
+@keyframes smoke {
+  0% {
+    opacity: 0;
+    filter: blur(0.6em);
+    transform: translate(0.3em, 0.7em) scale(1.6) rotate(-10deg);
+    text-shadow: 0 0 1.2em var(--gold);
+  }
+
+  55% {
+    opacity: 0.85;
+    filter: blur(0.12em);
+    transform: translate(-0.04em, -0.08em) scale(1.05) rotate(2deg);
+    text-shadow: 0 0 0.6em var(--gold);
+  }
+
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+    text-shadow: 0 0 0 transparent;
+  }
+}
+
+/* Cut into the surface from the top down, like a chisel stroke. */
+.carve {
+  animation-name: carve;
+  animation-duration: 0.7s;
+  transform-origin: top;
+}
+
+@keyframes carve {
+  0% {
+    opacity: 0;
+    transform: scaleY(0.05) translateY(-0.4em);
+    color: var(--gold);
+  }
+
+  60% {
+    opacity: 1;
+    transform: scaleY(1.15);
+    color: var(--gold);
+  }
+
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Flares up like an ember, then cools to ink. */
+.ember {
+  animation-name: ember;
+  animation-duration: 1.9s;
+}
+
+@keyframes ember {
+  0% {
+    opacity: 0;
+    color: var(--gold);
+    text-shadow: 0 0 0.2em var(--gold);
+    transform: scale(0.6);
+  }
+
+  25% {
+    opacity: 1;
+    color: var(--gold);
+    text-shadow: 0 0 0.9em var(--gold), 0 0 0.3em var(--gold);
+    transform: scale(1.2);
+  }
+
+  45% {
+    text-shadow: 0 0 0.3em var(--gold);
+  }
+
+  60% {
+    color: var(--gold);
+    text-shadow: 0 0 0.7em var(--gold);
+  }
+
+  100% {
+    opacity: 1;
+    text-shadow: 0 0 0 transparent;
+    transform: none;
+  }
+}
+
+/* Rises out of the dark water under the line. */
+.tide {
+  animation-name: tide;
+  animation-duration: 1.3s;
+  transform-origin: bottom;
+}
+
+@keyframes tide {
+  0% {
+    opacity: 0;
+    filter: blur(0.2em);
+    transform: translateY(1.1em) scaleY(-0.6);
+  }
+
+  50% {
+    opacity: 0.7;
+    filter: blur(0.06em);
+    transform: translateY(0.2em) scaleY(0.4);
+  }
+
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letter {
+    animation: none;
+  }
+}

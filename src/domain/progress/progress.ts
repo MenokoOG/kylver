@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import "../zod-setup.ts";
+
 import { runeIdSchema, type RuneId } from "../content-schema.ts";
 import { scoreReading, type ReadingAnswer } from "../reading/score.ts";
 import { afterAnswer, firstReview, HIGHEST_STEP } from "../review/schedule.ts";

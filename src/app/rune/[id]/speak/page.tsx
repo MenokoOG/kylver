@@ -5,7 +5,9 @@ import { notFound } from "next/navigation";
 import { describeShape } from "@/domain/strokes/pieces";
 import { Glyph } from "@/ui/Glyph";
 import styles from "@/ui/site/Site.module.css";
+import { Citations } from "@/ui/scene/Claim";
 import { RuneVoice } from "@/ui/voice/RuneVoice";
+import { RuneWords } from "@/ui/voice/RuneWords";
 import voice from "@/ui/voice/Voice.module.css";
 
 import { content } from "../../../../../content";
@@ -30,6 +32,10 @@ export default async function SpeakPage({ params }: Props) {
   const rune = content.runes.find((entry) => entry.id === id);
   if (rune === undefined) notFound();
   const name = rune.name.text.replace(/\.$/, "");
+  const stanza = content.stanzas.find((entry) => entry.runeId === rune.id);
+  // The rune's words while its voice rests: its sound, its meaning and its poem stanza, all from the lesson.
+  const lines = [`I am ${name}. My sound is ${rune.soundNote}.`, rune.gloss.text, ...(stanza?.translation.split("\n") ?? [])];
+  const cited = [...rune.gloss.citations, ...(stanza?.citations ?? [])];
 
   return (
     <main className={styles.page}>
@@ -40,16 +46,32 @@ export default async function SpeakPage({ params }: Props) {
       <div className={voice.glyph}>
         <Glyph strokes={rune.strokes} label={`The rune ${rune.id}: ${describeShape(rune.strokes)}`} />
       </div>
-      <p className={styles.lede}>
-        Ask {name} about its sound, its shape and what the sources say. An AI plays the rune, from the same cited notes
-        as the lesson. It can still be wrong, so check the lesson.
-      </p>
-      <RuneVoice runeId={rune.id} name={name} />
-      <p className={styles.small}>
-        Your messages go to Anthropic, the AI provider, which keeps them for up to 30 days. Kylver doesn&apos;t store
-        them. Don&apos;t share personal details. Reading runes for fortune-telling is modern and outside what Kylver
-        teaches.
-      </p>
+      <RuneVoice
+        runeId={rune.id}
+        name={name}
+        intro={
+            <p className={styles.lede}>
+              Ask {name} about its sound, its shape and what the sources say. An AI plays the rune, from the same cited notes
+              as the lesson. It can still be wrong, so check the lesson.
+            </p>
+        }
+        outro={
+            <p className={styles.small}>
+              Your messages go to Anthropic, the AI provider, which keeps them for up to 30 days. Kylver doesn&apos;t store
+              them. Don&apos;t share personal details. Reading runes for fortune-telling is modern and outside what Kylver
+              teaches.
+            </p>
+        }
+        resting={
+          <>
+            <RuneWords name={name} lines={lines} />
+            <p className={styles.small}>
+              The meaning is a modern reading. The verse is Kylver&apos;s translation of the Old English rune poem, which
+              is far later than the runes themselves. Sources: <Citations citations={cited} sources={content.sources} />
+            </p>
+          </>
+        }
+      />
     </main>
   );
 }

@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import "../zod-setup.ts";
+
 import { runeIdSchema } from "../content-schema.ts";
 
 /** Limits from the spec: a short message, a conversation that ends, and a small reply. */

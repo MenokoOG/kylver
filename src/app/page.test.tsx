@@ -6,8 +6,8 @@ import HomePage from "./page";
 test("the home page names the app and says what it teaches", () => {
   const html = renderToStaticMarkup(<HomePage />);
 
-  expect(html).toContain("<h1>Kylver</h1>");
-  expect(html).toContain("Learn to read the Elder Futhark.");
+  expect(html).toContain('<h1><span class="hidden">Kylver</span>');
+  expect(html).toContain('<span class="hidden">Learn to read the Elder Futhark.</span>');
 });
 
 test("the home page offers the first rune, the gods and the lore", () => {

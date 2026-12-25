@@ -1,7 +1,9 @@
 import { ProgressNotice } from "@/ui/progress/ProgressNotice";
 import Link from "next/link";
 
+import { FloatingRunes } from "@/ui/site/FloatingRunes";
 import { RuneHero } from "@/ui/site/RuneHero";
+import { WrittenText } from "@/ui/site/WrittenText";
 import site from "@/ui/site/Site.module.css";
 import { NextStep } from "@/ui/stone/NextStep";
 import { Stone } from "@/ui/stone/Stone";
@@ -12,11 +14,16 @@ import styles from "./page.module.css";
 export default function HomePage() {
   return (
     <>
+      <FloatingRunes runes={content.runes} />
       <ProgressNotice />
       <main className={styles.main}>
         <RuneHero runes={content.runes} />
-        <h1>Kylver</h1>
-        <p>Learn to read the Elder Futhark.</p>
+        <h1>
+          <WrittenText text="Kylver" stepMs={110} startMs={200} />
+        </h1>
+        <p>
+          <WrittenText text="Learn to read the Elder Futhark." stepMs={35} startMs={1000} />
+        </p>
         <NextStep runes={content.runes} />
         <Stone runes={content.runes} />
         <ul className={`${site.cards} ${styles.more}`}>
