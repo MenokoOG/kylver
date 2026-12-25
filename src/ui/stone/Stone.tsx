@@ -7,6 +7,7 @@ import { RUNE_IDS, type Rune } from "@/domain/content-schema";
 import { Glyph } from "../Glyph";
 import { progressOf } from "../progress/progressStore";
 import { useProgress } from "../progress/useProgress";
+import { stoneStatus } from "./status";
 import styles from "./Stone.module.css";
 
 const GROUPS = [0, 1, 2].map((group) => RUNE_IDS.slice(group * 8, group * 8 + 8));
@@ -20,7 +21,7 @@ export function Stone({ runes }: { runes: readonly Rune[] }) {
   return (
     <>
       <p className={styles.count} role="status">
-        {carved} of {RUNE_IDS.length} carved. {runes.length} are ready to learn.
+        {stoneStatus(carved, runes.length, RUNE_IDS.length)}
       </p>
       <div className={styles.stone}>
         {GROUPS.map((ids, group) => (
