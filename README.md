@@ -53,6 +53,13 @@ The vegvísir page covers the "Viking compass". The sources put it in Icelandic 
 
 Each rune has a talk page. Ask it about its sound, its shape or what the sources say, and it answers in its own voice. An AI plays the rune, working only from the same cited notes as the lesson. It says when a reading is modern, and it turns down fortune-telling. This part needs an API key and is off without one. The lessons never depend on it.
 
+While a voice is off, the page writes out the rune's own words from its lesson: its sound, its meaning and its poem stanza, with the sources underneath. The writing arrives in one of four effects picked at random (smoke, carve, ember or tide), and a button writes it again in another.
+
+<p>
+  <img src="docs/screenshots/words-dark-desktop.png" alt="Ansuz writing out its own words in glowing ember letters, part of the way through the verse" width="520">
+  <img src="docs/screenshots/words-dark-phone.png" alt="The same page on a phone" width="220">
+</p>
+
 ### Keep your progress
 
 Progress lives in your browser. The progress page downloads it as a file and brings it back, so clearing the browser doesn't cost you your runes.
@@ -61,7 +68,11 @@ Progress lives in your browser. The progress page downloads it as a file and bri
 
 A switch in the menu turns on the dark theme: black mirror glass with gold edges. With no choice saved, Kylver follows your device.
 
-![The stone in the dark theme, under the app's name written in runes and mirrored](docs/screenshots/stone-dark-desktop.png)
+On the landing page all 24 runes rise slowly behind the stone, and the name and tagline gather out of smoke a letter at a time. Anyone whose device asks for reduced motion gets a still page.
+
+![The stone in the dark theme, under the app's name written in runes and mirrored, with faint gold runes floating behind it](docs/screenshots/stone-dark-desktop.png)
+
+![The landing page a second after it opens: the name Kylver still blurred as it gathers out of smoke](docs/screenshots/smoke-dark-desktop.png)
 
 <p>
   <img src="docs/screenshots/rune-meet-dark-phone.png" alt="Meeting ansuz in the dark theme" width="260">
@@ -160,7 +171,7 @@ Copy a file in `content/runes/`, `content/gods/` or `content/lore/`, list it in 
 npm run build && npm run screenshots
 ```
 
-This starts the built app, loads a sample learner with 11 runes carved, and writes the images in `docs/screenshots/`.
+This starts the built app, loads a sample learner with 11 runes carved, and writes the images in `docs/screenshots/`. Two of the pictures catch an effect part of the way through, so they differ a little from run to run.
 
 ### Security headers
 
