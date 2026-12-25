@@ -150,3 +150,22 @@ describe("gods and lore", () => {
     expect(broken((c) => { c.gods.push(first(c.gods)); })).toEqual(["gods[odinn] id is used more than once"]);
   });
 });
+
+describe("realms and articles", () => {
+  test("a realm claim with no citation is refused", () => {
+    expect(broken((c) => { first(first(c.realms).claims).citations = []; }))
+      .toEqual(["realms[asgard] claims.0.citations: needs at least one citation"]);
+  });
+
+  test("an article can't cite a source that isn't listed, and needs a label", () => {
+    expect(broken((c) => { first(first(c.articles).claims).citations = [{ sourceId: "missing" }]; }))
+      .toEqual(['articles[nine-worlds] cites "missing", which isn\'t in content/sources.ts']);
+    expect(broken((c) => { Object.assign(first(first(c.articles).claims), { label: "true" }); })[0])
+      .toContain("articles[nine-worlds] claims.0.label");
+  });
+
+  test("two realms can't share an id, and there are at most nine places", () => {
+    expect(broken((c) => { c.realms.push(first(c.realms)); })).toEqual(["realms[asgard] id is used more than once"]);
+    expect(broken((c) => { first(c.realms).order = 10; })[0]).toContain("realms[asgard] order");
+  });
+});

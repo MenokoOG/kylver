@@ -7,6 +7,8 @@ export default defineConfig({
   testDir: "tests",
   forbidOnly: isCI,
   retries: 0,
+  // Glass blur is slow to draw without a GPU, and the carving test loads every worker.
+  timeout: 60_000,
   reporter: isCI ? "github" : "list",
   use: { baseURL: `http://127.0.0.1:${PORT}`, trace: "retain-on-failure" },
   projects: [

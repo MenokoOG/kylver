@@ -6,6 +6,8 @@ import GodPage, { generateMetadata as godMetadata, generateStaticParams as godPa
 import GodsPage from "./gods/page";
 import LoreEntryPage, { generateMetadata as loreMetadata, generateStaticParams as loreParams } from "./lore/[id]/page";
 import LorePage from "./lore/page";
+import RealmsPage from "./realms/page";
+import VegvisirPage from "./vegvisir/page";
 
 vi.mock("next/navigation", () => ({
   notFound: () => {
@@ -63,4 +65,35 @@ test("a lore page shows the note as written, with its gods and runes", async () 
 test("an unknown god or lore entry is not found", async () => {
   await expect(GodPage(at("nobody"))).rejects.toThrow("not found");
   await expect(LoreEntryPage(at("nothing"))).rejects.toThrow("not found");
+});
+
+test("the nine worlds page shows all nine in order, each with labeled and cited claims, and says the list is disputed", () => {
+  const html = renderToStaticMarkup(<RealmsPage />);
+  const order = content.realms.map(({ name }) => html.indexOf(`<h2>${name}</h2>`));
+  expect(content.realms).toHaveLength(9);
+  expect(order.every((at) => at > 0)).toBe(true);
+  expect(order).toEqual(order.toSorted((a, b) => a - b));
+  expect(html).toContain("he called the ninth world uncertain");
+  expect(html).toContain("disputed");
+  expect(html).toContain("Gylfaginning, chapter IX, section 34");
+  expect(html).toContain("Bellows spells it Asgarth.");
+  expect(html).toContain("far later than the Elder Futhark");
+  expect(html).toContain("The old texts give no map");
+  expect(html).toContain("<h2>Yggdrasil, the tree</h2>");
+});
+
+test("the vegvísir page dates the stave to 1860, says it is no rune, and marks its drawing as modern", () => {
+  const html = renderToStaticMarkup(<VegvisirPage />);
+  expect(html).toContain("ÍB 383 4to");
+  expect(html).toContain("1860");
+  expect(html).toContain("It is not a rune and not a bindrune");
+  expect(html).toContain("not a tracing of the manuscript page");
+  expect(html).toContain("Origins of the &quot;vegvísir&quot; symbol");
+  expect(html.match(/rotate\(/g)).toHaveLength(8);
+});
+
+test("the lore page leads to the nine worlds and the vegvísir", () => {
+  const html = renderToStaticMarkup(<LorePage />);
+  expect(html).toContain('href="/realms"');
+  expect(html).toContain('href="/vegvisir"');
 });
