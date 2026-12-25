@@ -4,6 +4,8 @@ import styles from "./Site.module.css";
 
 const LINKS = [
   ["/", "The stone"],
+  ["/practice", "Practice"],
+  ["/write", "Write"],
   ["/gods", "Gods"],
   ["/lore", "Lore"],
 ] as const;

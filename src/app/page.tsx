@@ -19,6 +19,18 @@ export default function HomePage() {
         <Stone runes={content.runes} />
         <ul className={`${site.cards} ${styles.more}`}>
           <li>
+            <Link href="/practice" className={site.card}>
+              <strong>Practice</strong>
+              <span className={site.small}>Short reviews of the runes you&apos;ve carved, spaced so they stick.</span>
+            </Link>
+          </li>
+          <li>
+            <Link href="/write" className={site.card}>
+              <strong>Write in runes</strong>
+              <span className={site.small}>Type a word or your name and see it in runes.</span>
+            </Link>
+          </li>
+          <li>
             <Link href="/gods" className={site.card}>
               <strong>Gods</strong>
               <span className={site.small}>{content.gods.length} gods and beings, and the runes linked with each.</span>

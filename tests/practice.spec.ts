@@ -1,0 +1,41 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Page } from "@playwright/test";
+
+const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
+
+async function expectAccessible(page: Page) {
+  expect((await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze()).violations).toEqual([]);
+}
+
+test("a learner with carved runes is told what's due and reviews it", async ({ page }) => {
+  await page.goto("/practice");
+  await expect(page.getByText("Practice starts once a rune is carved.")).toBeVisible();
+  await expectAccessible(page);
+
+  await page.evaluate(() => {
+    const now = Date.now();
+    const progress = { version: 1, carved: ["fehu"], reviews: { fehu: { step: 0, dueAt: now - 1000 } }, readingTests: [] };
+    window.localStorage.setItem("kylver.progress", JSON.stringify(progress));
+  });
+  await page.goto("/");
+  await page.getByRole("link", { name: "1 rune is due for review" }).click();
+  await expect(page.getByText("1 of your 1 carved rune is due for review.")).toBeVisible();
+
+  await page.getByRole("button", { name: "Start review" }).click();
+  await expectAccessible(page);
+  await page.getByRole("button", { name: "f", exact: true }).click();
+  await page.getByRole("button", { name: "Continue" }).click();
+  await expect(page.getByText("1 of 1 right.")).toBeVisible();
+  await page.getByRole("button", { name: "Done" }).click();
+  await expect(page.getByText("Nothing is due. The next review is in 1 day.")).toBeVisible();
+  await expectAccessible(page);
+});
+
+test("a word typed on the write page appears in runes", async ({ page }) => {
+  await page.goto("/write");
+  await page.getByLabel("Your word or name").fill("alu");
+  await expect(page.getByRole("list", { name: "Word 1 in runes" }).getByRole("link")).toHaveCount(3);
+  await expectAccessible(page);
+  await page.getByRole("link", { name: "laguz, the sound l" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "laguz" })).toBeVisible();
+});

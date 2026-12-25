@@ -1,0 +1,55 @@
+.field {
+  display: grid;
+  gap: 0.5rem;
+  width: 100%;
+  font-weight: 600;
+}
+
+.field input {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--edge);
+  border-radius: 0.5rem;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+}
+
+.words {
+  display: grid;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.word {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.75rem;
+  border: 1px solid var(--rim);
+  border-radius: 1rem;
+  background: var(--glass);
+  box-shadow: var(--lift);
+  list-style: none;
+}
+
+.word a {
+  display: grid;
+  justify-items: center;
+  width: 3rem;
+  color: var(--faded);
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.word svg {
+  width: 3rem;
+  height: 3rem;
+}
+
+.note {
+  font-size: 0.875rem;
+  color: var(--faded);
+}

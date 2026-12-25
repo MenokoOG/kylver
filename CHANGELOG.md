@@ -32,6 +32,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - Lore: 19 study notes from the same data, tied to the gods and runes they name.
 - The story beat links each rune to its gods and lore.
 - A site menu, and a button on the home page that goes to the next rune to carve.
+- Practice: review sessions for the runes that are due, with a score, and extra practice when nothing is due.
+- Write in runes: type a word or a name and see it spelled in runes, each linked to its lesson.
+- The home page says how many runes are due for review.
 - Citations can name a part of a work, such as a poem in the Edda, when there are no page numbers.
 
 ### Changed
