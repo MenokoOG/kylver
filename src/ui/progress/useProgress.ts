@@ -6,15 +6,10 @@ import { createProgressStore, LOADING, type ProgressStore } from "./progressStor
 
 export const progressStore: ProgressStore = createProgressStore(() => window.localStorage);
 
-function subscribe(listener: () => void): () => void {
-  const unsubscribe = progressStore.subscribe(listener);
-  window.addEventListener("storage", progressStore.reload);
-  return () => {
-    unsubscribe();
-    window.removeEventListener("storage", progressStore.reload);
-  };
-}
+// For as long as the tab is open. The store keeps its copy on pages that don't show progress, so it has to hear
+// what another tab saves there too.
+if (typeof window !== "undefined") window.addEventListener("storage", progressStore.reload);
 
 export function useProgress() {
-  return useSyncExternalStore(subscribe, progressStore.getSnapshot, () => LOADING);
+  return useSyncExternalStore(progressStore.subscribe, progressStore.getSnapshot, () => LOADING);
 }

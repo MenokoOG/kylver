@@ -43,6 +43,14 @@ export function createProgressStore(storage: () => KeyValueStore): ProgressStore
 
   const getSnapshot = (): ProgressState => (state ??= loadProgress(safe));
 
+  /** What a change starts from: the stored progress, because another tab may have saved since the last read. */
+  function latest(): ProgressState {
+    const cached = getSnapshot();
+    if (cached.status !== "ready") return cached;
+    const stored = loadProgress(safe);
+    return stored.status === "unavailable" ? cached : stored;
+  }
+
   return {
     subscribe(listener) {
       listeners.add(listener);
@@ -50,9 +58,10 @@ export function createProgressStore(storage: () => KeyValueStore): ProgressStore
     },
     getSnapshot,
     update(change) {
-      const current = getSnapshot();
+      const current = latest();
       // Nothing is written over damaged data.
       if (current.status === "ready" || current.status === "unavailable") save(change(current.progress));
+      else if (current !== state) set(current);
     },
     startFresh: () => save(emptyProgress()),
     reload: () => set(undefined),

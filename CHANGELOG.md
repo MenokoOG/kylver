@@ -4,6 +4,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 
 ## [Unreleased]
 
+### Fixed
+- Progress saved in one tab is no longer lost when another tab, last on a page that doesn't show progress, saves after it.
+
 ## [0.1.0] - 2026-12-25
 
 The first tagged release.

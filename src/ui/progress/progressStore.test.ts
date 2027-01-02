@@ -60,3 +60,45 @@ test("reload reads what another tab saved", () => {
 
   expect(progressOf(store.getSnapshot()).carved).toEqual(["laguz"]);
 });
+
+test("a change is added to what another tab saved, not to an old copy", () => {
+  const storage = memory();
+  const store = createProgressStore(() => storage);
+  store.getSnapshot();
+  storage.setItem("kylver.progress", serializeProgress(recordCarved(emptyProgress(), "laguz", 1)));
+
+  store.update((progress) => recordCarved(progress, "uruz", 2));
+
+  expect(progressOf(store.getSnapshot()).carved).toEqual(["laguz", "uruz"]);
+  expect(storage.data.get("kylver.progress")).toContain("laguz");
+});
+
+test("data another tab damaged isn't written over, and listeners hear about it", () => {
+  const storage = memory();
+  const store = createProgressStore(() => storage);
+  const listener = vi.fn();
+  store.subscribe(listener);
+  store.getSnapshot();
+  storage.setItem("kylver.progress", "not json");
+
+  store.update((progress) => recordCarved(progress, "uruz", 1));
+
+  expect(storage.data.get("kylver.progress")).toBe("not json");
+  expect(store.getSnapshot().status).toBe("damaged");
+  expect(listener).toHaveBeenCalledTimes(1);
+});
+
+test("storage that stops working keeps the progress of this visit", () => {
+  const storage = memory();
+  let blocked = false;
+  const store = createProgressStore(() => {
+    if (blocked) throw new Error("blocked");
+    return storage;
+  });
+  store.update((progress) => recordCarved(progress, "uruz", 1));
+  blocked = true;
+
+  store.update((progress) => recordCarved(progress, "laguz", 2));
+
+  expect(store.getSnapshot()).toMatchObject({ status: "unavailable", progress: { carved: ["uruz", "laguz"] } });
+});
